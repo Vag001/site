@@ -34,7 +34,7 @@
       <div class="av-lg">И</div>
       <div>
         <h1>Иван Петров</h1>
-        <div class="sub">Самосвал КАМАЗ 20 м³ · Москва и область · на площадке с марта 2026</div>
+        <div class="sub">Самосвал 20 м³ · Москва и область · на площадке с марта 2026</div>
         <div class="rt"><span class="star" style="font-size:16px">★★★★★</span> <b>4,9</b> <span class="muted">· 127 заказов</span></div>
         <div class="badges">
           <span class="bdg ver">Проверен</span>
@@ -42,7 +42,7 @@
         </div>
       </div>
       <div style="margin-left:auto">
-        <a class="btn btn-primary" href="zakaz.html">Заказать — от 19 500 ₽</a>
+        <a class="btn btn-primary" href="zakaz.html">Заказать — от 9 500 ₽</a>
       </div>
     </div>
   </div>
@@ -54,6 +54,32 @@
         <div class="metric"><div class="v">98%</div><div class="l">без отмен</div></div>
         <div class="metric"><div class="v">96%</div><div class="l">приехал вовремя</div></div>
         <div class="metric"><div class="v">4 мин</div><div class="l">среднее опоздание</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="card" style="padding:24px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+          <h3>Где машина и куда выезжает</h3>
+          <span style="font-size:13px;color:var(--muted)">до объекта 2,4 км</span>
+        </div>
+
+        <div class="basemap" style="height:220px;margin-top:16px">
+          <div class="bm-grid"></div>
+          <div class="bm-radius" style="width:190px;height:190px"></div>
+          <div class="bm-pin">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+          </div>
+          <div class="bm-label">радиус 30 км</div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:13.5px">
+          <span><b>База:</b> Химки, промзона</span>
+          <span><b>Выезжает:</b> до 30 км от базы</span>
+          <span><b>Точный адрес:</b> после подтверждения</span>
+        </div>
       </div>
     </div>
   </section>
@@ -83,15 +109,6 @@
           </div>
         </div>
 
-        <div class="card" style="padding:24px">
-          <h3>Документы</h3>
-          <div class="bars mt20" style="gap:14px">
-            <div class="bar-row" style="grid-template-columns:1fr auto"><span>Права и удостоверение</span><span class="badge"><span class="dot"></span> проверено</span></div>
-            <div class="bar-row" style="grid-template-columns:1fr auto"><span>Документы на технику</span><span class="badge"><span class="dot"></span> проверено</span></div>
-            <div class="bar-row" style="grid-template-columns:1fr auto"><span>Страховка</span><span class="badge"><span class="dot"></span> проверено</span></div>
-            <div class="bar-row" style="grid-template-columns:1fr auto"><span>Допуск к ОССиГ</span><span class="badge"><span class="dot"></span> проверено</span></div>
-          </div>
-        </div>
 
       </div>
     </div>
@@ -142,7 +159,7 @@
         </div>
         <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Заявка отправлена ✓';">
           <div><label for="tel">Телефон</label><input id="tel" type="tel" placeholder="+7 999 000-00-00" required></div>
-          <div><label for="addr">Адрес объекта</label><input id="addr" type="text" placeholder="Москва, Строгино"></div>
+          <div><label for="addr">Адрес объекта</label><input id="addr" type="text" placeholder="Город, улица, дом"></div>
           <div><label for="when">Дата</label><input id="when" type="text" placeholder="5 декабря, утро"></div>
           <button class="btn btn-primary" type="submit">Отправить заявку</button>
           <div class="fine">Нажимая, вы соглашаетесь с политикой обработки данных</div>
@@ -160,7 +177,7 @@
         <span class="mark"><img src="logo-mark.png" alt=""></span>
         ТехСмена
       </div>
-      <div>Москва и область · ежедневно 8:00–22:00</div>
+      <div>Работаем по всей России · ежедневно 8:00–22:00</div>
       <div style="margin-top:6px"><a href="tel:+74950000000">+7 495 000-00-00</a></div>
     </div>
     <div style="display:flex;gap:28px;flex-wrap:wrap">
@@ -172,6 +189,7 @@
   </div>
 </footer>
 
+<script src="phone.js"></script>
 <script src="auth.js"></script>
 <script src="cities.js"></script>
 </body>

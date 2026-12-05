@@ -44,7 +44,7 @@
           <div style="display:flex;gap:16px;align-items:center">
             <div id="mIcon" style="width:78px;height:62px;border-radius:12px;background:linear-gradient(135deg,#f3efe9,#e9e2d9);display:grid;place-items:center;flex:0 0 78px"></div>
             <div>
-              <h3 id="mTitle">Самосвал КАМАЗ 20 м³</h3>
+              <h3 id="mTitle">Самосвал 20 м³</h3>
               <div class="meta" id="mOwner">Иван Петров · ★ 4,9 · 127 заказов</div>
               <div class="meta" id="mNote" style="margin-top:4px"></div>
             </div>
@@ -69,9 +69,9 @@
 
         <div class="card-blk">
           <div class="blk-h">Куда и когда</div>
-          <input class="inp2" type="text" placeholder="Адрес объекта — Москва, Строгино">
+          <input class="inp2" type="text" placeholder="Адрес объекта — город, улица, дом">
+          <input class="inp2" type="text" id="toAddr" placeholder="Куда вывезти — полигон или адрес (можно не указывать)">
           <input class="inp2" type="text" placeholder="Дата и время — 5 декабря, 8:00">
-          <label class="opt" style="border:0;padding-bottom:0"><input type="checkbox" id="mkad" onchange="recalc()"> Объект за МКАД</label>
         </div>
 
         <div class="card-blk">
@@ -82,9 +82,9 @@
         <div class="card-blk">
           <div class="blk-h">Оплата</div>
           <div class="seg" id="pay">
-            <button class="on">СБП или картой</button>
+            <button class="on">По счёту</button>
             <button>Наличными</button>
-            <button>По счёту</button>
+            <button>СБП или картой</button>
           </div>
           <p class="note" style="margin-top:12px">Деньги переводятся напрямую исполнителю. Платформа их не принимает и не хранит.</p>
         </div>
@@ -93,18 +93,18 @@
 
       <aside class="sum-card">
         <div class="lab">Итого</div>
-        <div class="t" id="total">18 500 ₽</div>
+        <div class="t" id="total">—</div>
 
         <ul>
           <li>Оператор с допусками</li>
           <li>Топливо в пределах смены</li>
-          <li>Подача по Москве</li>
+          <li>Подача по городу</li>
           <li>Документы для бухгалтерии</li>
         </ul>
 
         <a class="btn btn-primary confirm-btn" href="zayavka.html" style="width:100%;text-align:center">Подтвердить заказ</a>
         <div class="fine2 auth-out">Для оформления нужен вход — 30 секунд</div>
-        <div class="fine2">Исполнитель подтвердит в течение 15 минут.<br>Цена фиксируется до выезда.</div>
+        <div class="fine2">Цена появится здесь, когда исполнитель её назовёт.<br>Платформа денег не берёт.</div>
       </aside>
     </div>
   </div>
@@ -117,7 +117,7 @@
         <span class="mark"><img src="logo-mark.png" alt=""></span>
         ТехСмена
       </div>
-      <div>Москва и область · ежедневно 8:00–22:00</div>
+      <div>Работаем по всей России · ежедневно 8:00–22:00</div>
     </div>
     <div style="display:flex;gap:28px;flex-wrap:wrap">
       <a href="index.html">Главная</a>
@@ -133,7 +133,7 @@ var ICON_SPEC = '<svg width="54" height="36" viewBox="0 0 96 60" fill="none" str
 
 var MACHINES = {
   samosval: {
-    title: 'Самосвал КАМАЗ 20 м³',
+    title: 'Самосвал 20 м³',
     owner: 'Иван Петров · ★ 4,9 · 127 заказов',
     note:  'Навесного оборудования нет — это самосвал',
     icon: ICON_HAUL,
@@ -145,13 +145,13 @@ var MACHINES = {
     ],
     dursTitle: 'Сколько работы',
     durs: [
-      {label:'Один рейс', price:4500},
-      {label:'3 рейса', price:13500},
-      {label:'Смена 8 часов', price:18500}
+      {label:'Один рейс', price:null},
+      {label:'2 рейса', price:null},
+      {label:'Смена 8 часов', price:null}
     ]
   },
   loader: {
-    title: 'Мини-погрузчик Bobcat S770',
+    title: 'Мини-погрузчик',
     owner: 'Алексей Гринь · ★ 4,7 · 58 заказов',
     note:  'Берёт короткие заказы — от одного часа',
     icon: ICON_SPEC,
@@ -163,9 +163,9 @@ var MACHINES = {
     ],
     dursTitle: 'На сколько',
     durs: [
-      {label:'1 час', price:5500},
-      {label:'4 часа', price:12000},
-      {label:'Смена 8 часов', price:17500}
+      {label:'1 час', price:null},
+      {label:'4 часа', price:null},
+      {label:'Смена 8 часов', price:null}
     ]
   },
 
@@ -181,8 +181,8 @@ var MACHINES = {
     ],
     dursTitle: 'На сколько',
     durs: [
-      {label:'4 часа', price:13200},
-      {label:'Смена 8 часов', price:22000}
+      {label:'4 часа', price:null},
+      {label:'Смена 8 часов', price:null}
     ]
   }
 };
@@ -194,11 +194,15 @@ function money(n){ return n.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + '
 
 function recalc(){
   var m = MACHINES[CUR];
-  var sum = m.durs[DUR].price;
+  var base = m.durs[DUR].price;
+  if (base === null || base === undefined){
+    document.getElementById('total').textContent = '—';
+    return;
+  }
+  var sum = base;
   document.querySelectorAll('#opts input[data-add]').forEach(function(c){
     if (c.checked) sum += Number(c.dataset.add);
   });
-  if (document.getElementById('mkad').checked) sum += 3000;
   document.getElementById('total').textContent = money(sum);
 }
 
@@ -231,6 +235,8 @@ function setMachine(key, btn){
   document.getElementById('mTitle').textContent = m.title;
   document.getElementById('mOwner').textContent = m.owner;
   document.getElementById('mNote').textContent = m.note;
+  var to = document.getElementById('toAddr');
+  if (to) to.style.display = (key === 'samosval') ? 'block' : 'none';
   document.getElementById('mIcon').innerHTML = m.icon;
   document.getElementById('optsTitle').textContent = m.optsTitle;
   document.getElementById('dursTitle').textContent = m.dursTitle;

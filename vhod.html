@@ -58,6 +58,28 @@
       <div class="legal">Демо: введите любые 4 цифры</div>
     </div>
 
+    <div id="stepRole" hidden>
+      <h1>Как вы будете пользоваться?</h1>
+      <p class="sub">Один аккаунт — обе роли. Выбор ничего не блокирует и меняется в кабинете.</p>
+
+      <button class="role-card" onclick="pickRole('ispoln')">
+        <b>Сдать технику</b>
+        <span>У меня есть машины, ищу заказы</span>
+      </button>
+
+      <button class="role-card" onclick="pickRole('zakaz')">
+        <b>Заказать технику</b>
+        <span>Ищу машину на объект — самосвал, кран, вышку</span>
+      </button>
+
+      <button class="role-card" onclick="pickRole('both')">
+        <b>Сдать и заказать технику</b>
+        <span>У меня есть машины, и иногда заказываю сам</span>
+      </button>
+
+      <a class="back" onclick="pickRole('')">Решу позже</a>
+    </div>
+
     <div id="step3" hidden>
       <h1>Заполните профиль</h1>
       <p class="sub">Три поля — и всё. Остальное спросим только тогда, когда понадобится.</p>
@@ -132,6 +154,14 @@ function done(){
   var c = document.getElementById('code').value.trim();
   if (c.length < 4){ document.getElementById('code').focus(); return; }
   document.getElementById('step2').hidden = true;
+  document.getElementById('stepRole').hidden = false;
+}
+
+var ROLE = '';
+function pickRole(r){
+  ROLE = r;
+  try { localStorage.setItem('ts_role', r); } catch(e) {}
+  document.getElementById('stepRole').hidden = true;
   document.getElementById('step3').hidden = false;
   document.getElementById('first').focus();
 }
@@ -141,7 +171,9 @@ function finish(who){
   if (window.tsLogin) window.tsLogin();
   document.getElementById('step3').hidden = true;
   document.getElementById('step4').hidden = false;
-  document.getElementById('whoShown').textContent = who;
+  var roles = {'zakaz':'Заказчик','ispoln':'Исполнитель','both':'Заказчик и исполнитель'};
+  var line = ROLE ? ('Роль: ' + roles[ROLE] + ' · ') : '';
+  document.getElementById('whoShown').textContent = line + who;
 }
 
 function saveNick(){

@@ -618,3 +618,142 @@ a:focus-visible, button:focus-visible, input:focus-visible, .btn:focus-visible{o
 .prog i.on{background:#FF6B00}
 .money{font-size:26px;font-weight:800;letter-spacing:-.03em}
 .lbl{font-size:10.5px;color:#6f6a66;font-weight:650;text-transform:uppercase;letter-spacing:.05em}
+
+/* ---------- выбор роли ---------- */
+.role-card{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);
+   border-radius:14px;padding:16px 18px;margin-bottom:10px;cursor:pointer;font:inherit;
+   transition:border-color .15s, box-shadow .15s}
+.role-card:hover{border-color:#FF6B00;box-shadow:0 10px 26px -18px rgba(0,0,0,.45)}
+.role-card b{display:block;font-size:16px;margin-bottom:4px;color:var(--ink)}
+.role-card span{font-size:13px;color:var(--muted);line-height:1.4}
+
+/* ---------- добавление машины ---------- */
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row2 .field{margin-bottom:14px}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:26px 16px;text-align:center;
+  font-size:14px;font-weight:650;color:var(--muted);cursor:pointer;background:#fff}
+.drop span{font-size:12.5px;font-weight:500;color:#a9a29b}
+.docline{display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.preview{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:18px 0}
+.prev-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.prev-price{font-weight:800;font-size:17px}
+.preview h3{font-size:16px;margin:0 0 4px}
+.prev-meta{font-size:12.5px;color:var(--muted)}
+.prev-photo{margin-top:14px;height:130px;border-radius:12px;background:#f1efec;
+  display:flex;align-items:center;justify-content:center;color:#a9a29b;font-size:12.5px}
+@media(max-width:620px){.row2{grid-template-columns:1fr}}
+
+/* ---------- подсказки ввода техники ---------- */
+.suggest{position:relative;margin-top:6px;background:#fff;border:1px solid var(--line);
+  border-radius:12px;overflow:hidden;box-shadow:0 16px 34px -26px rgba(0,0,0,.5)}
+.sg-item{display:block;width:100%;text-align:left;background:none;border:0;padding:11px 14px;
+  font:inherit;font-size:14px;cursor:pointer;border-bottom:1px solid #f2efec}
+.sg-item:last-child{border-bottom:0}
+.sg-item:hover{background:#fff6ef}
+.sg-empty{padding:11px 14px;font-size:13px;color:var(--muted)}
+
+/* ---------- доставка тралом ---------- */
+.deliv{font-size:11.5px;color:#8a5a2b;background:#fdf4ea;border-radius:8px;
+  padding:6px 9px;margin-top:8px;line-height:1.35}
+.deliv b{color:#B35400}
+
+/* ---------- минимальный срок ---------- */
+.mint{font-size:11.5px;color:#4a5568;background:#eef2f7;border-radius:8px;
+  padding:6px 9px;margin-top:6px;line-height:1.35}
+
+/* ---------- выпадающий список поверх ---------- */
+.type-wrap{position:relative}
+.type-wrap .suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);margin-top:0;z-index:60;max-height:320px;overflow:auto}
+
+/* ---------- плитки: выбранное состояние ---------- */
+.chip.on,
+.chip.active{background:#141414;color:#fff;border-color:#141414}
+.chip.on:hover,
+.chip.active:hover{border-color:#141414}
+.chip:active{transform:scale(.97)}
+
+/* ---------- перевозка: цена рядом с галочкой ---------- */
+.deliv-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0}
+.deliv-chk{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer;flex:1}
+.deliv-chk input{width:21px;height:21px;flex:0 0 21px;accent-color:#FF6B00}
+.deliv-price{width:118px;flex:0 0 118px;border:1px solid var(--line);border-radius:10px;
+  padding:10px 12px;font:inherit;font-size:15px;text-align:right;background:#fff;color:var(--ink)}
+.deliv-price:focus{outline:none;border-color:#FF6B00}
+@media(max-width:480px){.deliv-price{width:96px;flex:0 0 96px}}
+
+/* ---------- убрать стрелки у числовых полей ---------- */
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+
+/* ---------- прикрепить фото ---------- */
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  width:100%;border:2px dashed var(--line);border-radius:14px;padding:24px 16px;background:#fff;
+  color:var(--ink);cursor:pointer;font-family:inherit;transition:border-color .15s, background .15s}
+.drop:hover{border-color:#FF6B00;background:#fffaf6}
+.drop svg{color:#FF6B00;margin-bottom:2px}
+.drop .drop-t{font-size:15px;font-weight:700}
+.drop .drop-s{font-size:12.5px;color:var(--muted);font-weight:500}
+
+/* ---------- база на карте ---------- */
+.basemap{position:relative;height:190px;border-radius:16px;overflow:hidden;background:#eef1ea;
+  border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.bm-grid{position:absolute;inset:0;
+  background-image:linear-gradient(#e2e6df 1px,transparent 1px),linear-gradient(90deg,#e2e6df 1px,transparent 1px);
+  background-size:26px 26px;opacity:.85}
+.bm-radius{position:absolute;border-radius:50%;background:rgba(255,107,0,.10);
+  border:2px dashed rgba(255,107,0,.45);transition:width .25s,height .25s}
+.bm-pin{position:relative;z-index:2;width:34px;height:34px;border-radius:50%;background:#FF6B00;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px -8px rgba(255,107,0,.8)}
+.bm-label{position:absolute;left:12px;bottom:12px;z-index:3;background:rgba(255,255,255,.95);
+  border-radius:9px;padding:6px 10px;font-size:12px;font-weight:650;color:#3d3a37}
+.bm-geo{position:absolute;right:12px;bottom:12px;z-index:3;background:#fff;border:1px solid var(--line);
+  border-radius:9px;padding:7px 11px;font:inherit;font-size:12px;font-weight:650;color:var(--ink);cursor:pointer}
+.bm-geo:hover{border-color:#FF6B00;color:#B35400}
+
+/* ---------- ручка радиуса ---------- */
+.bm-handle{position:absolute;z-index:4;width:26px;height:26px;margin:-13px 0 0 -13px;
+  border-radius:50%;background:#fff;border:3px solid #FF6B00;cursor:ew-resize;
+  box-shadow:0 4px 12px -4px rgba(0,0,0,.35);touch-action:none}
+.bm-handle:active{transform:scale(1.1)}
+
+/* ---------- чат по заявке ---------- */
+.order-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.order-head .lbl{font-size:11px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.order-head h1{margin:0}
+.order-head .meta{font-size:13px;color:var(--muted);margin-top:4px}
+.chat-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;
+  height:min(52vh,420px);overflow:auto;display:flex;flex-direction:column;gap:10px}
+.chat-sys{font-size:12.5px;color:var(--muted);background:#f4f2ef;border-radius:10px;padding:9px 12px;text-align:center}
+.msg{max-width:76%}
+.msg .b{background:#f1efec;border-radius:14px 14px 14px 4px;padding:11px 14px;font-size:14.5px;line-height:1.45}
+.msg .t{font-size:11px;color:#a9a29b;margin-top:4px}
+.msg.me{margin-left:auto;text-align:right}
+.msg.me .b{background:#141414;color:#fff;border-radius:14px 14px 4px 14px;text-align:left}
+.chat-input{display:flex;gap:10px;margin-top:14px}
+.chat-input .inp2{flex:1}
+.chat-input .btn{flex:0 0 auto}
+
+/* ---------- вложения и голосовые ---------- */
+.icon-btn{flex:0 0 46px;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);
+  background:#fff;color:#6f6a66;display:grid;place-items:center;cursor:pointer;transition:.15s}
+.icon-btn:hover{border-color:#FF6B00;color:#B35400}
+.icon-btn.rec{background:#ffe9e9;border-color:#e05555;color:#d33;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.55}}
+.att-msg{display:flex;gap:9px;align-items:center}
+.att-ico{font-size:15px}
+.voice{display:flex;align-items:center;gap:10px}
+.voice .play{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.2);
+  display:grid;place-items:center;font-size:11px}
+.voice .wave{display:flex;align-items:center;gap:3px;height:18px}
+.voice .wave i{width:3px;border-radius:2px;background:currentColor;opacity:.55;
+  animation:wv 1.1s infinite ease-in-out}
+.voice .wave i:nth-child(1){height:8px;animation-delay:0s}
+.voice .wave i:nth-child(2){height:14px;animation-delay:.1s}
+.voice .wave i:nth-child(3){height:18px;animation-delay:.2s}
+.voice .wave i:nth-child(4){height:11px;animation-delay:.3s}
+.voice .wave i:nth-child(5){height:6px;animation-delay:.4s}
+@keyframes wv{50%{transform:scaleY(.5)}}
+.voice .dur{font-size:12px;opacity:.75}

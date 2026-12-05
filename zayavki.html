@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Заявки на технику с экипажем — Москва</title>
-<meta name="description" content="Открытые заявки на технику с оператором в Москве. Заказчик публикует задачу, исполнитель берёт её в работу.">
+<meta name="description" content="Открытые заявки на технику с оператором. Заказчик публикует задачу, исполнитель берёт её в работу.">
 <link rel="icon" href="logo-h-armenian.png">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -59,7 +59,7 @@
           <div class="right">
             <div class="sum">19 500 ₽</div>
             <div style="font-size:11.5px;color:var(--muted)">цена заказчика</div>
-            <button class="btn btn-primary" style="margin-top:8px">Взять по этой цене</button>
+            <button class="btn btn-primary" style="margin-top:8px" onclick="location.href='chat.html'">Взять по этой цене</button>
             <button class="btn btn-ghost" style="margin-top:6px" onclick="bid(this)">Предложить свою</button>
           </div>
         </div>
@@ -72,7 +72,7 @@
           </div>
           <div class="right">
             <div class="sum">18 500 ₽</div>
-            <button class="btn btn-primary" style="margin-top:8px">Взять заказ</button>
+            <button class="btn btn-primary" style="margin-top:8px" onclick="location.href='chat.html'">Взять заказ</button>
           </div>
         </div>
 
@@ -95,7 +95,7 @@
           </div>
           <div class="right">
             <div class="sum">9 500 ₽</div>
-            <button class="btn btn-primary" style="margin-top:8px">Взять заказ</button>
+            <button class="btn btn-primary" style="margin-top:8px" onclick="location.href='chat.html'">Взять заказ</button>
           </div>
         </div>
 
@@ -106,7 +106,7 @@
           </div>
           <div class="right">
             <div class="sum">7 000 ₽</div>
-            <button class="btn btn-primary" style="margin-top:8px">Взять заказ</button>
+            <button class="btn btn-primary" style="margin-top:8px" onclick="location.href='chat.html'">Взять заказ</button>
           </div>
         </div>
 
@@ -148,7 +148,7 @@
               <span class="num">1</span>
               <div>
                 <h3>Иван Петров · <span class="star">★</span> 4,9 · 127 заказов</h3>
-                <div class="meta">Самосвал КАМАЗ 20 м³ · 2,4 км · подача за 2 часа</div>
+                <div class="meta">Самосвал 20 м³ · 2,4 км · подача за 2 часа</div>
               </div>
               <div style="margin-left:auto;text-align:right">
                 <div style="font-weight:800;font-size:15px">19 500 ₽</div>
@@ -211,7 +211,7 @@
           <form id="form" onsubmit="event.preventDefault();this.querySelector('button').textContent='Заявка опубликована ✓';">
             <div><label for="tel">Телефон</label><input id="tel" type="tel" placeholder="+7 999 000-00-00" required></div>
             <div><label for="need">Что нужно</label><input id="need" type="text" placeholder="Самосвал, вывезти грунт"></div>
-            <div><label for="addr">Адрес объекта</label><input id="addr" type="text" placeholder="Москва, Строгино"></div>
+            <div><label for="addr">Адрес объекта</label><input id="addr" type="text" placeholder="Город, улица, дом"></div>
             <div><label for="when">Когда</label><input id="when" type="text" placeholder="5 декабря, утро"></div>
             <button class="btn btn-primary" type="submit">Опубликовать заявку</button>
             <div class="fine">Нажимая, вы соглашаетесь с политикой обработки данных</div>
@@ -262,7 +262,7 @@
         <span class="mark"><img src="logo-mark.png" alt=""></span>
         ТехСмена
       </div>
-      <div>Москва и область · ежедневно 8:00–22:00</div>
+      <div>Работаем по всей России · ежедневно 8:00–22:00</div>
       <div style="margin-top:6px"><a href="tel:+74950000000">+7 495 000-00-00</a></div>
     </div>
     <div style="display:flex;gap:28px;flex-wrap:wrap">

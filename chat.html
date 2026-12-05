@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Переписка по заявке — ТехСмена</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html" style="text-decoration:none">
+      <span class="mark"><img src="logo-mark.png" alt=""></span>ТехСмена
+    </a>
+    <div class="spacer"></div>
+    <a class="btn btn-ghost" href="zayavki.html">← К заявкам</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" style="max-width:760px;padding-top:24px">
+
+    <div class="order-head">
+      <div>
+        <div class="lbl">Заявка №1043 · вы взяли</div>
+        <h1 style="font-size:22px;margin-top:6px">Самосвал 20 м³ · вывоз грунта</h1>
+        <div class="meta">5 декабря, 8:00 · Строгино · 3 рейса</div>
+      </div>
+      <span class="pill">в работе</span>
+    </div>
+
+    <div class="chat-box">
+      <div class="chat-sys">Телефон и точный адрес откроются после подтверждения заказчиком.</div>
+
+      <div class="msg them">
+        <div class="b">Здравствуйте! Успеете завтра к 8:00?</div>
+        <div class="t">8:42</div>
+      </div>
+
+      <div class="msg me">
+        <div class="b">Да, машина свободна. Подъезд со стороны двора?</div>
+        <div class="t">8:44</div>
+      </div>
+
+      <div class="msg them">
+        <div class="b">Да, шлагбаум. Пропуск оформим на вас, номер машины пришлите.</div>
+        <div class="t">8:45</div>
+      </div>
+
+      <div class="msg me">
+        <div class="b">А123ВС77. Во двор не заезжать — газон, вываливаем у забора.</div>
+        <div class="t">8:47</div>
+      </div>
+
+      <div class="msg them">
+        <div class="b">Понял. Площадка тут → шлагбаум, дальше прямо 200 метров</div>
+        <div class="t">8:48</div>
+      </div>
+    </div>
+
+    <div class="chat-input">
+      <button type="button" class="icon-btn" id="clip" title="Прикрепить файл" onclick="document.getElementById('file').click()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="mic" title="Голосовое сообщение" onclick="toggleVoice()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+      </button>
+      <input class="inp2" id="msg" placeholder="Сообщение…" autocomplete="off" style="margin-top:0">
+      <button class="btn btn-primary" onclick="send()">Отправить</button>
+    </div>
+    <input type="file" id="file" hidden onchange="attach(this)">
+
+    <div class="fine2" style="margin-top:10px">Переписка сохраняется. Если спорят о времени или месте — есть что показать.</div>
+
+  </div>
+</main>
+
+<script>
+var REC = null, REC_START = 0, REC_TIMER = null;
+
+function nowTime(){
+  var n = new Date();
+  return String(n.getHours()).padStart(2,'0') + ':' + String(n.getMinutes()).padStart(2,'0');
+}
+
+function addMsg(html, cls){
+  var box = document.querySelector('.chat-box');
+  var d = document.createElement('div');
+  d.className = 'msg ' + cls;
+  d.innerHTML = html;
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+  return d;
+}
+
+function attach(input){
+  var f = input.files && input.files[0];
+  if (!f) return;
+  addMsg('<div class="b att-msg"><span class="att-ico">📎</span><span></span></div><div class="t">' + nowTime() + '</div>', 'me');
+  var target = document.querySelectorAll('.chat-box .msg.me .b');
+  target[target.length-1].querySelector('span:last-child').textContent = f.name;
+  input.value = '';
+}
+
+function toggleVoice(){
+  var mic = document.getElementById('mic');
+  if (!REC){
+    REC_START = Date.now();
+    mic.classList.add('rec');
+    mic.title = 'Идёт запись — нажмите, чтобы отправить';
+    REC_TIMER = setInterval(function(){
+      var s = Math.floor((Date.now() - REC_START) / 1000);
+      mic.setAttribute('data-sec', s + '');
+    }, 200);
+    REC = true;
+  } else {
+    clearInterval(REC_TIMER);
+    var sec = Math.max(1, Math.round((Date.now() - REC_START) / 1000));
+    REC = false;
+    mic.classList.remove('rec');
+    mic.title = 'Голосовое сообщение';
+    var mm = Math.floor(sec / 60), ss = String(sec % 60).padStart(2,'0');
+    addMsg('<div class="b voice"><span class="play">▶</span><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span class="dur">' + mm + ':' + ss + '</span></div><div class="t">' + nowTime() + '</div>', 'me');
+  }
+}
+
+function send(){
+  var inp = document.getElementById('msg');
+  var v = inp.value.trim();
+  if (!v) return;
+  var box = document.querySelector('.chat-box');
+  var d = document.createElement('div');
+  d.className = 'msg me';
+  var now = new Date();
+  var hh = String(now.getHours()).padStart(2,'0');
+  var mm = String(now.getMinutes()).padStart(2,'0');
+  d.innerHTML = '<div class="b"></div><div class="t">' + hh + ':' + mm + '</div>';
+  d.querySelector('.b').textContent = v;
+  box.appendChild(d);
+  inp.value = '';
+  box.scrollTop = box.scrollHeight;
+}
+document.getElementById('msg').addEventListener('keydown', function(e){
+  if (e.key === 'Enter') send();
+});
+</script>
+<script src="auth.js"></script>
+</body>
+</html>
