@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оформление заказа — ТехСмена</title>
+<meta name="description" content="Оформление заказа техники с оператором. Одна итоговая цена, без доплат.">
+<link rel="icon" href="logo-h-armenian.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">
+      <span class="mark"><img src="logo-mark.png" alt=""></span>
+      ТехСмена
+    </div>
+    <div class="spacer"></div>
+    <button class="city-btn">Москва <i>▾</i></button>
+    <a class="phone" href="tel:+74950000000">+7 495 000-00-00</a>
+      <a class="btn btn-ghost auth-out" href="vhod.html">Войти</a>
+      <a class="btn btn-ghost auth-in" href="kabinet.html">Кабинет</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" style="padding-top:24px">
+    <a href="ispolnitel.html" style="font-size:13.5px;color:var(--muted);text-decoration:none">← Назад к машине</a>
+    <h1 style="margin-top:14px;font-size:clamp(26px,4vw,38px)">Оформление заказа</h1>
+    <p class="lead" style="margin:10px 0 20px">Одна цена на всё. Считать ничего не нужно.</p>
+
+    <div class="seg" style="margin-bottom:24px">
+      <button class="on" onclick="setMachine('samosval', this)">Самосвал</button>
+      <button onclick="setMachine('exc', this)">Экскаватор</button>
+      <button onclick="setMachine('loader', this)">Погрузчик на час</button>
+    </div>
+
+    <div class="order">
+      <div>
+
+        <div class="card-blk">
+          <div class="blk-h">Машина <a href="ispolnitel.html">Изменить</a></div>
+          <div style="display:flex;gap:16px;align-items:center">
+            <div id="mIcon" style="width:78px;height:62px;border-radius:12px;background:linear-gradient(135deg,#f3efe9,#e9e2d9);display:grid;place-items:center;flex:0 0 78px"></div>
+            <div>
+              <h3 id="mTitle">Самосвал КАМАЗ 20 м³</h3>
+              <div class="meta" id="mOwner">Иван Петров · ★ 4,9 · 127 заказов</div>
+              <div class="meta" id="mNote" style="margin-top:4px"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-blk">
+          <div class="blk-h" id="optsTitle">Что вывезти</div>
+          <div id="opts"></div>
+        </div>
+
+        <div class="card-blk">
+          <div class="blk-h">Что важно знать</div>
+          <textarea class="ta" id="cmt" placeholder="Например: узкий подъезд, во двор не заезжать — газон. Пропуск оформим сами, нужен номер машины."></textarea>
+          <div class="hints">
+            <button type="button" onclick="hint('Узкий подъезд')">Узкий подъезд</button>
+            <button type="button" onclick="hint('Нужен пропуск в центр')">Нужен пропуск</button>
+            <button type="button" onclick="hint('Работа ночью')">Работа ночью</button>
+            <button type="button" onclick="hint('Грунт мёрзлый')">Грунт мёрзлый</button>
+          </div>
+        </div>
+
+        <div class="card-blk">
+          <div class="blk-h">Куда и когда</div>
+          <input class="inp2" type="text" placeholder="Адрес объекта — Москва, Строгино">
+          <input class="inp2" type="text" placeholder="Дата и время — 5 декабря, 8:00">
+          <label class="opt" style="border:0;padding-bottom:0"><input type="checkbox" id="mkad" onchange="recalc()"> Объект за МКАД</label>
+        </div>
+
+        <div class="card-blk">
+          <div class="blk-h" id="dursTitle">На сколько</div>
+          <div class="seg" id="dur"></div>
+        </div>
+
+        <div class="card-blk">
+          <div class="blk-h">Оплата</div>
+          <div class="seg" id="pay">
+            <button class="on">СБП или картой</button>
+            <button>Наличными</button>
+            <button>По счёту</button>
+          </div>
+          <p class="note" style="margin-top:12px">Деньги переводятся напрямую исполнителю. Платформа их не принимает и не хранит.</p>
+        </div>
+
+      </div>
+
+      <aside class="sum-card">
+        <div class="lab">Итого</div>
+        <div class="t" id="total">18 500 ₽</div>
+
+        <ul>
+          <li>Оператор с допусками</li>
+          <li>Топливо в пределах смены</li>
+          <li>Подача по Москве</li>
+          <li>Документы для бухгалтерии</li>
+        </ul>
+
+        <a class="btn btn-primary confirm-btn" href="zayavka.html" style="width:100%;text-align:center">Подтвердить заказ</a>
+        <div class="fine2 auth-out">Для оформления нужен вход — 30 секунд</div>
+        <div class="fine2">Исполнитель подтвердит в течение 15 минут.<br>Цена фиксируется до выезда.</div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer style="margin-top:50px">
+  <div class="wrap foot">
+    <div>
+      <div class="logo" style="font-size:16px;margin-bottom:10px">
+        <span class="mark"><img src="logo-mark.png" alt=""></span>
+        ТехСмена
+      </div>
+      <div>Москва и область · ежедневно 8:00–22:00</div>
+    </div>
+    <div style="display:flex;gap:28px;flex-wrap:wrap">
+      <a href="index.html">Главная</a>
+      <a href="#">Оферта</a>
+      <a href="#">Политика данных</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+var ICON_HAUL = '<svg width="54" height="36" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>';
+var ICON_SPEC = '<svg width="54" height="36" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="26" width="30" height="14" rx="3"/><path d="M48 30L68 18"/><path d="M68 18l-6 14"/><path d="M61 31h11v6H61z"/><circle cx="26" cy="44" r="4.4"/><circle cx="42" cy="44" r="4.4"/></svg>';
+
+var MACHINES = {
+  samosval: {
+    title: 'Самосвал КАМАЗ 20 м³',
+    owner: 'Иван Петров · ★ 4,9 · 127 заказов',
+    note:  'Навесного оборудования нет — это самосвал',
+    icon: ICON_HAUL,
+    optsTitle: 'Что везём',
+    opts: [
+      {kind:'materials',
+       deliver:['Песок','Щебень','ПГС','Чернозём','Керамзит','Гравий'],
+       remove:['Грунт','Строительный мусор','Бой кирпича','Бой бетона','Снег']}
+    ],
+    dursTitle: 'Сколько работы',
+    durs: [
+      {label:'Один рейс', price:4500},
+      {label:'3 рейса', price:13500},
+      {label:'Смена 8 часов', price:18500}
+    ]
+  },
+  loader: {
+    title: 'Мини-погрузчик Bobcat S770',
+    owner: 'Алексей Гринь · ★ 4,7 · 58 заказов',
+    note:  'Берёт короткие заказы — от одного часа',
+    icon: ICON_SPEC,
+    optsTitle: 'Навесное оборудование',
+    opts: [
+      {kind:'checkbox', label:'Ковш', add:0},
+      {kind:'checkbox', label:'Гидромолот', add:2000},
+      {kind:'checkbox', label:'Щётка', add:1000}
+    ],
+    dursTitle: 'На сколько',
+    durs: [
+      {label:'1 час', price:5500},
+      {label:'4 часа', price:12000},
+      {label:'Смена 8 часов', price:17500}
+    ]
+  },
+
+  exc: {
+    title: 'Экскаватор полноповоротный Hitachi',
+    owner: 'Сергей Кузнецов · ★ 4,8 · 91 заказ',
+    note:  'Навесное: ковш, гидромолот, гидроножницы',
+    icon: ICON_SPEC,
+    optsTitle: 'Навесное оборудование',
+    opts: [
+      {kind:'checkbox', label:'Гидромолот', add:2000},
+      {kind:'checkbox', label:'Гидроножницы', add:3500}
+    ],
+    dursTitle: 'На сколько',
+    durs: [
+      {label:'4 часа', price:13200},
+      {label:'Смена 8 часов', price:22000}
+    ]
+  }
+};
+
+var CUR = 'samosval';
+var DUR = 0;
+
+function money(n){ return n.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽'; }
+
+function recalc(){
+  var m = MACHINES[CUR];
+  var sum = m.durs[DUR].price;
+  document.querySelectorAll('#opts input[data-add]').forEach(function(c){
+    if (c.checked) sum += Number(c.dataset.add);
+  });
+  if (document.getElementById('mkad').checked) sum += 3000;
+  document.getElementById('total').textContent = money(sum);
+}
+
+function renderDurs(){
+  var m = MACHINES[CUR];
+  var box = document.getElementById('dur');
+  box.innerHTML = '';
+  m.durs.forEach(function(d, i){
+    var b = document.createElement('button');
+    b.textContent = d.label;
+    if (i === DUR) b.classList.add('on');
+    b.addEventListener('click', function(){
+      box.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      DUR = i;
+      recalc();
+    });
+    box.appendChild(b);
+  });
+}
+
+function setMachine(key, btn){
+  CUR = key;
+  DUR = 0;
+  if (btn){
+    btn.parentElement.querySelectorAll('button').forEach(function(b){ b.classList.remove('on'); });
+    btn.classList.add('on');
+  }
+  var m = MACHINES[key];
+  document.getElementById('mTitle').textContent = m.title;
+  document.getElementById('mOwner').textContent = m.owner;
+  document.getElementById('mNote').textContent = m.note;
+  document.getElementById('mIcon').innerHTML = m.icon;
+  document.getElementById('optsTitle').textContent = m.optsTitle;
+  document.getElementById('dursTitle').textContent = m.dursTitle;
+
+  var box = document.getElementById('opts');
+  box.innerHTML = '';
+  m.opts.forEach(function(o){
+    if (o.kind === 'materials'){
+      var dir = document.createElement('div');
+      dir.className = 'seg';
+      dir.style.marginBottom = '4px';
+      var bDel = document.createElement('button');
+      bDel.textContent = 'Привезти'; bDel.className = 'on';
+      var bRem = document.createElement('button');
+      bRem.textContent = 'Вывезти';
+      dir.appendChild(bDel); dir.appendChild(bRem);
+      box.appendChild(dir);
+
+      var mats = document.createElement('div');
+      mats.className = 'mats';
+      box.appendChild(mats);
+
+      function paint(list){
+        mats.innerHTML = '';
+        list.forEach(function(name, i){
+          var b = document.createElement('button');
+          b.textContent = name;
+          if (i === 0) b.classList.add('on');
+          b.addEventListener('click', function(){
+            mats.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+            b.classList.add('on');
+          });
+          mats.appendChild(b);
+        });
+      }
+      paint(o.deliver);
+      bDel.addEventListener('click', function(){
+        bDel.classList.add('on'); bRem.classList.remove('on'); paint(o.deliver);
+      });
+      bRem.addEventListener('click', function(){
+        bRem.classList.add('on'); bDel.classList.remove('on'); paint(o.remove);
+      });
+      return;
+    }
+
+    var l = document.createElement('label');
+    l.className = 'opt';
+    var inp = document.createElement('input');
+    inp.type = o.kind;
+    if (o.checked){ inp.checked = true; }
+    if (o.add){ inp.dataset.add = o.add; }
+    inp.addEventListener('change', recalc);
+    l.appendChild(inp);
+    l.appendChild(document.createTextNode(' ' + o.label));
+    box.appendChild(l);
+  });
+
+  renderDurs();
+  recalc();
+}
+
+document.querySelectorAll('#pay button').forEach(function(b){
+  b.addEventListener('click', function(){
+    b.parentElement.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+  });
+});
+
+
+function hint(text){
+  var t = document.getElementById('cmt');
+  t.value = t.value ? (t.value.replace(/\s*$/, '') + ', ' + text.toLowerCase()) : text;
+  t.focus();
+}
+
+setMachine('samosval', null);
+</script>
+<script src="phone.js"></script>
+<script src="auth.js"></script>
+<script src="cities.js"></script>
+</body>
+</html>

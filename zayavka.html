@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заказ №1042 — ТехСмена</title>
+<meta name="description" content="Статус заказа: исполнитель, машина, контакты, связь в чате.">
+<link rel="icon" href="logo-h-armenian.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">
+      <span class="mark"><img src="logo-mark.png" alt=""></span>
+      ТехСмена
+    </div>
+    <div class="spacer"></div>
+    <button class="city-btn">Москва <i>▾</i></button>
+    <a class="phone" href="tel:+74950000000">+7 495 000-00-00</a>
+      <a class="btn btn-ghost auth-out" href="vhod.html">Войти</a>
+      <a class="btn btn-ghost auth-in" href="kabinet.html">Кабинет</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" style="padding-top:24px">
+    <a href="index.html" style="font-size:13.5px;color:var(--muted);text-decoration:none">← На главную</a>
+    <h1 style="margin-top:14px;font-size:clamp(24px,3.6vw,34px)">Заказ №1042</h1>
+    <p class="lead" style="margin:10px 0 0">Самосвал 20 м³ · Строгино · 5 декабря, 8:00</p>
+
+    <div class="seg" style="margin:22px 0 4px">
+      <button onclick="setState(1,this)">Согласование</button>
+      <button class="on" onclick="setState(2,this)">Подтверждён</button>
+      <button onclick="setState(4,this)">Выполнен</button>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:0">Демо: переключите статус, чтобы увидеть, как меняется экран</p>
+
+    <div class="track" id="track">
+      <div class="tr done"><div class="bar"></div><div class="tx">Заявка</div></div>
+      <div class="tr done"><div class="bar"></div><div class="tx">Согласование</div></div>
+      <div class="tr cur"><div class="bar"></div><div class="tx">Подтверждён</div></div>
+      <div class="tr"><div class="bar"></div><div class="tx">В работе</div></div>
+      <div class="tr"><div class="bar"></div><div class="tx">Выполнен</div></div>
+    </div>
+
+    <div class="banner">
+      <div>
+        <div class="st" id="bSt">Подтверждён</div>
+        <h2 id="bTitle">Заказ в работе</h2>
+        <div class="sub" id="bSub">Исполнитель подтвердил. Машина приедет 5 декабря к 8:00.</div>
+      </div>
+      <div class="right">
+        <div class="v">19 500 ₽</div>
+        <div class="l">оплата напрямую исполнителю</div>
+      </div>
+    </div>
+
+    <div class="exec" id="execBlock">
+      <div class="ph">
+        <svg width="50" height="34" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/>
+          <circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/>
+        </svg>
+      </div>
+      <div>
+        <h3>Самосвал КАМАЗ 20 м³</h3>
+        <div class="meta">Иван Петров · <span class="star">★</span> 4,9 · 127 заказов · А123ВС77</div>
+        <div class="meta" id="execPhone">+7 999 123-45-67 · водитель Иван</div>
+      </div>
+      <div class="acts">
+        <button class="btn btn-ghost">Написать</button>
+        <a class="btn btn-primary" href="tel:+79991234567">Позвонить</a>
+      </div>
+    </div>
+
+    <div class="rows">
+      <div class="row3"><span class="k">Что нужно</span><span class="v">Вывоз грунта, 3 рейса</span></div>
+      <div class="row3"><span class="k">Адрес</span><span class="v">Москва, Строгино, ул. Таллинская, 12</span></div>
+      <div class="row3"><span class="k">Когда</span><span class="v">5 декабря, 8:00</span></div>
+      <div class="row3"><span class="k">Оплата</span><span class="v">Переводом исполнителю</span></div>
+      <div class="row3"><span class="k">Комиссия сервиса</span><span class="v">платит исполнитель</span></div>
+    </div>
+
+    <div class="rate-box" id="payBox" hidden>
+      <h3>Оплата заказа</h3>
+      <p class="muted" style="font-size:14px;margin-top:6px">Деньги переводятся напрямую исполнителю — Ивану Петрову. Платформа их не принимает и не хранит.</p>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px">
+        <div style="font-size:27px;font-weight:800;letter-spacing:-.02em">19 500 ₽</div>
+        <a class="btn btn-primary" href="#">Перевести по СБП</a>
+        <button class="btn btn-ghost">Оплатил наличными</button>
+      </div>
+      <p class="note" style="margin-top:12px">После перевода исполнитель подтвердит получение. Если что-то пошло не так — напишите в поддержку.</p>
+    </div>
+
+    <div class="rate-box" id="rateBox" hidden>
+      <h3>Как всё прошло?</h3>
+      <p class="muted" style="font-size:14px;margin-top:6px">Оценка появится у исполнителя после того, как он тоже оценит вас. Так никто не мстит за низкий балл.</p>
+      <div class="stars-pick" id="pick">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <textarea placeholder="Что было хорошо или плохо"></textarea>
+      <button class="btn btn-primary" style="margin-top:12px">Отправить оценку</button>
+    </div>
+
+    <p style="margin-top:18px">
+      <a href="#" style="font-size:13.5px;color:var(--muted)" onclick="event.preventDefault();alert('Заказ отменён (демо)')">Отменить заказ</a>
+    </p>
+  </div>
+</main>
+
+<footer style="margin-top:50px">
+  <div class="wrap foot">
+    <div>
+      <div class="logo" style="font-size:16px;margin-bottom:10px">
+        <span class="mark"><img src="logo-mark.png" alt=""></span>
+        ТехСмена
+      </div>
+      <div>Поддержка 8:00–22:00</div>
+    </div>
+    <div style="display:flex;gap:28px;flex-wrap:wrap">
+      <a href="index.html">Главная</a>
+      <a href="#">Оферта</a>
+      <a href="#">Политика данных</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+var STATES = {
+  1: {st:'На согласовании', title:'Исполнитель взял заявку', sub:'Обсудите детали в чате. Если не сойдётесь — заявка вернётся в ленту, а за вами останется очередь из 2 исполнителей.', cur:2},
+  2: {st:'Подтверждён', title:'Заказ в работе', sub:'Исполнитель подтвердил. Машина приедет 5 декабря к 8:00.', cur:3},
+  4: {st:'Выполнен', title:'Заказ выполнен', sub:'Оплатите удобным способом и оцените исполнителя.', cur:5}
+};
+
+function setState(n, btn){
+  if (btn){
+    btn.parentElement.querySelectorAll('button').forEach(function(b){ b.classList.remove('on'); });
+    btn.classList.add('on');
+  }
+  var s = STATES[n];
+  document.getElementById('bSt').textContent = s.st;
+  document.getElementById('bTitle').textContent = s.title;
+  document.getElementById('bSub').textContent = s.sub;
+
+  document.querySelectorAll('#track .tr').forEach(function(el, i){
+    el.classList.remove('done','cur');
+    if (i + 1 < s.cur) el.classList.add('done');
+    if (i + 1 === s.cur) el.classList.add('cur');
+  });
+
+  document.getElementById('rateBox').hidden = (n !== 4);
+  document.getElementById('payBox').hidden = (n !== 4);
+  document.getElementById('execPhone').textContent = (n === 1)
+    ? 'Контакты откроются после подтверждения'
+    : '+7 999 123-45-67 · водитель Иван';
+}
+
+document.querySelectorAll('#pick span').forEach(function(s, i){
+  s.addEventListener('click', function(){
+    document.querySelectorAll('#pick span').forEach(function(x, j){
+      x.classList.toggle('on', j <= i);
+    });
+  });
+});
+
+setState(2, null);
+</script>
+<script src="auth.js"></script>
+<script src="cities.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Приложение — ТехСмена</title>
+<meta name="description" content="Экраны мобильного приложения: заявки, машины, заказ, статус.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html" style="text-decoration:none">
+      <span class="mark"><img src="logo-mark.png" alt=""></span>
+      ТехСмена
+    </a>
+    <div class="spacer"></div>
+    <a class="btn btn-ghost" href="index.html">На сайт</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" style="padding-top:34px">
+    <h1 style="font-size:clamp(24px,3.4vw,36px)">Приложение: четыре главных экрана</h1>
+    <p class="lead" style="margin-top:12px;max-width:60ch">Одно приложение, две роли внутри. Слева — режим исполнителя, справа — клиента.</p>
+  </div>
+
+  <div class="wrap apps">
+
+    <!-- 1. ВХОДЯЩАЯ ЗАЯВКА -->
+    <div class="device">
+      <div class="scr">
+        <div class="sbar"><span>9:41</span><span>▮▮▮ 📶</span></div>
+        <div class="abar"><h4>Заявки</h4><span class="r">2 новые</span></div>
+        <div class="body">
+
+          <div class="mcard" style="border-left:3px solid #FF6B00">
+            <div class="mrow" style="margin-top:0">
+              <span class="pill hot">осталось 28 мин</span>
+              <span style="font-size:11px;color:#6f6a66">на руки</span>
+            </div>
+            <h5 style="margin-top:9px">Самосвал 20 м³ · вывоз грунта</h5>
+            <p>5 декабря, 8:00 · Строгино<br>3 рейса · ОССиГ оформлен</p>
+            <p style="margin-top:8px;color:#3d3a37;background:#fbf7f2;border-radius:8px;padding:7px 9px">Узкий подъезд, во двор не заезжать — газон</p>
+            <div class="mrow">
+              <span style="font-size:17px;font-weight:800">17 550 ₽</span>
+              <span style="font-size:11px;color:#6f6a66">комиссия 1 950 ₽</span>
+            </div>
+            <div class="mrow">
+              <div class="mbtn">Принять</div>
+              <div class="mbtn ghost">Отклонить</div>
+            </div>
+          </div>
+
+          <div class="mcard" style="opacity:.6">
+            <h5>Бункеровоз 8 м³ · вывоз мусора</h5>
+            <p>7 декабря · Балашиха · один рейс</p>
+            <div class="mrow"><span style="font-size:15px;font-weight:750">8 550 ₽</span><span class="pill grey">осталось 12 мин</span></div>
+          </div>
+
+        </div>
+        <div class="tabbar">
+          <div class="on"><i>📋</i>Заявки</div>
+          <div><i>🚛</i>Машины</div>
+          <div><i>₽</i>Доход</div>
+          <div><i>👤</i>Профиль</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. МОИ МАШИНЫ -->
+    <div class="device">
+      <div class="scr">
+        <div class="sbar"><span>9:41</span><span>▮▮▮ 📶</span></div>
+        <div class="abar"><h4>Мои машины</h4><span class="r">+</span></div>
+        <div class="body">
+
+          <div class="mcard">
+            <div class="mrow" style="margin-top:0">
+              <div>
+                <h5>Самосвал 20 м³</h5>
+                <p>КАМАЗ · ★ 4,9 · 74 заказа</p>
+              </div>
+              <span class="pill">свободен</span>
+            </div>
+            <div class="mrow">
+              <div class="mbtn ghost">Отметить занятость</div>
+            </div>
+          </div>
+
+          <div class="mcard">
+            <div class="mrow" style="margin-top:0">
+              <div>
+                <h5>Бункеровоз 8 м³</h5>
+                <p>МАЗ · ★ 4,8 · 53 заказа</p>
+              </div>
+              <span class="pill grey">занят до 6 дек</span>
+            </div>
+            <div class="mrow">
+              <div class="mbtn ghost">Отметить свободным</div>
+            </div>
+          </div>
+
+          <div class="mcard" style="background:#141414;border-color:#141414">
+            <div class="lbl" style="color:#b9b3ad">Заработано за декабрь</div>
+            <div class="money" style="color:#fff;margin-top:4px">87 500 ₽</div>
+            <p style="color:#b9b3ad">18 заказов · комиссия 9 722 ₽</p>
+          </div>
+
+        </div>
+        <div class="tabbar">
+          <div><i>📋</i>Заявки</div>
+          <div class="on"><i>🚛</i>Машины</div>
+          <div><i>₽</i>Доход</div>
+          <div><i>👤</i>Профиль</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. КАТАЛОГ (КЛИЕНТ) -->
+    <div class="device">
+      <div class="scr">
+        <div class="sbar"><span>9:41</span><span>▮▮▮ 📶</span></div>
+        <div class="abar"><h4>Что нужно?</h4><span class="r">Москва ▾</span></div>
+        <div class="body">
+
+          <div style="background:#fff;border:1px solid #e9e5e1;border-radius:11px;padding:10px 12px;font-size:12.5px;color:#9a938c;margin-bottom:10px">
+            Найти: песок, вышка, бетон…
+          </div>
+
+          <div class="mcard" style="display:flex;justify-content:space-between;align-items:center">
+            <div><h5>Вывоз грунта и мусора</h5><p>от 9 500 ₽ · 2 машины</p></div>
+            <span style="color:#FF6B00;font-size:16px">→</span>
+          </div>
+          <div class="mcard" style="display:flex;justify-content:space-between;align-items:center">
+            <div><h5>Земляные работы</h5><p>от 16 500 ₽ · 7 машин</p></div>
+            <span style="color:#FF6B00;font-size:16px">→</span>
+          </div>
+          <div class="mcard" style="display:flex;justify-content:space-between;align-items:center">
+            <div><h5>Погрузка и разгрузка</h5><p>от 5 000 ₽ · работа на час</p></div>
+            <span style="color:#FF6B00;font-size:16px">→</span>
+          </div>
+          <div class="mcard" style="display:flex;justify-content:space-between;align-items:center">
+            <div><h5>Подъём и монтаж</h5><p>от 17 000 ₽ · 2 машины</p></div>
+            <span style="color:#FF6B00;font-size:16px">→</span>
+          </div>
+
+        </div>
+        <div class="tabbar">
+          <div class="on"><i>🔍</i>Каталог</div>
+          <div><i>📦</i>Заказы</div>
+          <div><i>💬</i>Чат</div>
+          <div><i>👤</i>Профиль</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. СТАТУС ЗАКАЗА (КЛИЕНТ) -->
+    <div class="device">
+      <div class="scr">
+        <div class="sbar"><span>9:41</span><span>▮▮▮ 📶</span></div>
+        <div class="abar"><h4>Заказ №1042</h4><span class="r">•••</span></div>
+        <div class="body">
+
+          <div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+
+          <div class="mcard" style="background:#141414;border-color:#141414">
+            <div class="lbl" style="color:#FFB27A">Подтверждён</div>
+            <h5 style="color:#fff;font-size:16px;margin-top:5px">Заказ в работе</h5>
+            <p style="color:#b9b3ad">Машина приедет 5 декабря к 8:00</p>
+          </div>
+
+          <div class="mcard">
+            <h5>Иван Петров</h5>
+            <p>Самосвал КАМАЗ 20 м³ · А123ВС77<br>★ 4,9 · 127 заказов</p>
+            <div class="mrow">
+              <div class="mbtn ghost">Написать</div>
+              <div class="mbtn">Позвонить</div>
+            </div>
+          </div>
+
+          <div class="mcard">
+            <p style="margin:0">Куда: Москва, Строгино, ул. Таллинская, 12</p>
+            <p>Когда: 5 декабря, 8:00</p>
+            <div class="mrow">
+              <span style="font-size:16px;font-weight:800">19 500 ₽</span>
+              <span class="pill">оплата исполнителю</span>
+            </div>
+          </div>
+
+        </div>
+        <div class="tabbar">
+          <div><i>🔍</i>Каталог</div>
+          <div class="on"><i>📦</i>Заказы</div>
+          <div><i>💬</i>Чат</div>
+          <div><i>👤</i>Профиль</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer style="margin-top:40px">
+  <div class="wrap foot">
+    <div>
+      <div class="logo" style="font-size:16px;margin-bottom:10px">
+        <span class="mark"><img src="logo-mark.png" alt=""></span>
+        ТехСмена
+      </div>
+      <div>Москва и область</div>
+    </div>
+    <div style="display:flex;gap:28px;flex-wrap:wrap">
+      <a href="index.html">Сайт</a>
+      <a href="kabinet.html">Кабинет</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

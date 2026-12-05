@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кабинет исполнителя — ТехСмена</title>
+<meta name="description" content="Кабинет исполнителя: мои машины, свободен или занят, входящие заявки и заработок.">
+<link rel="icon" href="logo-h-armenian.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">
+      <span class="mark"><img src="logo-mark.png" alt=""></span>
+      ТехСмена
+    </div>
+    <div class="spacer"></div>
+    <button class="city-btn">Москва <i>▾</i></button>
+    <a class="phone" href="index.html">На главную</a>
+    <a class="btn btn-ghost auth-out" href="vhod.html">Войти</a>
+    <a class="btn btn-primary" href="#req">Заявки · 2</a>
+      <a class="btn btn-ghost auth-in" href="kabinet.html">Кабинет</a>
+  </div>
+</header>
+
+<main>
+
+  <div class="wrap" style="padding-top:28px">
+    <div class="cab-top">
+      <div>
+        <h2>Иван Петров</h2>
+        <div class="sub">Проверен · рейтинг 4,9 · 127 заказов</div>
+      </div>
+      <div class="cab-money">
+        <div class="v">87 500 ₽</div>
+        <div class="l">заработано за декабрь</div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:22px">
+        <h2>Мои машины</h2>
+        <p>Отметьте «занят», когда машина на объекте. По умолчанию она считается свободной — так не нужно каждый день подтверждать норму.</p>
+      </div>
+
+      <div class="own">
+        <div class="ph">
+          <svg width="52" height="34" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/>
+            <circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Самосвал 20 м³</h3>
+          <div class="meta">КАМАЗ · кузов 20 м³ · есть допуск к ОССиГ</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 74 заказа</div>
+        </div>
+        <div class="act">
+          <span class="badge"><span class="dot"></span> 3 заказа на неделе</span>
+          <div class="switch" data-id="1">
+            <button class="on" onclick="setState(this,'free')">Свободен</button>
+            <button onclick="setState(this,'busy')">Занят</button>
+          </div>
+        </div>
+      </div>
+      <div class="cal">
+        <div class="has">пн<span>5</span></div>
+        <div class="busy">вт<span>6</span></div>
+        <div class="busy">ср<span>7</span></div>
+        <div>чт<span>8</span></div>
+        <div>пт<span>9</span></div>
+        <div>сб<span>10</span></div>
+        <div>вс<span>11</span></div>
+      </div>
+
+      <div class="own" style="margin-top:22px">
+        <div class="ph">
+          <svg width="52" height="34" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="18" width="42" height="18" rx="2"/><path d="M48 36V26h14l8 10"/>
+            <circle cx="18" cy="43" r="4.4"/><circle cx="36" cy="43" r="4.4"/><circle cx="60" cy="43" r="4.4"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Бункеровоз 8 м³</h3>
+          <div class="meta">МАЗ · бункер 8 м³ · вывоз мусора</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 53 заказа</div>
+        </div>
+        <div class="act">
+          <span class="badge hot"><span class="dot" style="background:#FF6B00"></span> готов через 5 мин</span>
+          <div class="switch" data-id="2">
+            <button class="on" onclick="setState(this,'free')">Свободен</button>
+            <button onclick="setState(this,'busy')">Занят</button>
+          </div>
+        </div>
+      </div>
+      <div class="cal">
+        <div class="busy">пн<span>5</span></div>
+        <div class="busy">вт<span>6</span></div>
+        <div>ср<span>7</span></div>
+        <div>чт<span>8</span></div>
+        <div>пт<span>9</span></div>
+        <div>сб<span>10</span></div>
+        <div>вс<span>11</span></div>
+      </div>
+      <p style="margin-top:18px"><button class="btn btn-ghost">+ Добавить машину</button></p>
+    </div>
+  </section>
+
+  <section id="req" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:22px">
+        <h2>Входящие заявки</h2>
+        <p>Первая заявка уходит вам на 30 минут. Не ответили — уходит следующему.</p>
+      </div>
+
+      <div class="inc" id="inc1">
+        <h3>Самосвал 20 м³ · вывоз грунта</h3>
+        <div class="meta">5 декабря, 8:00 · Строгино · 3 рейса · ОССиГ оформлен</div>
+        <div class="cmt">Узкий подъезд, во двор не заезжать — газон. Пропуск на машину оформим сами.</div>
+        <div class="row2">
+          <span class="timer">осталось 28 минут</span>
+          <button class="btn btn-primary" onclick="accept('inc1','На согласовании')">Взять предварительно</button>
+          <button class="btn btn-ghost" onclick="decline('inc1')">Отклонить</button>
+          <span class="sum">на руки 17 550 ₽</span>
+        </div>
+      </div>
+
+      <div class="inc" id="inc2">
+        <h3>Бункеровоз 8 м³ · вывоз мусора</h3>
+        <div class="meta">7 декабря · Балашиха · один рейс · стройка, 3-й этаж</div>
+        <div class="row2">
+          <span class="timer">осталось 12 минут</span>
+          <button class="btn btn-primary" onclick="accept('inc2','На согласовании')">Взять предварительно</button>
+          <button class="btn btn-ghost" onclick="decline('inc2')">Отклонить</button>
+          <span class="sum">на руки 8 550 ₽</span>
+        </div>
+      </div>
+
+      <p class="note">В заявке показана сумма на руки — уже за вычетом комиссии 10%.</p>
+
+      <div class="rules" style="margin-top:18px">
+        <b>Как это работает.</b> Нажали «Взять предварительно» — заявка закреплена за вами на 30 минут, открылись чат и телефон заказчика. Договорились о деталях — обе стороны нажимают «Договорились», и заказ в работе. Не договорились или время вышло — заявка снова становится свободной. <b>Повторно взять эту же заявку вы уже не сможете</b> — она уйдёт другим, а не вернётся вам.
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:22px">
+        <h2>Заработок</h2>
+      </div>
+      <div class="earn">
+        <div class="m"><div class="v">87 500 ₽</div><div class="l">за декабрь</div></div>
+        <div class="m"><div class="v">18</div><div class="l">заказов выполнено</div></div>
+        <div class="m"><div class="v">4 861 ₽</div><div class="l">средний заказ</div></div>
+        <div class="m"><div class="v">9 722 ₽</div><div class="l">комиссия площадки</div></div>
+      </div>
+      <p class="note">Размещение бесплатное. Комиссия — только с выполненных заказов.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="logo" style="font-size:16px;margin-bottom:10px">
+        <span class="mark"><img src="logo-mark.png" alt=""></span>
+        ТехСмена
+      </div>
+      <div>Кабинет исполнителя · демо</div>
+    </div>
+    <div style="display:flex;gap:28px;flex-wrap:wrap">
+      <a href="index.html">Главная</a>
+      <a href="zayavki.html">Все заявки</a>
+      <a href="#">Оферта</a>
+      <a href="#">Поддержка</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function setState(btn, mode){
+  var box = btn.parentElement;
+  box.querySelectorAll('button').forEach(function(b){ b.classList.remove('on','off'); });
+  btn.classList.add('on');
+  if(mode === 'busy'){ btn.classList.add('off'); }
+}
+function accept(id, text){
+  var el = document.getElementById(id);
+  el.classList.add('gone');
+  el.querySelector('.row2').innerHTML = '<span class="badge"><span class="dot"></span> ' + text + '</span>';
+}
+function decline(id){
+  var el = document.getElementById(id);
+  el.classList.add('gone');
+  el.querySelector('.row2').innerHTML = '<span class="badge" style="background:#f1efec;color:#6f6a66">Отклонено · заявка вернулась в ленту</span>';
+}
+</script>
+<script src="auth.js"></script>
+<script src="cities.js"></script>
+</body>
+</html>

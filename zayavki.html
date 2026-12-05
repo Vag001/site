@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заявки на технику с экипажем — Москва</title>
+<meta name="description" content="Открытые заявки на технику с оператором в Москве. Заказчик публикует задачу, исполнитель берёт её в работу.">
+<link rel="icon" href="logo-h-armenian.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">
+      <span class="mark"><img src="logo-mark.png" alt=""></span>
+      ТехСмена
+    </div>
+    <div class="spacer"></div>
+    <button class="city-btn">Москва <i>▾</i></button>
+    <a class="phone" href="tel:+74950000000">+7 495 000-00-00</a>
+    <a class="btn btn-ghost auth-out" href="vhod.html">Войти</a>
+    <a class="btn btn-primary" href="#form">Оставить заявку</a>
+      <a class="btn btn-ghost auth-in" href="kabinet.html">Кабинет</a>
+  </div>
+</header>
+
+<main>
+
+  <div class="wrap hero">
+    <div style="max-width:720px">
+      <h1>Заявки на технику</h1>
+      <p class="lead">Заказчик описывает задачу и дату. Исполнитель видит её и берёт в работу. Так площадка работает даже там, где машин пока немного.</p>
+    </div>
+  </div>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+
+      <div class="tabs">
+        <button class="tab active" data-tab="exec">Я исполнитель — смотрю заявки</button>
+        <button class="tab" data-tab="client">Я заказчик — оставить заявку</button>
+      </div>
+
+      <!-- ИСПОЛНИТЕЛЬ -->
+      <div id="exec">
+        <div class="sec-head" style="margin-bottom:22px">
+          <h2>Открытые заявки</h2>
+          <p>Сначала взял — тот и работает. Заявка исчезает из списка, как только её приняли.</p>
+        </div>
+
+        <div class="req">
+          <div>
+            <h3>Самосвал 20 м³ · вывоз грунта</h3>
+            <div class="meta">5 декабря, 8:00 · Строгино · 3 рейса · ОССиГ оформлен</div>
+            <div class="deadline" data-hours="6"></div>
+            <div class="cmt">Узкий подъезд, во двор не заезжать — газон. Пропуск на машину оформим сами.</div>
+          </div>
+          <div class="right">
+            <div class="sum">19 500 ₽</div>
+            <div style="font-size:11.5px;color:var(--muted)">цена заказчика</div>
+            <button class="btn btn-primary" style="margin-top:8px">Взять по этой цене</button>
+            <button class="btn btn-ghost" style="margin-top:6px" onclick="bid(this)">Предложить свою</button>
+          </div>
+        </div>
+
+        <div class="req">
+          <div>
+            <h3>Экскаватор-погрузчик · копка траншеи</h3>
+            <div class="meta">6 декабря · Химки · одна смена · подъезд свободный</div>
+            <div class="deadline" data-hours="31"></div>
+          </div>
+          <div class="right">
+            <div class="sum">18 500 ₽</div>
+            <button class="btn btn-primary" style="margin-top:8px">Взять заказ</button>
+          </div>
+        </div>
+
+        <div class="req" style="border-style:dashed;background:#fbfaf8">
+          <div>
+            <h3>Автовышка 18 м · монтаж вывески</h3>
+            <div class="meta">4 декабря, 10:00 · ЦАО · 4 часа · пропуск в центр есть</div>
+            <div class="meta" style="color:#B35400;font-weight:650;margin-top:6px">На согласовании до 14:30</div>
+          </div>
+          <div class="right">
+            <div class="sum">17 000 ₽</div>
+            <button class="btn btn-ghost" style="margin-top:8px" onclick="joinQueue(this)">Встать в очередь</button>
+          </div>
+        </div>
+
+        <div class="req">
+          <div>
+            <h3>Бункеровоз 8 м³ · вывоз мусора</h3>
+            <div class="meta">7 декабря · Балашиха · один рейс · стройка, 3-й этаж</div>
+          </div>
+          <div class="right">
+            <div class="sum">9 500 ₽</div>
+            <button class="btn btn-primary" style="margin-top:8px">Взять заказ</button>
+          </div>
+        </div>
+
+        <div class="req">
+          <div>
+            <h3>Ассенизатор · откачка септика</h3>
+            <div class="meta">9 декабря · Одинцово · дача, 4 м³</div>
+          </div>
+          <div class="right">
+            <div class="sum">7 000 ₽</div>
+            <button class="btn btn-primary" style="margin-top:8px">Взять заказ</button>
+          </div>
+        </div>
+
+        <p class="note">Заявки приходят со всей Москвы и области. Заявка «на согласовании» уже занята, но если договориться не получится — она достанется первому в очереди. Чтобы брать заявки, нужно зарегистрировать машину и загрузить документы.</p>
+      </div>
+
+      <!-- ЗАКАЗЧИК -->
+      <div id="client" hidden>
+        <div class="sec-head" style="margin-bottom:22px">
+          <h2>Оставить заявку</h2>
+          <p>Опишите задачу — исполнители увидят её и откликнутся. Платить за размещение не нужно.</p>
+        </div>
+
+        <div class="card-blk" style="max-width:680px;margin-bottom:18px">
+          <div class="blk-h">Что нужно <a href="#" onclick="event.preventDefault()">+ Добавить машину</a></div>
+
+          <div class="oline">
+            <span class="num">1</span>
+            <div>
+              <h3>Самосвал 20 м³</h3>
+              <div class="meta">Вывезти грунт · 5 декабря, 8:00 · Строгино</div>
+            </div>
+            <a href="#" class="x" onclick="event.preventDefault()">убрать</a>
+          </div>
+
+          <div class="oline">
+            <span class="num">2</span>
+            <div>
+              <h3>Погрузчик</h3>
+              <div class="meta">Загрузить самосвал · 5 декабря, 8:00 · Строгино</div>
+            </div>
+            <a href="#" class="x" onclick="event.preventDefault()">убрать</a>
+          </div>
+
+          <div class="card-blk" style="margin-top:14px">
+            <div class="blk-h">Отклики <span style="font-size:12px;color:var(--muted);font-weight:650">3 предложения · цены других участников скрыты</span></div>
+
+            <div class="oline">
+              <span class="num">1</span>
+              <div>
+                <h3>Иван Петров · <span class="star">★</span> 4,9 · 127 заказов</h3>
+                <div class="meta">Самосвал КАМАЗ 20 м³ · 2,4 км · подача за 2 часа</div>
+              </div>
+              <div style="margin-left:auto;text-align:right">
+                <div style="font-weight:800;font-size:15px">19 500 ₽</div>
+                <button class="btn btn-primary" style="margin-top:6px;padding:8px 14px;font-size:13px">Выбрать</button>
+              </div>
+            </div>
+
+            <div class="oline">
+              <span class="num">2</span>
+              <div>
+                <h3>Сергей Кузнецов · <span class="star">★</span> 4,8 · 91 заказ</h3>
+                <div class="meta">Самосвал HOWO 20 м³ · 6,1 км · подача за 3 часа</div>
+              </div>
+              <div style="margin-left:auto;text-align:right">
+                <div style="font-weight:800;font-size:15px">18 000 ₽</div>
+                <button class="btn btn-ghost" style="margin-top:6px;padding:8px 14px;font-size:13px">Выбрать</button>
+              </div>
+            </div>
+
+            <div class="oline">
+              <span class="num">3</span>
+              <div>
+                <h3>Пётр Смирнов · <span class="star">★</span> 4,6 · 24 заказа</h3>
+                <div class="meta">Самосвал МАЗ 20 м³ · 9,8 км · подача за 4 часа</div>
+              </div>
+              <div style="margin-left:auto;text-align:right">
+                <div style="font-weight:800;font-size:15px">21 000 ₽</div>
+                <button class="btn btn-ghost" style="margin-top:6px;padding:8px 14px;font-size:13px">Выбрать</button>
+              </div>
+            </div>
+
+            <p class="note" style="margin-top:14px">Дешевле — не всегда лучше. Смотрите на рейтинг, расстояние и время подачи: самый низкий ценник часто даёт самый поздний приезд.</p>
+
+            <div class="partial" style="background:#f4f7f3;border-color:#dbe6d8">
+              <h4 style="color:#2b5b33">15 минут на замену</h4>
+              <p style="color:#4d6b51">После выбора у вас есть 15 минут, чтобы передумать. Остальные отклики остаются в резерве — если переключитесь, заказ сразу уйдёт следующему. Первый получит «отменён» и больше не сможет взять эту заявку.</p>
+            </div>
+          </div>
+
+          <div class="partial">
+            <div class="pbar"><span style="width:50%"></span></div>
+            <h4>Собрано 1 из 2</h4>
+            <p>Самосвал подтверждён. Погрузчик ищем — осталось 2 часа. Если не найдём до 18:00, заказ отменится целиком и вы ничего не заплатите.</p>
+            <div class="pacts">
+              <button type="button">Искать дальше</button>
+              <button type="button">Выполнить только самосвал</button>
+              <button type="button">Перенести на другую дату</button>
+            </div>
+          </div>
+
+          <p class="note" style="margin-top:14px">Это одна задача. Сначала показываем исполнителей, у которых есть обе машины — это один платёж и один ответственный. Если таких нет — предложим двоих: тогда два платежа и две договорённости. Заказ считается собранным, только когда подтверждены все машины.</p>
+        </div>
+
+        <div class="form-wrap" style="margin-top:0">
+          <div>
+            <h2>Расскажите, что нужно</h2>
+            <p>Чем точнее дата и адрес, тем быстрее возьмут заказ. Если нужна машина срочно — позвоните, так быстрее.</p>
+            <p style="margin-top:16px;font-size:14px">Публикация заявки бесплатна и ни к чему не обязывает.</p>
+          </div>
+          <form id="form" onsubmit="event.preventDefault();this.querySelector('button').textContent='Заявка опубликована ✓';">
+            <div><label for="tel">Телефон</label><input id="tel" type="tel" placeholder="+7 999 000-00-00" required></div>
+            <div><label for="need">Что нужно</label><input id="need" type="text" placeholder="Самосвал, вывезти грунт"></div>
+            <div><label for="addr">Адрес объекта</label><input id="addr" type="text" placeholder="Москва, Строгино"></div>
+            <div><label for="when">Когда</label><input id="when" type="text" placeholder="5 декабря, утро"></div>
+            <button class="btn btn-primary" type="submit">Опубликовать заявку</button>
+            <div class="fine">Нажимая, вы соглашаетесь с политикой обработки данных</div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Зачем это нужно</h2>
+      </div>
+      <div class="grid3">
+        <div class="feat">
+          <div class="ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <h3>Работает без плотности</h3>
+          <p>Для заказа «сейчас» нужно двадцать машин рядом. Для заявки на дату хватит трёх.</p>
+        </div>
+        <div class="feat">
+          <div class="ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          </div>
+          <h3>Видно спрос</h3>
+          <p>По заявкам понятно, какая техника нужна в городе и в каком районе.</p>
+        </div>
+        <div class="feat">
+          <div class="ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l7-5 7 5"/></svg>
+          </div>
+          <h3>Не простаивает</h3>
+          <p>Владелец видит заказы на будущие даты и загружает машину заранее.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="logo" style="font-size:16px;margin-bottom:10px">
+        <span class="mark"><img src="logo-mark.png" alt=""></span>
+        ТехСмена
+      </div>
+      <div>Москва и область · ежедневно 8:00–22:00</div>
+      <div style="margin-top:6px"><a href="tel:+74950000000">+7 495 000-00-00</a></div>
+    </div>
+    <div style="display:flex;gap:28px;flex-wrap:wrap">
+      <a href="index.html">Главная</a>
+      <a href="#">Оферта</a>
+      <a href="#">Политика данных</a>
+      <a href="#">Реквизиты</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function joinQueue(btn){
+  var box = btn.parentElement;
+  btn.remove();
+  var d = document.createElement('div');
+  d.style.cssText = 'margin-top:10px;font-size:13.5px;font-weight:700;color:#B35400';
+  d.textContent = 'Вы 2-й в очереди';
+  var a = document.createElement('a');
+  a.href = '#'; a.textContent = 'Выйти из очереди';
+  a.style.cssText = 'display:block;margin-top:4px;font-size:12.5px;color:#6f6a66';
+  a.onclick = function(e){ e.preventDefault(); d.remove(); a.remove(); };
+  box.appendChild(d); box.appendChild(a);
+}
+
+
+function bid(btn){
+  var box = btn.parentElement;
+  var row = document.createElement('div');
+  row.style.cssText = 'display:flex;gap:6px;align-items:center;margin-top:8px';
+  var inp = document.createElement('input');
+  inp.value = '21 000';
+  inp.style.cssText = 'width:96px;padding:9px 10px;border:1px solid #e9e5e1;border-radius:9px;font-family:inherit;font-size:13.5px';
+  var send = document.createElement('button');
+  send.className = 'btn btn-primary';
+  send.style.cssText = 'padding:9px 12px;font-size:13px';
+  send.textContent = 'Отправить';
+  send.addEventListener('click', function(){
+    box.innerHTML = '<span class="badge"><span class="dot"></span> Предложение отправлено</span>'
+      + '<div style="font-size:12px;color:#6f6a66;margin-top:6px">Ждём ответа заказчика</div>';
+  });
+  btn.remove();
+  box.querySelector('.btn-primary').remove();
+  row.appendChild(inp);
+  row.appendChild(send);
+  box.appendChild(row);
+}
+
+
+function tickDeadlines(){
+  document.querySelectorAll('.deadline').forEach(function(el){
+    var h = Number(el.dataset.hours) || 0;
+    if (!el._dl){ el._dl = Date.now() + h * 3600 * 1000; }
+    var left = el._dl - Date.now();
+    if (left <= 0){
+      el.textContent = 'Сбор предложений закрыт';
+      el.classList.add('closed');
+      return;
+    }
+    var hh = Math.floor(left / 3600000);
+    var mm = Math.floor((left % 3600000) / 60000);
+    el.textContent = 'Предложения принимаются ещё ' + hh + ' ч ' + mm + ' мин';
+  });
+}
+tickDeadlines();
+setInterval(tickDeadlines, 30000);
+
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click', function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active')});
+    t.classList.add('active');
+    document.getElementById('exec').hidden = (t.dataset.tab !== 'exec');
+    document.getElementById('client').hidden = (t.dataset.tab !== 'client');
+  });
+});
+</script>
+<script src="phone.js"></script>
+<script src="auth.js"></script>
+<script src="cities.js"></script>
+</body>
+</html>

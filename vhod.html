@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вход — ТехСмена</title>
+<meta name="description" content="Вход по номеру телефона. Один аккаунт для заказов и для своей техники.">
+<link rel="icon" href="logo-h-armenian.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html" style="text-decoration:none">
+      <span class="mark"><img src="logo-mark.png" alt=""></span>
+      ТехСмена
+    </a>
+    <div class="spacer"></div>
+    <a class="phone" href="tel:+74950000000">+7 495 000-00-00</a>
+  </div>
+</header>
+
+<main class="auth-wrap">
+  <div class="auth">
+
+    <div id="step1">
+      <h1>Вход или регистрация</h1>
+      <p class="sub">Один аккаунт для заказов и для своей техники. Введите номер — пришлём код.<br>Если номера ещё нет в системе, аккаунт создастся сам.</p>
+
+      <div class="field">
+        <label for="tel">Номер телефона</label>
+        <input class="inp2" id="tel" type="tel" placeholder="+7 999 000-00-00" style="margin-top:0">
+      </div>
+
+      <label class="consent" id="consentBox">
+        <input type="checkbox" id="consent">
+        <span>Согласен на обработку персональных данных согласно <a href="#">политике</a>. Спрашиваем один раз — при регистрации.</span>
+      </label>
+
+      <button class="btn btn-primary" onclick="toCode()">Получить код</button>
+
+      <div class="legal">Номер нужен, чтобы исполнитель связался с вами. Рассылок не отправляем.</div>
+    </div>
+
+    <div id="step2" hidden>
+      <h1>Введите код</h1>
+      <p class="sub">Отправили на <b id="phoneShown">+7 999 000-00-00</b>. Код действует 5 минут.</p>
+
+      <div class="field">
+        <label for="code">Код из SMS</label>
+        <input class="inp2 code" id="code" type="text" inputmode="numeric" maxlength="6" placeholder="••••">
+      </div>
+
+      <button class="btn btn-primary" onclick="done()">Войти</button>
+
+      <a class="back" onclick="toPhone()">← Изменить номер</a>
+      <div class="legal">Демо: введите любые 4 цифры</div>
+    </div>
+
+    <div id="step3" hidden>
+      <h1>Заполните профиль</h1>
+      <p class="sub">Три поля — и всё. Остальное спросим только тогда, когда понадобится.</p>
+
+      <div class="field">
+        <label for="first">Имя</label>
+        <input class="inp2" id="first" type="text" placeholder="Иван" style="margin-top:0">
+      </div>
+
+      <div class="field">
+        <label for="last">Фамилия</label>
+        <input class="inp2" id="last" type="text" placeholder="Петров" style="margin-top:0">
+      </div>
+
+      <div class="field">
+        <label for="mail">Электронная почта</label>
+        <input class="inp2" id="mail" type="email" placeholder="ivan@example.ru" style="margin-top:0">
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">Для документов и связи. Не для рассылок.</div>
+      </div>
+
+      <div class="field">
+        <label for="city">Город</label>
+        <input class="inp2" id="city" type="text" value="Москва" style="margin-top:0">
+      </div>
+
+      <button class="btn btn-primary" onclick="saveNick()">Сохранить и продолжить</button>
+      <a class="back" onclick="skipNick()">Заполню позже</a>
+
+      <div class="legal">
+        ИНН спросим, только если нужен счёт.<br>
+        Документы на технику — если будете сдавать её через площадку.<br>
+        Всё можно изменить в кабинете.
+      </div>
+    </div>
+
+    <div id="step4" hidden>
+      <h1>Готово</h1>
+      <p class="sub">Вы вошли. В кабинете — ваши заказы и ваша техника, если вы её сдаёте.</p>
+      <div class="ok" id="whoShown"></div>
+      <a class="btn btn-primary" href="kabinet.html" style="display:block;text-align:center">В кабинет</a>
+    </div>
+
+  </div>
+</main>
+
+<script>
+try {
+  if (localStorage.getItem('ts_consent') === '1') {
+    document.getElementById('consentBox').hidden = true;
+  }
+} catch(e) {}
+
+function toCode(){
+  var t = document.getElementById('tel').value.trim();
+  if (!t){ document.getElementById('tel').focus(); return; }
+
+  var box = document.getElementById('consentBox');
+  if (!box.hidden && !document.getElementById('consent').checked){
+    box.classList.add('err');
+    return;
+  }
+  document.getElementById('phoneShown').textContent = t;
+  document.getElementById('step1').hidden = true;
+  document.getElementById('step2').hidden = false;
+  document.getElementById('code').focus();
+}
+function toPhone(){
+  document.getElementById('step2').hidden = true;
+  document.getElementById('step1').hidden = false;
+}
+function done(){
+  var c = document.getElementById('code').value.trim();
+  if (c.length < 4){ document.getElementById('code').focus(); return; }
+  document.getElementById('step2').hidden = true;
+  document.getElementById('step3').hidden = false;
+  document.getElementById('first').focus();
+}
+
+function finish(who){
+  try { localStorage.setItem('ts_consent','1'); } catch(e) {}
+  if (window.tsLogin) window.tsLogin();
+  document.getElementById('step3').hidden = true;
+  document.getElementById('step4').hidden = false;
+  document.getElementById('whoShown').textContent = who;
+}
+
+function saveNick(){
+  var f = document.getElementById('first').value.trim();
+  var l = document.getElementById('last').value.trim();
+  var c = document.getElementById('city').value.trim();
+  var name = (f + ' ' + l).trim();
+  var parts = [];
+  parts.push(name ? ('Вы: ' + name) : 'Вы: без имени — в заявках будет «Заказчик»');
+  if (c) parts.push(c);
+  finish(parts.join(' · '));
+}
+
+function skipNick(){
+  finish('Профиль можно заполнить позже в кабинете');
+}
+document.getElementById('tel').addEventListener('keydown', function(e){ if (e.key === 'Enter') toCode(); });
+document.getElementById('consent').addEventListener('change', function(){ document.getElementById('consentBox').classList.remove('err'); });
+document.getElementById('code').addEventListener('keydown', function(e){ if (e.key === 'Enter') done(); });
+document.getElementById('first').addEventListener('keydown', function(e){ if (e.key === 'Enter') saveNick(); });
+document.getElementById('last').addEventListener('keydown', function(e){ if (e.key === 'Enter') saveNick(); });
+</script>
+<script src="phone.js"></script>
+<script src="auth.js"></script>
+<script src="cities.js"></script>
+</body>
+</html>

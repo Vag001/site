@@ -1,0 +1,400 @@
+# -*- coding: utf-8 -*-
+"""Генератор: услуги -> страницы. Данные -> index.html + usluga-*.html."""
+import json, re, random, os
+
+# ---------------------------------------------------------------- машины
+# name, spec, price, unit, meta, [services]
+DATA = [
+ ("Экскаватор-погрузчик JCB 3CX","ковш 1 м³","18 500 ₽","смена","2,4 км · оператор с допусками",["zemlyanye","pogruzka"]),
+ ("Экскаватор полноповоротный","ковш 0,8 м³","22 000 ₽","смена","8,3 км · колёсный",["zemlyanye"]),
+ ("Экскаватор гусеничный","5 т · ковш 0,25 м³","16 500 ₽","смена","5,7 км · мини",["zemlyanye"]),
+ ("Мини-погрузчик Bobcat S770","г/п 1 т","17 500 ₽","смена","1,9 км · ковш и гидромолот",["zemlyanye","pogruzka"]),
+ ("Сваебой","свая до 12 м","35 000 ₽","смена","14,2 км · дизельный",["zemlyanye"]),
+ ("Буровая установка","глубина 30 м","30 000 ₽","смена","11,5 км · шнековая",["zemlyanye"]),
+ ("Мульчер","захват 2 м","28 000 ₽","смена","16,8 км · на гусеницах",["zemlyanye"]),
+ ("Самосвал 15 м³","кузов 15 м³","16 500 ₽","смена","4,6 км · маневренный",["vyvoz","syphuchie"]),
+ ("Самосвал 25 м³","кузов 25 м³","22 000 ₽","смена","9,1 км · для больших объёмов",["vyvoz","syphuchie"]),
+ ("Самосвал 30 м³","кузов 30 м³","26 000 ₽","смена","11,2 км · для больших объёмов",["vyvoz","syphuchie"]),
+ ("Самосвал 35 м³","кузов 35 м³","29 000 ₽","смена","14,7 км · максимальный кузов",["vyvoz","syphuchie"]),
+ ("Автовышка 22 м","высота 22 м","21 000 ₽","смена","6,2 км · оператор в люльке",["podem"]),
+ ("Автовышка 28 м","высота 28 м","26 000 ₽","смена","11,4 км · для высотных работ",["podem"]),
+ ("Трал 60 т","60 т · длина 15 м","32 000 ₽","смена","24,0 км · низкорамный",["perevozka"]),
+ ("Низкорамник 30 т","30 т · длина 11 м","21 000 ₽","смена","16,3 км · для мини-техники",["perevozka"]),
+ ("Бункеровоз 20 м³","бункер 20 м³","14 000 ₽","рейс","7,8 км · вывоз мусора",["vyvoz"]),
+ ("Мини-погрузчик Case SR175","г/п 0,9 т","16 000 ₽","смена","5,3 км · ковш и щётка",["pogruzka","zemlyanye"]),
+ ("Экскаватор-погрузчик JCB 4CX","ковш 1,2 м³","21 000 ₽","смена","12,8 км · с гидромолотом",["pogruzka","zemlyanye"]),
+ ("Каток","10 т · вибро","14 000 ₽","смена","7,2 км · грунтовый",["dorozhnye"]),
+ ("Асфальтоукладчик","ширина 5 м","32 000 ₽","смена","18,4 км · гусеничный",["dorozhnye"]),
+ ("Грейдер","отвал 3,7 м","26 000 ₽","смена","21,0 км · самоходный",["dorozhnye"]),
+ ("Бетононасос","подача 38 м","45 000 ₽","смена","15,7 км · стационарный",["dorozhnye"]),
+ ("Автовышка 18 м","высота 18 м","17 000 ₽","смена","3,8 км · оператор в люльке",["podem"]),
+ ("Автокран 25 т","25 т · стрела 21 м","24 000 ₽","смена","7,5 км · с оператором",["podem"]),
+ ("Самосвал 20 м³","кузов 20 м³","19 500 ₽","смена","5,1 км · вывоз по ОССиГ",["vyvoz","syphuchie"]),
+ ("Бункеровоз 8 м³","бункер 8 м³","9 500 ₽","рейс","4,2 км · вывоз мусора",["vyvoz"]),
+ ("Газель 1,5 т","1,5 т · 12 м³","6 500 ₽","смена","3,1 км · 3,0 × 2,0 × 2,0 м · тент",["gruzoperevozki"]),
+ ("Грузовик 5 т","5 т · 32 м³","12 500 ₽","смена","4,7 км · 6,2 × 2,3 × 2,3 м · тент",["gruzoperevozki"]),
+ ("Грузовик 10 т","10 т · 48 м³","17 000 ₽","смена","7,8 км · 8,0 × 2,4 × 2,5 м · тент",["gruzoperevozki"]),
+ ("Фура 20 т","20 т · 82 м³","28 000 ₽","смена","12,6 км · 13,6 × 2,45 × 2,7 м · тент",["gruzoperevozki"]),
+ ("Автоманипулятор 10 т","10 т · стрела 8 м","21 000 ₽","смена","6,1 км · борт 6,2 м",["gruzoperevozki","pogruzka"]),
+ ("Трал 40 т","40 т · длина 13 м","25 000 ₽","смена","19,5 км · низкорамный",["perevozka"]),
+ ("Рефрижератор 20 т","20 т · −18 °C","30 000 ₽","смена","13,9 км · 82 м³",["gruzoperevozki"]),
+ ("Бетоновоз 8 м³","до 8 м³ за рейс","от 45 000 ₽","рейс","12,3 км · бетон М300",["gruzoperevozki"]),
+ ("Негабарит","до 40 т","по запросу","рейс","17,0 км · с разрешениями",["gruzoperevozki"]),
+ ("Такелаж","до 20 т","по запросу","смена","9,8 км · бригада с оснасткой",["gruzoperevozki"]),
+ ("Ассенизатор 4 м³","бочка 4 м³","7 000 ₽","выезд","9,4 км · септик и биотуалет",["kommunal"]),
+ ("Подметально-уборочная","бункер 2 м³","12 000 ₽","смена","6,9 км · с водителем",["kommunal"]),
+ ("Поливомоечная","цистерна 6 м³","10 000 ₽","смена","8,1 км · с водителем",["kommunal"]),
+ ("Вывоз снега","погрузчик + самосвал","8 000 ₽","смена","6,5 км · зимний сезон",["kommunal"]),
+ ("Эвакуатор","до 3,5 т","5 000 ₽","выезд","5,5 км · круглосуточно",["kommunal"]),
+ ("Дизель-генератор","30 кВт","4 500 ₽","смена","2,6 км · с заправкой",["oborudovanie"]),
+ ("Световая башня","освещение 2000 м²","3 500 ₽","смена","5,4 км · дизельная",["oborudovanie"]),
+ ("Компрессор","10 бар · 5 м³/мин","4 000 ₽","смена","6,7 км · дизельный",["oborudovanie"]),
+ ("Сварочный агрегат","300 А","3 000 ₽","смена","3,9 км · дизельный",["oborudovanie"]),
+ ("Мотопомпа","1000 л/мин","2 500 ₽","смена","4,1 км · для водоотлива",["oborudovanie"]),
+ ("Заправка топливом","до 5000 л","3 000 ₽","выезд","в пределах МКАД · на объект",["oborudovanie"]),
+ ("Бытовка","6 × 2,4 м","1 500 ₽","сутки","с доставкой · утеплённая",["oborudovanie"]),
+ ("Контейнер 20 футов","6 × 2,4 м","2 000 ₽","сутки","с доставкой · склад",["oborudovanie"]),
+ ("Биотуалет","на 200 посещений","1 200 ₽","сутки","с обслуживанием",["oborudovanie"]),
+ ("Строительные леса","высота до 20 м","12 000 ₽","месяц","с монтажом",["oborudovanie"]),
+ ("Опалубка","комплект на 100 м²","15 000 ₽","месяц","с доставкой",["oborudovanie"]),
+ ("Бетонолом","удар 1500 Дж","15 000 ₽","смена","4,8 км · электрический",["spetraboty"]),
+ ("Чистка колодцев","глубина до 8 м","6 000 ₽","выезд","10,2 км · с видеоинспекцией",["spetraboty"]),
+ ("Бурение скважин","глубина до 60 м","по запросу","выезд","22,0 км · с обсадкой",["spetraboty"]),
+ ("Спил деревьев","высота до 25 м","12 000 ₽","смена","8,8 км · с автовышкой",["spetraboty"]),
+ ("Ремонт техники на выезде","диагностика","по запросу","выезд","в пределах МКАД · выездной мастер",["spetraboty"]),
+]
+
+ATT = {
+ "Экскаватор-погрузчик JCB 3CX": ["ковш","гидромолот"],
+ "Экскаватор полноповоротный": ["ковш","гидромолот","гидроножницы"],
+ "Экскаватор гусеничный": ["ковш","гидромолот"],
+ "Мини-погрузчик Bobcat S770": ["ковш","гидромолот","щётка"],
+ "Автокран 25 т": ["крюк","грейфер"],
+ "Автоманипулятор 10 т": ["борт","люлька"],
+ "Самосвал 20 м³": ["ОССиГ"],
+ "Ассенизатор 4 м³": ["шланг 30 м"],
+}
+
+# ---------------------------------------------------------------- услуги
+SERVICES = [
+ ("zemlyanye","Земляные работы","Экскаваторы, погрузчики, сваебой, буровая. Копка, планировка, снос.","exc","от 16 500 ₽"),
+ ("pogruzka","Погрузка и разгрузка","Загрузить самосвал, поднять груз, отодвинуть. Работа на час, без полной смены.","exc","от 5 000 ₽"),
+ ("dorozhnye","Дорожные и бетонные работы","Каток, асфальтоукладчик, грейдер, бетононасос.","roller","от 14 000 ₽"),
+ ("podem","Подъём и монтаж","Автовышки и автокраны с оператором. Монтаж, фасады, освещение.","crane","от 17 000 ₽"),
+ ("vyvoz","Вывоз грунта и мусора","Самосвалы и бункеровозы. Вывоз по ОССиГ, талоны, полигоны.","truck","от 9 500 ₽"),
+ ("syphuchie","Доставка сыпучих","Песок, щебень, ПГС, чернозём, керамзит. Самосвалом, на объект.","box","от 4 500 ₽"),
+ ("gruzoperevozki","Грузоперевозки","От Газели до фуры. Тент, борт, рефрижератор, манипулятор.","truck","от 6 500 ₽"),
+ ("perevozka","Перевозка техники","Трал и низкорамник. Доставить технику на объект и увезти.","truck","от 25 000 ₽"),
+ ("kommunal","Коммунальные работы","Ассенизатор, уборка, полив, вывоз снега, эвакуатор.","tank","от 5 000 ₽"),
+ ("oborudovanie","Оборудование и быт","Генераторы, компрессоры, бытовки, леса, опалубка.","bolt","от 1 200 ₽"),
+ ("spetraboty","Специальные работы","Бетонолом, колодцы, бурение, спил деревьев, ремонт.","hammer","от 6 000 ₽"),
+]
+
+ICON24 = {
+ 'truck': '<rect x="2" y="9" width="12" height="7" rx="1.5"/><path d="M14 16v-5h4l3 4v1h-7"/><circle cx="6" cy="18" r="1.7"/><circle cx="11" cy="18" r="1.7"/><circle cx="18" cy="18" r="1.7"/>',
+ 'exc': '<rect x="3" y="11" width="8" height="5" rx="1.5"/><path d="M11 12l6-5"/><path d="M17 7l-2 6"/><path d="M15 13h4v3h-4z"/><circle cx="5" cy="17.5" r="1.6"/><circle cx="9" cy="17.5" r="1.6"/>',
+ 'crane': '<path d="M3 19h9"/><path d="M7 19V7l10-4"/><path d="M17 3v5"/><rect x="15" y="8" width="4" height="3" rx="1"/>',
+ 'bolt': '<path d="M13 2L6 13h5l-1 9 7-11h-5z"/>',
+ 'hammer': '<rect x="9" y="2" width="7" height="5" rx="1.5"/><path d="M12.5 7v13"/>',
+ 'roller': '<rect x="2" y="10" width="9" height="4" rx="1.5"/><circle cx="15" cy="15" r="4"/><circle cx="5" cy="16" r="1.6"/>',
+ 'tank': '<rect x="2" y="8" width="12" height="6" rx="3"/><path d="M14 14v-4h4l3 4"/><circle cx="6" cy="16" r="1.6"/><circle cx="12" cy="16" r="1.6"/><circle cx="18" cy="16" r="1.6"/>',
+ 'box': '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/>',
+}
+
+def icon24(k):
+    return ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICON24[k] + '</svg>')
+
+MACH_ICON = {
+ 'truck': '<path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/>',
+ 'exc': '<rect x="18" y="26" width="30" height="14" rx="3"/><path d="M48 30L68 18"/><path d="M68 18l-6 14"/><path d="M61 31h11v6H61z"/><circle cx="26" cy="44" r="4.4"/><circle cx="42" cy="44" r="4.4"/>',
+ 'crane': '<rect x="6" y="38" width="30" height="12" rx="3"/><path d="M30 40L66 12"/><rect x="62" y="6" width="20" height="10" rx="3"/><circle cx="16" cy="52" r="4"/><circle cx="28" cy="52" r="4"/>',
+ 'tank': '<rect x="8" y="20" width="38" height="18" rx="9"/><path d="M46 38V26h12l8 12"/><circle cx="18" cy="43" r="4"/><circle cx="36" cy="43" r="4"/><circle cx="58" cy="43" r="4"/>',
+ 'bolt': '<path d="M52 8L28 38h15l-6 22 25-32H47z"/>',
+ 'hammer': '<rect x="38" y="8" width="30" height="14" rx="2"/><path d="M53 22v24"/><circle cx="53" cy="49" r="3"/>',
+ 'roller': '<rect x="8" y="24" width="34" height="14" rx="3"/><circle cx="56" cy="38" r="10"/><circle cx="18" cy="44" r="4.4"/>',
+ 'box': '<rect x="10" y="22" width="64" height="26" rx="2"/><path d="M26 22v26M42 22v26M58 22v26"/>',
+ 'lift': '<rect x="6" y="38" width="30" height="12" rx="3"/><path d="M30 40L66 12"/><rect x="62" y="6" width="20" height="10" rx="3"/><circle cx="16" cy="52" r="4"/><circle cx="28" cy="52" r="4"/>',
+}
+
+def machine_icon(svc_id):
+    m = {'zemlyanye':'exc','dorozhnye':'roller','podem':'crane','vyvoz':'truck','syphuchie':'box',
+         'gruzoperevozki':'truck','pogruzka':'exc','perevozka':'truck','kommunal':'tank','oborudovanie':'bolt','spetraboty':'hammer'}
+    return MACH_ICON[m.get(svc_id,'exc')]
+
+random.seed(11)
+items = []
+for name, spec, price, unit, meta, svcs in DATA:
+    items.append({
+        "name": name, "svc": svcs, "spec": spec, "price": price, "unit": unit, "meta": meta,
+        "att": ATT.get(name, []),
+        "rating": round(random.uniform(4.5, 5.0), 1),
+        "orders": random.randint(6, 74),
+        "status": "свободна" if name.strip().endswith(("а","я")) else "свободен",
+    })
+
+SVC_BY_ID = {s[0]: s for s in SERVICES}
+for s in items:
+    s["icon"] = machine_icon(s["svc"][0])
+
+def card(it, svc_id):
+    r = f'{it["rating"]:.1f}'.replace('.', ',')
+    att = ''
+    if it["att"]:
+        att = '\n          <div class="att">' + ''.join(f'<span>{a}</span>' for a in it["att"]) + '</div>'
+    return f'''        <article class="card machine" onclick="location.href='ispolnitel.html'">
+          <div class="thumb"><span class="spec">{it["spec"]}</span>
+            <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">{it["icon"]}</svg>
+          </div>
+          <h3>{it["name"]}</h3>
+          <div class="meta">{it["meta"]}</div>{att}
+          <div class="rate"><span class="star">★★★★★</span> <b>{r}</b> · {it["orders"]} заказов</div>
+          <div class="line">
+            <span class="badge"><span class="dot"></span> {it["status"]}</span>
+            <span class="price-sm">{it["price"]}</span>
+          </div>
+        </article>'''
+
+def svc_row(svc):
+    sid, title, desc, ic, frm = svc
+    cnt = len([i for i in items if sid in i["svc"]])
+    names = ' '.join(i["name"] for i in items if sid in i["svc"])
+    words = (title + ' ' + desc + ' ' + names).lower()
+    if cnt % 10 == 1 and cnt % 100 != 11: word = "машина"
+    elif cnt % 10 in (2,3,4) and cnt % 100 not in (12,13,14): word = "машины"
+    else: word = "машин"
+    return f'''      <a class="svc" href="usluga-{sid}.html" data-words="{words}">
+        <span class="ic">{icon24(ic)}</span>
+        <span class="txt"><h3>{title}</h3><p>{desc}</p></span>
+        <span class="right"><span class="from">{frm}</span><span class="cnt">{cnt} {word}</span></span>
+        <span class="arr">→</span>
+      </a>'''
+
+SUGGEST = []
+for sid, title, desc, ic, frm in SERVICES:
+    SUGGEST.append({"t": title, "k": "Услуга", "u": f"usluga-{sid}.html"})
+for it in items:
+    SUGGEST.append({"t": it["name"], "k": "Машина", "u": f"usluga-{it['svc'][0]}.html"})
+
+services_block = '''  <!-- MACHINES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Что нужно на объекте?</h2>
+        <p>Выберите услугу — покажем свободные машины с ценами и датами. Всё с оператором, документы включены.</p>
+      </div>
+      <div class="search-wrap">
+        <input class="svc-search" id="svcSearch" type="search" placeholder="Найти: песок, автовышка, бетон…" autocomplete="off">
+        <div class="suggest" id="suggest"></div>
+      </div>
+      <script>window.TS_SUGGEST = __SUGGEST__;</script>
+      <div class="svc-list" id="svcList">
+''' + "\n".join(svc_row(s) for s in SERVICES) + '''
+      </div>
+      <div class="svc-empty" id="svcEmpty">Ничего не нашли. Оставьте заявку — подберём вручную и скажем, есть ли такая техника.</div>
+    </div>
+  </section>
+
+'''
+
+MAP = '''      <div class="ymap-wrap">
+        <iframe class="ymap" src="https://yandex.ru/map-widget/v1/?ll=37.6173%2C55.7558&z=11" loading="lazy" title="Карта свободных машин"></iframe>
+        <div class="map-hint">Точное место машины — после подтверждения заказа</div>
+      </div>'''
+
+# ---------------------------------------------------------------- страницы услуг
+HEAD = '''<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} в Москве — свободные машины и цены | ТехСмена</title>
+<meta name="description" content="{desc} Свободные машины с оператором в Москве, цены и даты.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">
+      <span class="mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2.4" stroke-linecap="round">
+          <path d="M4 19C8 19 10 5 20 5"/><circle cx="4" cy="19" r="1.8" fill="#FF6B00"/><circle cx="20" cy="5" r="2.4"/>
+        </svg>
+      </span>
+      ТехСмена
+    </div>
+    <div class="spacer"></div>
+    <button class="city-btn">Москва <i>▾</i></button>
+    <a class="phone" href="tel:+74950000000">+7 495 000-00-00</a>
+    <a class="btn btn-ghost auth-out" href="vhod.html">Войти</a>
+    <a class="btn btn-primary order-btn" href="index.html#form">Заказать</a>
+  </div>
+</header>
+'''
+
+FOOT = '''
+<footer style="margin-top:50px">
+  <div class="wrap foot">
+    <div>
+      <div class="logo" style="font-size:16px;margin-bottom:10px">
+        <span class="mark" style="width:28px;height:28px;border-radius:8px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2.6" stroke-linecap="round">
+            <path d="M4 19C8 19 10 5 20 5"/><circle cx="4" cy="19" r="1.8" fill="#FF6B00"/><circle cx="20" cy="5" r="2.4"/>
+          </svg>
+        </span>
+        ТехСмена
+      </div>
+      <div>Москва и область · ежедневно 8:00–22:00</div>
+      <div style="margin-top:6px"><a href="tel:+74950000000">+7 495 000-00-00</a></div>
+    </div>
+    <div style="display:flex;gap:28px;flex-wrap:wrap">
+      <a href="index.html">Все услуги</a>
+      <a href="#">Оферта</a>
+      <a href="#">Политика данных</a>
+      <a href="#">Стать исполнителем</a>
+    </div>
+  </div>
+</footer>
+</body>
+<script src="phone.js"></script>
+</html>
+'''
+
+for sid, title, desc, ic, frm in SERVICES:
+    ms = [i for i in items if sid in i["svc"]]
+    cards = "\n".join(card(i, sid) for i in ms)
+    rows = "\n".join(
+        f'          <tr><td>{i["name"]}</td><td class="spec-cell">{i["spec"]}</td><td class="num">{i["price"]}</td><td>{i["unit"]}</td></tr>'
+        for i in ms)
+    body = f'''
+<main>
+  <div class="wrap" style="padding-top:26px">
+    <a href="index.html" style="font-size:13.5px;color:var(--muted);text-decoration:none">← Все услуги</a>
+    <h1 style="margin-top:14px;font-size:clamp(26px,4vw,42px)">{title} в Москве</h1>
+    <p class="lead" style="margin:12px 0 0">{desc}</p>
+    <p class="note" style="margin-top:10px">Свободных машин: {len(ms)} · с оператором · документы включены</p>
+  </div>
+
+  <section style="padding-top:30px">
+    <div class="wrap">
+      <h2 style="margin-bottom:18px;font-size:20px">Свободные машины на карте</h2>
+{MAP}      <div class="grid3">
+{cards}
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><h2>Цены</h2><p>Цену ставит исполнитель. На сайте показывается минимум по свободным машинам.</p></div>
+      <table>
+        <thead><tr><th>Машина</th><th>Размер / объём</th><th>Цена</th><th>За</th></tr></thead>
+        <tbody>
+{rows}
+        </tbody>
+      </table>
+      <p class="note">Простой по вине заказчика свыше 30 минут — по часовой ставке.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="form-wrap">
+        <div>
+          <h2>Не нашли нужное?</h2>
+          <p>Оставьте заявку — подберём машину под задачу и скажем цену. Если нужного нет в списке, найдём через партнёров.</p>
+        </div>
+        <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Заявка отправлена ✓';">
+          <div><label for="tel">Телефон</label><input id="tel" type="tel" placeholder="+7 999 000-00-00" required></div>
+          <div><label for="need">Что нужно</label><input id="need" type="text" placeholder="{title}"></div>
+          <div><label for="addr">Адрес объекта</label><input id="addr" type="text" placeholder="Москва, ..."></div>
+          <button class="btn btn-primary" type="submit">Узнать стоимость</button>
+          <div class="fine">Оформить заказ можно без регистрации.<br>Нажимая, вы соглашаетесь с политикой обработки данных</div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+'''
+    page = HEAD.format(title=title, desc=desc) + body + FOOT
+    open(f'usluga-{sid}.html','w',encoding='utf-8').write(page)
+
+# ---------------------------------------------------------------- index
+html = open('index.html', encoding='utf-8').read()
+
+def splice(start, end, new):
+    global html
+    if start not in html or end not in html:
+        return
+    a = html.index(start); b = html.index(end)
+    html = html[:a] + new + html[b:]
+
+splice("  <!-- MACHINES -->", "  <!-- INCLUDED -->", services_block)
+splice("  <!-- SERVICES -->", "  <!-- INCLUDED -->", services_block)
+splice("  <!-- PRICES -->", "  <!-- STEPS -->", "")
+splice("  <!-- LINKS -->", "</main>", "")
+
+SEARCH_JS = """
+<script>
+(function(){
+  var inp = document.getElementById('svcSearch');
+  if (!inp) return;
+  var box = document.getElementById('suggest');
+  var empty = document.getElementById('svcEmpty');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.svc'));
+  var data = window.TS_SUGGEST || [];
+  var sel = -1;
+
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+
+  function render(q){
+    var ql = q.trim().toLowerCase();
+    if (!ql){ box.classList.remove('show'); box.innerHTML = ''; sel = -1; return; }
+    var hits = data.filter(function(d){ return d.t.toLowerCase().indexOf(ql) !== -1; }).slice(0, 6);
+    if (!hits.length){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(ql);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + ql.length)) + '</mark>' + esc(t.slice(i + ql.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+    sel = -1;
+  }
+
+  function filterList(q){
+    var ql = q.trim().toLowerCase(), shown = 0;
+    rows.forEach(function(r){
+      var hit = !ql || (r.dataset.words || '').indexOf(ql) !== -1;
+      r.hidden = !hit; if (hit) shown++;
+    });
+    if (empty) empty.classList.toggle('show', shown === 0 && !!ql);
+  }
+
+  inp.addEventListener('input', function(){ render(inp.value); filterList(inp.value); });
+  inp.addEventListener('focus', function(){ if (inp.value) render(inp.value); });
+  inp.addEventListener('blur', function(){ setTimeout(function(){ box.classList.remove('show'); }, 160); });
+
+  inp.addEventListener('keydown', function(e){
+    var items = box.querySelectorAll('a');
+    if (!items.length) return;
+    if (e.key === 'ArrowDown'){ e.preventDefault(); sel = Math.min(sel + 1, items.length - 1); }
+    else if (e.key === 'ArrowUp'){ e.preventDefault(); sel = Math.max(sel - 1, 0); }
+    else if (e.key === 'Enter'){ if (sel >= 0){ e.preventDefault(); location.href = items[sel].href; } return; }
+    else if (e.key === 'Escape'){ box.classList.remove('show'); return; }
+    items.forEach(function(a, i){ a.classList.toggle('sel', i === sel); });
+  });
+})();
+</script>
+"""
+
+html = re.sub(r"<script>(?:(?!</script>).)*?svcSearch(?:(?!</script>).)*?</script>\n?", "", html, flags=re.S)
+if 'svcSearch' in html:
+    html = html.replace('</body>', SEARCH_JS + '</body>', 1)
+
+services_block = services_block.replace('__SUGGEST__', json.dumps(SUGGEST, ensure_ascii=False))
+html = html.replace('__SUGGEST__', json.dumps(SUGGEST, ensure_ascii=False))
+open('index.html','w',encoding='utf-8').write(html)
+json.dump({"services":[{"id":s[0],"title":s[1],"desc":s[2]} for s in SERVICES],
+           "machines":items}, open('services.json','w',encoding='utf-8'), ensure_ascii=False, indent=1)
+print("готово:", len(SERVICES), "услуг,", len(items), "машин")
