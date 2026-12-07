@@ -1146,41 +1146,22 @@ document.getElementById('msg').addEventListener('keydown', function(e){
     <!-- ШАГ 1 -->
     <div id="s1">
       <div class="lbl" style="margin-bottom:8px">Шаг 1 из 3</div>
-      <h1>Что за машина?</h1>
-      <p class="sub">Выберите тип — от него зависят поля, которые спросим дальше.</p>
+      <h1>Вид техники</h1>
+      <p class="sub">Выберите вид — от него зависят поля, которые спросим дальше.</p>
 
       <div class="field">
-        <label for="cat">Для какой задачи</label>
-        <select class="inp2" id="cat" style="margin-top:0">
-          <option value="">Любая — искать по названию</option>
-          <option value="zemlyanye">Земляные работы</option>
-          <option value="pogruzka">Погрузка и разгрузка</option>
-          <option value="dorozhnye">Дорожные и бетонные работы</option>
-          <option value="podem">Подъём и монтаж</option>
-          <option value="vyvoz">Вывоз грунта и мусора</option>
-          <option value="syphuchie">Доставка сыпучих</option>
-          <option value="gruzoperevozki">Грузоперевозки</option>
-          <option value="perevozka">Перевозка техники</option>
-          <option value="kommunal">Коммунальные работы</option>
-          <option value="oborudovanie">Оборудование и быт</option>
-          <option value="spetraboty">Специальные работы</option>
-        </select>
-        <div style="font-size:12px;color:var(--muted);margin-top:6px">Категория сузит подсказки. Можно не выбирать.</div>
-      </div>
-
-      <div class="field">
-        <label for="typeQ">Что за техника</label>
+        <label for="typeQ">Техника</label>
         <div class="type-wrap">
-          <input class="inp2" id="typeQ" name="ts_machine_type" placeholder="Начните вводить: самосвал, экскаватор-погрузчик, каток…" style="margin-top:0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+          <input class="inp2" id="typeQ" name="ts_machine_type"  style="margin-top:0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
           <div class="suggest" id="sugg" style="display:none"></div>
         </div>
         <div style="font-size:12px;color:var(--muted);margin-top:6px">Нет в списке — напишите своими словами, добавим вручную.</div>
       </div>
 
       <div class="field">
-        <label for="model">Марка и модель</label>
+        <label for="model">Марка</label>
         <input class="inp2" id="model" name="ts_machine_model" style="margin-top:0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-        <div style="font-size:12px;color:var(--muted);margin-top:6px">Или просто «Самосвал 20 кубов» — если модель не помните.</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">Необязательно. Можно не указывать.</div>
       </div>
 
       <button class="btn btn-primary" onclick="go(2)">Дальше</button>
@@ -1194,8 +1175,56 @@ document.getElementById('msg').addEventListener('keydown', function(e){
 
       <div class="field">
         <label for="spec" id="specLabel">Главный параметр</label>
-        <input class="inp2" id="spec" placeholder="например 20 м³" style="margin-top:0">
+        <input class="inp2" id="spec" style="margin-top:0">
         <div style="font-size:12px;color:var(--muted);margin-top:6px" id="specHint">Подстроится под технику — ковш, кузов, высота или тонны.</div>
+      </div>
+
+      <div class="field" id="repairBox" hidden>
+        <label>Где работаете</label>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button type="button" class="chip" id="repVisit" onclick="setRepair('visit')">С выездом</button>
+          <button type="button" class="chip" id="repBox" onclick="setRepair('box')">В своём боксе</button>
+        </div>
+
+        <div id="repVisitBox" hidden style="margin-top:12px">
+          <div class="basemap" style="height:170px">
+            <div class="bm-grid"></div>
+            <div class="bm-radius" id="repRadius" style="width:150px;height:150px"></div>
+            <div class="bm-pin">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+            </div>
+            <div class="bm-label" id="repRadiusLabel">радиус 30 км</div>
+          </div>
+          <select class="inp2" id="repRadiusSel" style="margin-top:10px" onchange="repRadiusChanged()">
+            <option value="10">Выезд до 10 км</option>
+            <option value="20">Выезд до 20 км</option>
+            <option value="30" selected>Выезд до 30 км</option>
+            <option value="50">Выезд до 50 км</option>
+            <option value="100">Выезд до 100 км</option>
+          </select>
+        </div>
+
+        <div id="repBoxBox" hidden style="margin-top:12px">
+          <input class="inp2" id="repAddr" type="text" placeholder="Адрес бокса — город, улица, дом" style="margin-top:0" autocomplete="off">
+          <div style="font-size:12px;color:var(--muted);margin-top:6px">Клиент привезёт технику сам. Адрес покажем в карточке.</div>
+        </div>
+      </div>
+
+      <div class="field" id="bodyBox" hidden>
+        <label for="bodyT">Кузов</label>
+        <input class="inp2" id="bodyT" type="text" placeholder="тент 6 × 2,4 × 2,4 м" style="margin-top:0" autocomplete="off" oninput="setBody(this.value)">
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">Тип и размеры: борт, тент, изотерм, рефрижератор.</div>
+      </div>
+
+      <div class="field" id="trailBox" hidden>
+        <label for="trailL">Длина площадки</label>
+        <input class="inp2" id="trailL" type="number" inputmode="numeric" placeholder="метров" style="margin-top:0" oninput="setTrail(this.value)">
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">Сколько метров техники помещается на площадке.</div>
+      </div>
+
+      <div class="field" id="craneBox" hidden>
+        <label for="craneH">Вылет стрелы</label>
+<input class="inp2" id="craneH" type="number" inputmode="numeric" placeholder="метров" style="margin-top:0" oninput="setCrane(this.value)">
       </div>
 
       <div class="field" id="attBox" hidden>
@@ -1297,9 +1326,9 @@ document.getElementById('msg').addEventListener('keydown', function(e){
       <div class="row2">
         <div class="field">
           <label for="price" id="priceLabel">Цена, ₽</label>
-          <input class="inp2" id="price" type="number" placeholder="19500" style="margin-top:0">
+          <input class="inp2" id="price" type="number" style="margin-top:0">
         </div>
-        <div class="field">
+        <div class="field" id="minBox">
           <label for="min">Минимальный заказ</label>
           <select class="inp2" id="min" style="margin-top:0">
             <option selected>Смена</option>
@@ -1348,8 +1377,8 @@ document.getElementById('msg').addEventListener('keydown', function(e){
     <!-- ШАГ 3 -->
     <div id="s3" hidden>
       <div class="lbl" style="margin-bottom:8px">Шаг 3 из 3</div>
-      <h1>Фото машины</h1>
-      <p class="sub">Одно-два фото — и карточка готова. Клиент выбирает глазами, поэтому снимок важнее описания.</p>
+      <h1>Фото</h1>
+      <p class="sub">Одно-два фото — и карточка готова. Клиент выбирает глазами.</p>
 
       <div class="field">
         <label>Фотографии машины</label>
@@ -1389,6 +1418,12 @@ document.getElementById('msg').addEventListener('keydown', function(e){
         </select>
       </div>
 
+      <div class="field">
+        <label for="cmt">Комментарий</label>
+        <textarea class="ta" id="cmt" placeholder="Например: работаю только по области, есть запасной ковш, минимальная подача 2 часа"></textarea>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">Необязательно. Всё, что важно знать клиенту.</div>
+      </div>
+
       <button class="btn btn-primary" onclick="go(4)">Опубликовать</button>
       <a class="back" onclick="go(2)">← Назад</a>
       <div class="legal">Проверим за пару часов. Пока проверяем — карточка видна, но помечена «На проверке».</div>
@@ -1407,6 +1442,7 @@ document.getElementById('msg').addEventListener('keydown', function(e){
         <h3 id="pvTitle">Самосвал 20 м³</h3>
         <div class="prev-meta" id="pvMeta">Смена · оператор, топливо, подача</div>
         <div class="prev-photo">здесь будет ваше фото</div>
+        <div id="pvNote" style="display:none;font-size:12.5px;color:#5d5854;margin-top:10px;line-height:1.4"></div>
       </div>
 
       <a class="btn btn-primary" href="#vladelec" style="display:block;text-align:center">В кабинет</a>
@@ -1417,14 +1453,12 @@ document.getElementById('msg').addEventListener('keydown', function(e){
 </main>
 
 <script>
-var SUGGEST = ["dorozhnye", "gruzoperevozki", "kommunal", "oborudovanie", "perevozka", "podem", "pogruzka", "spetraboty", "syphuchie", "vyvoz", "zemlyanye", "Автовышка", "Автовышка 18 м", "Автовышка 22 м", "Автовышка 28 м", "Автокран", "Автокран 25 т", "Автоманипулятор", "Автоманипулятор 10 т", "Ассенизатор", "Ассенизатор 4 м³", "Асфальтоукладчик", "Бетоновоз", "Бетоновоз 8 м³", "Бетонолом", "Бетононасос", "Биотуалет", "Бункеровоз", "Бункеровоз 20 м³", "Бункеровоз 8 м³", "Бурение", "Бурение скважин", "Буровая", "Буровая установка", "Бытовка", "Вывоз", "Вывоз снега", "Газель", "Газель 1,5 т", "Грейдер", "Грузовик", "Грузовик 10 т", "Грузовик 5 т", "Дизель-генератор", "Заправка", "Заправка топливом", "Каток", "Компрессор", "Контейнер", "Контейнер 20 футов", "Мини-погрузчик", "Мини-погрузчик", "Мини-погрузчик", "Мотопомпа", "Мульчер", "Негабарит", "Низкорамник", "Низкорамник 30 т", "Опалубка", "Подметально-уборочная", "Поливомоечная", "Ремонт", "Ремонт техники на выезде", "Рефрижератор", "Рефрижератор 20 т", "Самосвал", "Самосвал 15 м³", "Самосвал 20 м³", "Самосвал 25 м³", "Самосвал 30 м³", "Самосвал 35 м³", "Сваебой", "Сварочный", "Сварочный агрегат", "Световая", "Световая башня", "Спил", "Спил деревьев", "Строительные", "Строительные леса", "Такелаж", "Трал", "Трал 40 т", "Трал 60 т", "Фура", "Фура 20 т", "Чистка", "Чистка колодцев", "Эвакуатор", "Экскаватор", "Экскаватор гусеничный", "Экскаватор полноповоротный", "Экскаватор-погрузчик", "Экскаватор-погрузчик", "Экскаватор-погрузчик"];
-
 var TYPE = '';
 var MOVE = 'self';
 
 
 var TYPE_MAP = {"Самосвал": ["vyvoz", "syphuchie"], "Экскаватор": ["zemlyanye"], "Экскаватор-погрузчик": ["zemlyanye", "pogruzka"],
- "Фронтальный погрузчик": ["pogruzka", "zemlyanye"], "Мини-погрузчик": ["zemlyanye", "pogruzka"], "Сваебой": ["zemlyanye"], "Буровая установка": ["zemlyanye"], "Мульчер": ["zemlyanye"], "Каток": ["dorozhnye"], "Асфальтоукладчик": ["dorozhnye"], "Грейдер": ["dorozhnye"], "Бетононасос": ["dorozhnye"], "Бетоновоз": ["gruzoperevozki"], "Автовышка": ["podem"], "Автокран": ["podem"], "Автоманипулятор": ["gruzoperevozki", "pogruzka"], "Бункеровоз": ["vyvoz"], "Газель": ["gruzoperevozki"], "Грузовик": ["gruzoperevozki"], "Фура": ["gruzoperevozki"], "Рефрижератор": ["gruzoperevozki"], "Негабарит": ["gruzoperevozki"], "Такелаж": ["gruzoperevozki"], "Трал": ["perevozka"], "Низкорамник": ["perevozka"], "Ассенизатор": ["kommunal"], "Подметально-уборочная": ["kommunal"], "Поливомоечная": ["kommunal"], "Вывоз снега": ["kommunal"], "Эвакуатор": ["kommunal"], "Дизель-генератор": ["oborudovanie"], "Световая башня": ["oborudovanie"], "Компрессор": ["oborudovanie"], "Сварочный агрегат": ["oborudovanie"], "Мотопомпа": ["oborudovanie"], "Заправка топливом": ["oborudovanie"], "Бытовка": ["oborudovanie"], "Контейнер": ["oborudovanie"], "Биотуалет": ["oborudovanie"], "Строительные леса": ["oborudovanie"], "Опалубка": ["oborudovanie"], "Бетонолом": ["spetraboty"], "Чистка колодцев": ["spetraboty"], "Бурение скважин": ["spetraboty"], "Спил деревьев": ["spetraboty"], "Ремонт техники": ["spetraboty"]};
+ "Фронтальный погрузчик": ["pogruzka", "zemlyanye"], "Мини-погрузчик": ["zemlyanye", "pogruzka"], "Сваебой": ["zemlyanye"], "Буровая установка": ["zemlyanye"], "Мульчер": ["zemlyanye"], "Каток": ["dorozhnye"], "Асфальтоукладчик": ["dorozhnye"], "Грейдер": ["dorozhnye"], "Бетононасос": ["dorozhnye"], "Бетономиксер": ["gruzoperevozki"], "Автовышка": ["podem"], "Автокран": ["podem"], "Автоманипулятор": ["gruzoperevozki", "pogruzka"], "Бункеровоз": ["vyvoz"], "Грузовик": ["gruzoperevozki"], "Фура": ["gruzoperevozki"], "Рефрижератор": ["gruzoperevozki"], "Негабарит": ["gruzoperevozki"], "Такелаж": ["gruzoperevozki"], "Трал": ["perevozka"], "Низкорамник": ["perevozka"], "Ассенизатор": ["kommunal"], "Подметально-уборочная": ["kommunal"], "Поливомоечная": ["kommunal"], "Вывоз снега": ["kommunal"], "Эвакуатор": ["kommunal"], "Дизель-генератор": ["oborudovanie"], "Световая башня": ["oborudovanie"], "Компрессор": ["oborudovanie"], "Сварочный агрегат": ["oborudovanie"], "Мотопомпа": ["oborudovanie"], "Заправка топливом": ["oborudovanie"], "Бытовка": ["oborudovanie"], "Контейнер": ["oborudovanie"], "Биотуалет": ["oborudovanie"], "Строительные леса": ["oborudovanie"], "Опалубка": ["oborudovanie"], "Чистка колодцев": ["spetraboty"], "Бурение скважин": ["spetraboty"], "Спил деревьев": ["spetraboty"], "Ремонт техники": ["spetraboty"]};
 
 var SPEC = [
   ['самосвал',    'Объём кузова',        '20 м³'],
@@ -1440,14 +1474,14 @@ var SPEC = [
   ['трал',        'Грузоподъёмность',    '60 т'],
   ['низкорамник', 'Грузоподъёмность',    '30 т'],
   ['бетононасос', 'Производительность',  '60 м³/час'],
-  ['бетоновоз',   'Объём',               '8 м³'],
+  ['бетономиксер','Объём барабана',      '8 м³'],
   ['генератор',   'Мощность',            '100 кВт'],
   ['компрессор',  'Производительность',  '10 м³/мин'],
   ['сваебой',     'Длина сваи',          '12 м'],
+  ['ремонт',      'Какие узлы ремонтируем', 'двигатели, гидравлика'],
   ['буров',       'Глубина бурения',     '30 м'],
   ['грейдер',     'Длина отвала',        '3,7 м'],
   ['фура',        'Грузоподъёмность',    '20 т'],
-  ['газель',      'Грузоподъёмность',    '1,5 т'],
   ['грузовик',    'Грузоподъёмность',    '10 т']
 ];
 
@@ -1462,10 +1496,10 @@ var TERMS = [
   [['бетононасос'],
    ['От 3 часов','От 4 часов','От 8 часов'], 'Цена за час или смену, ₽'],
   // машины с экипажем, работающие рейсами
-  [['самосвал','бункеровоз','ассенизатор','трал','низкорамник','фура','грузовик','газель'],
+  [['самосвал','бункеровоз','ассенизатор','трал','низкорамник','фура','грузовик','бетономиксер'],
    ['Рейс','Смена','Сутки'], 'Цена за рейс или смену, ₽'],
   // небольшая техника и оборудование
-  [['погрузчик','вышк','генератор','компрессор','мотопомпа','бытовк','леса'],
+  [['погрузчик','вышк','генератор','компрессор','мотопомпа','бытовк','леса','ремонт'],
    ['От 1 часа','От 3 часов','От 7 часов','От 8 часов'], 'Цена за час, ₽'],
   // всё остальное
   [[], ['Смена','Сутки'], 'Цена за смену, ₽']
@@ -1487,7 +1521,7 @@ function updateTerms(){
   var r = termsFor(t);
   var sel = document.getElementById('min');
   sel.innerHTML = r[1].map(function(o){ return '<option>' + o + '</option>'; }).join('');
-  document.getElementById('priceLabel').textContent = r[2];
+  document.getElementById('priceLabel').textContent = isRepair(t) ? 'Цена, ₽' : r[2];
 }
 
 var UNDER = '';
@@ -1554,12 +1588,12 @@ function refreshDelivery(){
   MOVE = deliv ? 'trawl' : 'self';
 }
 
-var SELF = ['бетононасос','экскаватор-погрузчик','самосвал','автокран','автовышка','автоманипулятор','бункеровоз','ассенизатор',
-  'газель','грузовик','фура','рефрижератор','эвакуатор','трал','низкорамник','негабарит',
+var SELF = ['бетономиксер','бетононасос','экскаватор-погрузчик','самосвал','автокран','автовышка','автоманипулятор','бункеровоз','ассенизатор',
+  'грузовик','фура','рефрижератор','эвакуатор','трал','низкорамник','негабарит',
   'такелаж','поливомоечная','подметально-уборочная'];
 
 // оборудование привозят и увозят в цене — отдельно спрашивать нечего
-var INCLUDED = ['компрессор','генератор','мотопомпа','бытовка','контейнер','леса','опалубк',
+var INCLUDED = ['ремонт','компрессор','генератор','мотопомпа','бытовка','контейнер','леса','опалубк',
   'биотуалет','световая','сварочный','заправка','дизель'];
 
 function needsDelivery(t){
@@ -1592,6 +1626,55 @@ var PUMP_VAL = 0;
 
 function setPump(h){
   PUMP_VAL = Number(h) || 0;
+}
+
+var REPAIR = '';
+
+function isRepair(t){ return (t || '').toLowerCase().indexOf('ремонт') > -1; }
+
+function setRepair(m){
+  REPAIR = m;
+  document.getElementById('repVisit').classList.toggle('on', m === 'visit');
+  document.getElementById('repBox').classList.toggle('on', m === 'box');
+  document.getElementById('repVisitBox').hidden = (m !== 'visit');
+  document.getElementById('repBoxBox').hidden = (m !== 'box');
+  repRadiusChanged();
+}
+
+function repRadiusChanged(){
+  var km = Number(document.getElementById('repRadiusSel').value);
+  var r = km * 2.2;
+  var c = document.getElementById('repRadius');
+  c.style.width = (r*2) + 'px';
+  c.style.height = (r*2) + 'px';
+  document.getElementById('repRadiusLabel').textContent = 'радиус ' + km + ' км';
+}
+
+var BODY = '';
+
+function setBody(v){ BODY = (v || '').trim(); }
+
+function isTruck(t){
+  t = (t || '').toLowerCase();
+  return t.indexOf('грузовик') > -1 || t.indexOf('фура') > -1 ||
+         t.indexOf('рефрижератор') > -1;
+}
+
+var TRAIL_L = 0;
+
+function setTrail(v){ TRAIL_L = Number(v) || 0; }
+
+function isTrail(t){
+  t = (t || '').toLowerCase();
+  return t.indexOf('трал') > -1 || t.indexOf('низкорамник') > -1;
+}
+
+var CRANE_H = 0;
+
+function setCrane(v){ CRANE_H = Number(v) || 0; }
+
+function isCrane(t){
+  return (t || '').toLowerCase().indexOf('кран') > -1;
 }
 
 function isPump(t){
@@ -1662,6 +1745,16 @@ function updateSpec(){
   var r = specFor(v);
   document.getElementById('compBox').hidden = !isComp(v);
   document.getElementById('pumpBox').hidden = !isPump(v);
+  document.getElementById('craneBox').hidden = !isCrane(v);
+  document.getElementById('trailBox').hidden = !isTrail(v);
+  document.getElementById('bodyBox').hidden = !isTruck(v);
+  var rep = isRepair(v);
+  document.getElementById('repairBox').hidden = !rep;
+  document.getElementById('minBox').hidden = rep;
+  if (!rep) { REPAIR = ''; }
+  if (!isTruck(v)) BODY = '';
+  if (!isTrail(v)) TRAIL_L = 0;
+  if (!isCrane(v)) CRANE_H = 0;
   document.getElementById('dumpBox').hidden = !isDump(v);
   syncAtt(v);
   var slow = isSlow(v);
@@ -1676,17 +1769,13 @@ function updateSpec(){
   box.hidden = !deliv;
   if (deliv) MOVE = 'trawl'; else MOVE = 'self';
   document.getElementById('specLabel').textContent = r[1];
-  document.getElementById('spec').placeholder = 'например ' + r[2];
   document.getElementById('specHint').textContent = 'Для ' + (v || 'этой техники').toLowerCase() + ' — ' + r[1].toLowerCase() + '.';
 }
 var typeInput = document.getElementById('typeQ');
 var box = document.getElementById('sugg');
 
 function poolNames(){
-  var cat = document.getElementById('cat').value;
-  var names = Object.keys(TYPE_MAP);
-  if (cat) names = names.filter(function(n){ return TYPE_MAP[n].indexOf(cat) > -1; });
-  return names;
+  return Object.keys(TYPE_MAP);
 }
 
 function hideSugg(){ box.style.display = 'none'; }
@@ -1731,10 +1820,6 @@ box.addEventListener('mousedown', function(e){
 });
 
 typeInput.addEventListener('keydown', function(e){
-  if (e.key === 'Enter' && box.style.display !== 'none'){
-    var first = box.querySelector('.sg-item');
-    if (first){ e.preventDefault(); setType(first.getAttribute('data-v')); }
-  }
   if (e.key === 'Escape') hideSugg();
 });
 
@@ -1744,8 +1829,7 @@ document.addEventListener('click', function(e){
   if (!box.contains(e.target) && e.target !== typeInput) hideSugg();
 });
 
-document.getElementById('cat').addEventListener('change', function(){ renderSugg(); });
-setRadius();
+try { setRadius(); } catch(e){}
 
 // предзаполнение по ссылке: dobavit.html?t=Автовышка
 (function(){
@@ -1761,16 +1845,17 @@ setRadius();
 })();
 
 
-document.addEventListener('keydown', function(e){
-  if (e.key !== 'Enter') return;
+document.addEventListener('keydown', onEnter, true);
+
+var STEP = 1;
+
+function onEnter(e){
+  if (e.key !== 'Enter' && e.key !== 'NumpadEnter') return;
   var tag = (e.target.tagName || '').toLowerCase();
-  if (tag !== 'input' && tag !== 'select') return;
-  if (e.defaultPrevented) return;
+  if (tag === 'textarea') return;
   e.preventDefault();
-  if (!document.getElementById('s1').hidden) go(2);
-  else if (!document.getElementById('s2').hidden) go(3);
-  else if (!document.getElementById('s3').hidden) go(4);
-});
+  if (STEP < 4) go(STEP + 1);
+}
 
 var BM_SCALE = 2.4;
 
@@ -1830,6 +1915,7 @@ function geoLocate(){
 }
 
 function go(n){
+  STEP = n;
   ['s1','s2','s3','s4'].forEach(function(id){
     document.getElementById(id).hidden = (id !== 's'+n);
   });
@@ -1839,6 +1925,7 @@ function go(n){
     var price = document.getElementById('price').value.trim() || '0';
     var min = document.getElementById('min').value;
     var t = typeInput.value.trim() || 'Техника';
+    var minVal = isRepair(t) ? (REPAIR === 'box' ? 'в боксе' : (REPAIR === 'visit' ? 'с выездом' : '—')) : min;
     var und = (UNDER === 'track') ? 'гусеничный' : (UNDER === 'wheel' ? 'колёсный' : '');
     var one = document.getElementById('delivOne').checked;
     var two = document.getElementById('delivTwo').checked;
@@ -1852,14 +1939,20 @@ function go(n){
     var word = cl.length ? (cl[0] === '1' ? 'отбойник' : 'отбойника') : '';
     var comp = cl.length ? (cl[0] + ' ' + word) : '';
     var pumpStr = (PUMP_VAL && isPump(t)) ? ('подача ' + PUMP_VAL + ' м') : '';
+    var craneStr = (CRANE_H && isCrane(t)) ? ('вылет ' + CRANE_H + ' м') : '';
+    var trailStr = (TRAIL_L && isTrail(t)) ? ('площадка ' + TRAIL_L + ' м') : '';
+    var bodyStr = (BODY && isTruck(t)) ? BODY : '';
     var at = attList();
     var attStr = at.length ? (at.join(', ')) : '';
     var dl = dumpList();
     var dumpStr = dl.length ? ('разгрузка ' + dl.join(' и ')) : '';
-    document.getElementById('pvTitle').textContent = [t, und, spec, pumpStr, dumpStr, attStr, comp, model].filter(Boolean).join(' · ');
-    document.getElementById('pvMeta').textContent = min + ' · радиус ' + document.getElementById('radius').value + ' км · оператор, топливо, ' +
+    document.getElementById('pvTitle').textContent = [t, und, spec, pumpStr, craneStr, trailStr, bodyStr, dumpStr, attStr, comp, model].filter(Boolean).join(' · ');
+    document.getElementById('pvMeta').textContent = minVal + ' · радиус ' + document.getElementById('radius').value + ' км · оператор, топливо, ' +
       (MOVE === 'trawl' ? ('перевозка, ' + dir) : 'подача') ;
     document.getElementById('pvPrice').textContent = (price === '0' ? 'цена не указана' : Number(price).toLocaleString('ru-RU') + ' ₽');
+    var cmt = document.getElementById('cmt').value.trim();
+    var pvNote = document.getElementById('pvNote');
+    if (pvNote) { pvNote.textContent = cmt; pvNote.style.display = cmt ? 'block' : 'none'; }
   }
   window.scrollTo(0,0);
 }
@@ -2656,7 +2749,7 @@ function go(n){
         <input class="svc-search" id="svcSearch" type="search" placeholder="Найти: песок, автовышка, бетон…" autocomplete="off">
         <div class="suggest" id="suggest"></div>
       </div>
-      <script>window.TS_SUGGEST = [{"t": "Земляные работы", "k": "Услуга", "u": "usluga-zemlyanye.html"}, {"t": "Погрузка и разгрузка", "k": "Услуга", "u": "usluga-pogruzka.html"}, {"t": "Дорожные и бетонные работы", "k": "Услуга", "u": "usluga-dorozhnye.html"}, {"t": "Подъём и монтаж", "k": "Услуга", "u": "usluga-podem.html"}, {"t": "Вывоз грунта и мусора", "k": "Услуга", "u": "usluga-vyvoz.html"}, {"t": "Доставка сыпучих", "k": "Услуга", "u": "usluga-syphuchie.html"}, {"t": "Грузоперевозки", "k": "Услуга", "u": "usluga-gruzoperevozki.html"}, {"t": "Перевозка техники", "k": "Услуга", "u": "usluga-perevozka.html"}, {"t": "Коммунальные работы", "k": "Услуга", "u": "usluga-kommunal.html"}, {"t": "Оборудование и быт", "k": "Услуга", "u": "usluga-oborudovanie.html"}, {"t": "Специальные работы", "k": "Услуга", "u": "usluga-spetraboty.html"}, {"t": "Экскаватор-погрузчик 1 м³", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Экскаватор полноповоротный", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Экскаватор гусеничный", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Фронтальный погрузчик 2,5 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Фронтальный погрузчик 3 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Мини-погрузчик 0,5 м³", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Сваебой", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Буровая установка", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Мульчер", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Самосвал 15 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Самосвал 25 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Самосвал 30 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Самосвал 35 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Автовышка 22 м", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Автовышка 28 м", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Трал 60 т", "k": "Машина", "u": "usluga-perevozka.html"}, {"t": "Низкорамник 30 т", "k": "Машина", "u": "usluga-perevozka.html"}, {"t": "Бункеровоз 20 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Мини-погрузчик 0,4 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Экскаватор-погрузчик 1,3 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Каток", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Асфальтоукладчик", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Грейдер", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Бетононасос", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Автовышка 18 м", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Автокран 25 т", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Самосвал 20 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Бункеровоз 8 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Газель 1,5 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Грузовик 5 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Грузовик 10 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Фура 20 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Автоманипулятор 10 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Трал 40 т", "k": "Машина", "u": "usluga-perevozka.html"}, {"t": "Рефрижератор 20 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Бетоновоз 8 м³", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Негабарит", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Такелаж", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Ассенизатор 4 м³", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Подметально-уборочная", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Поливомоечная", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Вывоз снега", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Эвакуатор", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Дизель-генератор", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Световая башня", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Компрессор", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Сварочный агрегат", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Мотопомпа", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Заправка топливом", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Бытовка", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Контейнер 20 футов", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Биотуалет", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Строительные леса", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Опалубка", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Бетонолом", "k": "Машина", "u": "usluga-spetraboty.html"}, {"t": "Чистка колодцев", "k": "Машина", "u": "usluga-spetraboty.html"}, {"t": "Бурение скважин", "k": "Машина", "u": "usluga-spetraboty.html"}, {"t": "Спил деревьев", "k": "Машина", "u": "usluga-spetraboty.html"}, {"t": "Ремонт техники на выезде", "k": "Машина", "u": "usluga-spetraboty.html"}];</script>
+      <script>window.TS_SUGGEST = [{"t": "Земляные работы", "k": "Услуга", "u": "usluga-zemlyanye.html"}, {"t": "Погрузка и разгрузка", "k": "Услуга", "u": "usluga-pogruzka.html"}, {"t": "Дорожные и бетонные работы", "k": "Услуга", "u": "usluga-dorozhnye.html"}, {"t": "Подъём и монтаж", "k": "Услуга", "u": "usluga-podem.html"}, {"t": "Вывоз грунта и мусора", "k": "Услуга", "u": "usluga-vyvoz.html"}, {"t": "Доставка сыпучих", "k": "Услуга", "u": "usluga-syphuchie.html"}, {"t": "Грузоперевозки", "k": "Услуга", "u": "usluga-gruzoperevozki.html"}, {"t": "Перевозка техники", "k": "Услуга", "u": "usluga-perevozka.html"}, {"t": "Коммунальные работы", "k": "Услуга", "u": "usluga-kommunal.html"}, {"t": "Оборудование и быт", "k": "Услуга", "u": "usluga-oborudovanie.html"}, {"t": "Специальные работы", "k": "Услуга", "u": "usluga-spetraboty.html"}, {"t": "Экскаватор-погрузчик 1 м³", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Экскаватор полноповоротный", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Экскаватор гусеничный", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Фронтальный погрузчик 2,5 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Фронтальный погрузчик 3 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Мини-погрузчик 0,5 м³", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Сваебой", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Буровая установка", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Мульчер", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Самосвал 15 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Самосвал 25 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Самосвал 30 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Самосвал 35 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Автовышка 22 м", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Автовышка 28 м", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Трал 60 т", "k": "Машина", "u": "usluga-perevozka.html"}, {"t": "Низкорамник 30 т", "k": "Машина", "u": "usluga-perevozka.html"}, {"t": "Бункеровоз 20 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Мини-погрузчик 0,4 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Экскаватор-погрузчик 1,3 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Каток", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Асфальтоукладчик", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Грейдер", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Бетононасос", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Автовышка 18 м", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Автокран 25 т", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Самосвал 20 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Бункеровоз 8 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Грузовик 1,5 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Грузовик 5 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Грузовик 10 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Фура 20 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Автоманипулятор 10 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Трал 40 т", "k": "Машина", "u": "usluga-perevozka.html"}, {"t": "Рефрижератор 20 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Бетономиксер 8 м³", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Бетономиксер 6 м³", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Негабарит", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Такелаж", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Ассенизатор 4 м³", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Подметально-уборочная", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Поливомоечная", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Вывоз снега", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Эвакуатор", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Дизель-генератор", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Световая башня", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Компрессор", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Сварочный агрегат", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Мотопомпа", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Заправка топливом", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Бытовка", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Контейнер 20 футов", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Биотуалет", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Строительные леса", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Опалубка", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Чистка колодцев", "k": "Машина", "u": "usluga-spetraboty.html"}, {"t": "Бурение скважин", "k": "Машина", "u": "usluga-spetraboty.html"}, {"t": "Спил деревьев", "k": "Машина", "u": "usluga-spetraboty.html"}, {"t": "Ремонт техники на выезде", "k": "Машина", "u": "usluga-spetraboty.html"}];</script>
       <div class="svc-list" id="svcList">
       <a class="svc" href="#usluga-zemlyanye" data-words="земляные работы экскаваторы, погрузчики, сваебой, буровая. копка, планировка, снос. экскаватор-погрузчик 1 м³ экскаватор полноповоротный экскаватор гусеничный фронтальный погрузчик 2,5 м³ фронтальный погрузчик 3 м³ мини-погрузчик 0,5 м³ сваебой буровая установка мульчер мини-погрузчик 0,4 м³ экскаватор-погрузчик 1,3 м³">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="8" height="5" rx="1.5"/><path d="M11 12l6-5"/><path d="M17 7l-2 6"/><path d="M15 13h4v3h-4z"/><circle cx="5" cy="17.5" r="1.6"/><circle cx="9" cy="17.5" r="1.6"/></svg></span>
@@ -2694,10 +2787,10 @@ function go(n){
         <span class="right"><span class="from">от 4 500 ₽</span><span class="cnt">5 машин</span></span>
         <span class="arr">→</span>
       </a>
-      <a class="svc" href="#usluga-gruzoperevozki" data-words="грузоперевозки от газели до фуры. тент, борт, рефрижератор, манипулятор. газель 1,5 т грузовик 5 т грузовик 10 т фура 20 т автоманипулятор 10 т рефрижератор 20 т бетоновоз 8 м³ негабарит такелаж">
+      <a class="svc" href="#usluga-gruzoperevozki" data-words="грузоперевозки от грузовика до фуры. тент, борт, рефрижератор, манипулятор. грузовик 1,5 т грузовик 5 т грузовик 10 т фура 20 т автоманипулятор 10 т рефрижератор 20 т бетономиксер 8 м³ бетономиксер 6 м³ негабарит такелаж">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="12" height="7" rx="1.5"/><path d="M14 16v-5h4l3 4v1h-7"/><circle cx="6" cy="18" r="1.7"/><circle cx="11" cy="18" r="1.7"/><circle cx="18" cy="18" r="1.7"/></svg></span>
-        <span class="txt"><h3>Грузоперевозки</h3><p>От Газели до фуры. Тент, борт, рефрижератор, манипулятор.</p></span>
-        <span class="right"><span class="from">от 6 500 ₽</span><span class="cnt">9 машин</span></span>
+        <span class="txt"><h3>Грузоперевозки</h3><p>От грузовика до фуры. Тент, борт, рефрижератор, манипулятор.</p></span>
+        <span class="right"><span class="from">от 6 500 ₽</span><span class="cnt">10 машин</span></span>
         <span class="arr">→</span>
       </a>
       <a class="svc" href="#usluga-perevozka" data-words="перевозка техники трал и низкорамник. доставить технику на объект и увезти. трал 60 т низкорамник 30 т трал 40 т">
@@ -2718,10 +2811,10 @@ function go(n){
         <span class="right"><span class="from">от 1 200 ₽</span><span class="cnt">11 машин</span></span>
         <span class="arr">→</span>
       </a>
-      <a class="svc" href="#usluga-spetraboty" data-words="специальные работы бетонолом, колодцы, бурение, спил деревьев, ремонт. бетонолом чистка колодцев бурение скважин спил деревьев ремонт техники на выезде">
+      <a class="svc" href="#usluga-spetraboty" data-words="специальные работы колодцы, бурение, спил деревьев, ремонт техники. чистка колодцев бурение скважин спил деревьев ремонт техники на выезде">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="7" height="5" rx="1.5"/><path d="M12.5 7v13"/></svg></span>
-        <span class="txt"><h3>Специальные работы</h3><p>Бетонолом, колодцы, бурение, спил деревьев, ремонт.</p></span>
-        <span class="right"><span class="from">от 6 000 ₽</span><span class="cnt">5 машин</span></span>
+        <span class="txt"><h3>Специальные работы</h3><p>Колодцы, бурение, спил деревьев, ремонт техники.</p></span>
+        <span class="right"><span class="from">от 6 000 ₽</span><span class="cnt">4 машины</span></span>
         <span class="arr">→</span>
       </a>
       </div>
@@ -3110,6 +3203,12 @@ document.querySelectorAll('.region-chip').forEach(function(c){
 
 
 <script src="cities.js"></script>
+
+
+
+
+
+
 
 
 
@@ -3744,8 +3843,9 @@ function setState(btn, mode){
       <div class="ymap-wrap">
         <iframe class="ymap" src="https://yandex.ru/map-widget/v1/?ll=37.6173%2C55.7558&z=11" loading="lazy" title="Карта свободных машин"></iframe>
         <div class="map-hint">Точное место машины — после подтверждения заказа</div>
-      </div>      <div class="grid3">
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+      </div>      
+      <div class="grid3" id="cardsBox">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">10 т · вибро</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="24" width="34" height="14" rx="3"/><circle cx="56" cy="38" r="10"/><circle cx="18" cy="44" r="4.4"/></svg>
           </div>
@@ -3759,7 +3859,7 @@ function setState(btn, mode){
             <span class="price-sm">14 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">ширина 5 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="24" width="34" height="14" rx="3"/><circle cx="56" cy="38" r="10"/><circle cx="18" cy="44" r="4.4"/></svg>
           </div>
@@ -3773,7 +3873,7 @@ function setState(btn, mode){
             <span class="price-sm">32 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">отвал 3,7 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="24" width="34" height="14" rx="3"/><circle cx="56" cy="38" r="10"/><circle cx="18" cy="44" r="4.4"/></svg>
           </div>
@@ -3787,7 +3887,7 @@ function setState(btn, mode){
             <span class="price-sm">26 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">подача 38 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="24" width="34" height="14" rx="3"/><circle cx="56" cy="38" r="10"/><circle cx="18" cy="44" r="4.4"/></svg>
           </div>
@@ -3801,6 +3901,25 @@ function setState(btn, mode){
           </div>
         </article>
       </div>
+
+      <script>
+      (function(){
+        var box = document.getElementById('cardsBox');
+        if (!box) return;
+        var btns = document.querySelectorAll('#citySwitch button');
+        btns.forEach(function(b){
+          b.addEventListener('click', function(){
+            btns.forEach(function(x){ x.classList.remove('on'); });
+            b.classList.add('on');
+            var mode = b.getAttribute('data-mode');
+            box.querySelectorAll('.card.machine').forEach(function(c){
+              var m = c.getAttribute('data-mode');
+              c.style.display = (mode === 'all' || m === mode || m === 'both') ? '' : 'none';
+            });
+          });
+        });
+      })();
+      </script>
 
       <div class="svc-empty" style="margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
         <span>Не нашли подходящую машину на нужный день? Оставьте заявку — найдём под задачу и позвоним.</span>
@@ -3893,8 +4012,8 @@ function setState(btn, mode){
   <div class="wrap" style="padding-top:26px">
     <a href="#index" style="font-size:13.5px;color:var(--muted);text-decoration:none">← Все услуги</a>
     <h1 style="margin-top:14px;font-size:clamp(26px,4vw,42px)">Грузоперевозки</h1>
-    <p class="lead" style="margin:12px 0 0">От Газели до фуры. Тент, борт, рефрижератор, манипулятор.</p>
-    <p class="note" style="margin-top:10px">Свободных машин: 9 · с оператором · документы включены</p>
+    <p class="lead" style="margin:12px 0 0">От грузовика до фуры. Тент, борт, рефрижератор, манипулятор.</p>
+    <p class="note" style="margin-top:10px">Свободных машин: 10 · с оператором · документы включены</p>
   </div>
 
   <section style="padding-top:30px">
@@ -3903,12 +4022,18 @@ function setState(btn, mode){
       <div class="ymap-wrap">
         <iframe class="ymap" src="https://yandex.ru/map-widget/v1/?ll=37.6173%2C55.7558&z=11" loading="lazy" title="Карта свободных машин"></iframe>
         <div class="map-hint">Точное место машины — после подтверждения заказа</div>
-      </div>      <div class="grid3">
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+      </div>      
+      <div class="seg" id="citySwitch" style="margin-bottom:20px;max-width:420px">
+        <button class="on" data-mode="all">Все</button>
+        <button data-mode="city">По городу</button>
+        <button data-mode="intercity">Между городами</button>
+      </div>
+      <div class="grid3" id="cardsBox">
+        <article class="card machine" data-mode="city" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">1,5 т · 12 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
-          <h3>Газель 1,5 т</h3>
+          <h3>Грузовик 1,5 т</h3>
           <div class="meta">3,1 км · 3,0 × 2,0 × 2,0 м · тент</div>
           <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 40 заказов</div>
           <div class="line">
@@ -3916,7 +4041,7 @@ function setState(btn, mode){
             <span class="price-sm">6 500 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="city" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">5 т · 32 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
@@ -3928,7 +4053,7 @@ function setState(btn, mode){
             <span class="price-sm">12 500 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="city" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">10 т · 48 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
@@ -3940,7 +4065,7 @@ function setState(btn, mode){
             <span class="price-sm">17 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="intercity" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">20 т · 82 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
@@ -3952,7 +4077,7 @@ function setState(btn, mode){
             <span class="price-sm">28 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="city" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">10 т · стрела 8 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
@@ -3965,7 +4090,7 @@ function setState(btn, mode){
             <span class="price-sm">21 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="intercity" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">20 т · −18 °C</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
@@ -3977,43 +4102,74 @@ function setState(btn, mode){
             <span class="price-sm">30 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
-          <div class="thumb"><span class="spec">до 8 м³ за рейс</span>
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
+          <div class="thumb"><span class="spec">барабан 8 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
-          <h3>Бетоновоз 8 м³</h3>
-          <div class="meta">12,3 км · бетон М300</div>
+          <h3>Бетономиксер 8 м³</h3>
+          <div class="meta">12,3 км · доставка бетона</div>
           <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 30 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">от 45 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
+          <div class="thumb"><span class="spec">барабан 6 м³</span>
+            <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
+          </div>
+          <h3>Бетономиксер 6 м³</h3>
+          <div class="meta">8,7 км · доставка бетона</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 30 заказов</div>
+          <div class="line">
+            <span class="badge"><span class="dot"></span> свободен</span>
+            <span class="price-sm">от 36 000 ₽</span>
+          </div>
+        </article>
+        <article class="card machine" data-mode="intercity" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">до 40 т</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
           <h3>Негабарит</h3>
           <div class="meta">17,0 км · с разрешениями</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 30 заказов</div>
-          <div class="line">
-            <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">по запросу</span>
-          </div>
-        </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
-          <div class="thumb"><span class="spec">до 20 т</span>
-            <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
-          </div>
-          <h3>Такелаж</h3>
-          <div class="meta">9,8 км · бригада с оснасткой</div>
           <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 22 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">по запросу</span>
           </div>
         </article>
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
+          <div class="thumb"><span class="spec">до 20 т</span>
+            <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
+          </div>
+          <h3>Такелаж</h3>
+          <div class="meta">9,8 км · бригада с оснасткой</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 55 заказов</div>
+          <div class="line">
+            <span class="badge"><span class="dot"></span> свободен</span>
+            <span class="price-sm">по запросу</span>
+          </div>
+        </article>
       </div>
+
+      <script>
+      (function(){
+        var box = document.getElementById('cardsBox');
+        if (!box) return;
+        var btns = document.querySelectorAll('#citySwitch button');
+        btns.forEach(function(b){
+          b.addEventListener('click', function(){
+            btns.forEach(function(x){ x.classList.remove('on'); });
+            b.classList.add('on');
+            var mode = b.getAttribute('data-mode');
+            box.querySelectorAll('.card.machine').forEach(function(c){
+              var m = c.getAttribute('data-mode');
+              c.style.display = (mode === 'all' || m === mode || m === 'both') ? '' : 'none';
+            });
+          });
+        });
+      })();
+      </script>
 
       <div class="svc-empty" style="margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
         <span>Не нашли подходящую машину на нужный день? Оставьте заявку — найдём под задачу и позвоним.</span>
@@ -4028,13 +4184,14 @@ function setState(btn, mode){
       <table>
         <thead><tr><th>Машина</th><th>Размер / объём</th><th>Цена</th><th>За</th></tr></thead>
         <tbody>
-          <tr><td>Газель 1,5 т</td><td class="spec-cell">1,5 т · 12 м³</td><td class="num">6 500 ₽</td><td>смена</td></tr>
+          <tr><td>Грузовик 1,5 т</td><td class="spec-cell">1,5 т · 12 м³</td><td class="num">6 500 ₽</td><td>смена</td></tr>
           <tr><td>Грузовик 5 т</td><td class="spec-cell">5 т · 32 м³</td><td class="num">12 500 ₽</td><td>смена</td></tr>
           <tr><td>Грузовик 10 т</td><td class="spec-cell">10 т · 48 м³</td><td class="num">17 000 ₽</td><td>смена</td></tr>
           <tr><td>Фура 20 т</td><td class="spec-cell">20 т · 82 м³</td><td class="num">28 000 ₽</td><td>смена</td></tr>
           <tr><td>Автоманипулятор 10 т</td><td class="spec-cell">10 т · стрела 8 м</td><td class="num">21 000 ₽</td><td>смена</td></tr>
           <tr><td>Рефрижератор 20 т</td><td class="spec-cell">20 т · −18 °C</td><td class="num">30 000 ₽</td><td>смена</td></tr>
-          <tr><td>Бетоновоз 8 м³</td><td class="spec-cell">до 8 м³ за рейс</td><td class="num">от 45 000 ₽</td><td>рейс</td></tr>
+          <tr><td>Бетономиксер 8 м³</td><td class="spec-cell">барабан 8 м³</td><td class="num">от 45 000 ₽</td><td>рейс</td></tr>
+          <tr><td>Бетономиксер 6 м³</td><td class="spec-cell">барабан 6 м³</td><td class="num">от 36 000 ₽</td><td>рейс</td></tr>
           <tr><td>Негабарит</td><td class="spec-cell">до 40 т</td><td class="num">по запросу</td><td>рейс</td></tr>
           <tr><td>Такелаж</td><td class="spec-cell">до 20 т</td><td class="num">по запросу</td><td>смена</td></tr>
         </tbody>
@@ -4121,69 +4278,89 @@ function setState(btn, mode){
       <div class="ymap-wrap">
         <iframe class="ymap" src="https://yandex.ru/map-widget/v1/?ll=37.6173%2C55.7558&z=11" loading="lazy" title="Карта свободных машин"></iframe>
         <div class="map-hint">Точное место машины — после подтверждения заказа</div>
-      </div>      <div class="grid3">
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+      </div>      
+      <div class="grid3" id="cardsBox">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">бочка 4 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="20" width="38" height="18" rx="9"/><path d="M46 38V26h12l8 12"/><circle cx="18" cy="43" r="4"/><circle cx="36" cy="43" r="4"/><circle cx="58" cy="43" r="4"/></svg>
           </div>
           <h3>Ассенизатор 4 м³</h3>
           <div class="meta">9,4 км · септик и биотуалет</div>
           <div class="att"><span>шланг 30 м</span></div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 55 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 59 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">7 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">бункер 2 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="20" width="38" height="18" rx="9"/><path d="M46 38V26h12l8 12"/><circle cx="18" cy="43" r="4"/><circle cx="36" cy="43" r="4"/><circle cx="58" cy="43" r="4"/></svg>
           </div>
           <h3>Подметально-уборочная</h3>
           <div class="meta">6,9 км · с водителем</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 59 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 6 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободна</span>
             <span class="price-sm">12 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">цистерна 6 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="20" width="38" height="18" rx="9"/><path d="M46 38V26h12l8 12"/><circle cx="18" cy="43" r="4"/><circle cx="36" cy="43" r="4"/><circle cx="58" cy="43" r="4"/></svg>
           </div>
           <h3>Поливомоечная</h3>
           <div class="meta">8,1 км · с водителем</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 6 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 44 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободна</span>
             <span class="price-sm">10 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">погрузчик + самосвал</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="20" width="38" height="18" rx="9"/><path d="M46 38V26h12l8 12"/><circle cx="18" cy="43" r="4"/><circle cx="36" cy="43" r="4"/><circle cx="58" cy="43" r="4"/></svg>
           </div>
           <h3>Вывоз снега</h3>
           <div class="meta">6,5 км · зимний сезон</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 44 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 8 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободна</span>
             <span class="price-sm">8 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">до 3,5 т</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="20" width="38" height="18" rx="9"/><path d="M46 38V26h12l8 12"/><circle cx="18" cy="43" r="4"/><circle cx="36" cy="43" r="4"/><circle cx="58" cy="43" r="4"/></svg>
           </div>
           <h3>Эвакуатор</h3>
           <div class="meta">5,5 км · круглосуточно</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 8 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 56 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">5 000 ₽</span>
           </div>
         </article>
       </div>
+
+      <script>
+      (function(){
+        var box = document.getElementById('cardsBox');
+        if (!box) return;
+        var btns = document.querySelectorAll('#citySwitch button');
+        btns.forEach(function(b){
+          b.addEventListener('click', function(){
+            btns.forEach(function(x){ x.classList.remove('on'); });
+            b.classList.add('on');
+            var mode = b.getAttribute('data-mode');
+            box.querySelectorAll('.card.machine').forEach(function(c){
+              var m = c.getAttribute('data-mode');
+              c.style.display = (mode === 'all' || m === mode || m === 'both') ? '' : 'none';
+            });
+          });
+        });
+      })();
+      </script>
 
       <div class="svc-empty" style="margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
         <span>Не нашли подходящую машину на нужный день? Оставьте заявку — найдём под задачу и позвоним.</span>
@@ -4287,140 +4464,160 @@ function setState(btn, mode){
       <div class="ymap-wrap">
         <iframe class="ymap" src="https://yandex.ru/map-widget/v1/?ll=37.6173%2C55.7558&z=11" loading="lazy" title="Карта свободных машин"></iframe>
         <div class="map-hint">Точное место машины — после подтверждения заказа</div>
-      </div>      <div class="grid3">
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+      </div>      
+      <div class="grid3" id="cardsBox">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">30 кВт</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M52 8L28 38h15l-6 22 25-32H47z"/></svg>
           </div>
           <h3>Дизель-генератор</h3>
           <div class="meta">2,6 км · с заправкой</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 56 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 18 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">4 500 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">освещение 2000 м²</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M52 8L28 38h15l-6 22 25-32H47z"/></svg>
           </div>
           <h3>Световая башня</h3>
           <div class="meta">5,4 км · дизельная</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 18 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 24 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободна</span>
             <span class="price-sm">3 500 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">10 бар · 5 м³/мин</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M52 8L28 38h15l-6 22 25-32H47z"/></svg>
           </div>
           <h3>Компрессор</h3>
           <div class="meta">6,7 км · дизельный</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 24 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 39 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">4 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">300 А</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M52 8L28 38h15l-6 22 25-32H47z"/></svg>
           </div>
           <h3>Сварочный агрегат</h3>
           <div class="meta">3,9 км · дизельный</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 39 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 48 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">3 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">1000 л/мин</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M52 8L28 38h15l-6 22 25-32H47z"/></svg>
           </div>
           <h3>Мотопомпа</h3>
           <div class="meta">4,1 км · для водоотлива</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 48 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 55 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободна</span>
             <span class="price-sm">2 500 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">до 5000 л</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M52 8L28 38h15l-6 22 25-32H47z"/></svg>
           </div>
           <h3>Заправка топливом</h3>
           <div class="meta">в пределах города · на объект</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 55 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 17 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">3 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">6 × 2,4 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M52 8L28 38h15l-6 22 25-32H47z"/></svg>
           </div>
           <h3>Бытовка</h3>
           <div class="meta">с доставкой · утеплённая</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 17 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 37 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободна</span>
             <span class="price-sm">1 500 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">6 × 2,4 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M52 8L28 38h15l-6 22 25-32H47z"/></svg>
           </div>
           <h3>Контейнер 20 футов</h3>
           <div class="meta">с доставкой · склад</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 37 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 53 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">2 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">на 200 посещений</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M52 8L28 38h15l-6 22 25-32H47z"/></svg>
           </div>
           <h3>Биотуалет</h3>
           <div class="meta">с обслуживанием</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 53 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 64 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">1 200 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">высота до 20 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M52 8L28 38h15l-6 22 25-32H47z"/></svg>
           </div>
           <h3>Строительные леса</h3>
           <div class="meta">с монтажом</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 64 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 67 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободна</span>
             <span class="price-sm">12 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">комплект на 100 м²</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M52 8L28 38h15l-6 22 25-32H47z"/></svg>
           </div>
           <h3>Опалубка</h3>
           <div class="meta">с доставкой</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 67 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 23 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободна</span>
             <span class="price-sm">15 000 ₽</span>
           </div>
         </article>
       </div>
+
+      <script>
+      (function(){
+        var box = document.getElementById('cardsBox');
+        if (!box) return;
+        var btns = document.querySelectorAll('#citySwitch button');
+        btns.forEach(function(b){
+          b.addEventListener('click', function(){
+            btns.forEach(function(x){ x.classList.remove('on'); });
+            b.classList.add('on');
+            var mode = b.getAttribute('data-mode');
+            box.querySelectorAll('.card.machine').forEach(function(c){
+              var m = c.getAttribute('data-mode');
+              c.style.display = (mode === 'all' || m === mode || m === 'both') ? '' : 'none';
+            });
+          });
+        });
+      })();
+      </script>
 
       <div class="svc-empty" style="margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
         <span>Не нашли подходящую машину на нужный день? Оставьте заявку — найдём под задачу и позвоним.</span>
@@ -4530,8 +4727,9 @@ function setState(btn, mode){
       <div class="ymap-wrap">
         <iframe class="ymap" src="https://yandex.ru/map-widget/v1/?ll=37.6173%2C55.7558&z=11" loading="lazy" title="Карта свободных машин"></iframe>
         <div class="map-hint">Точное место машины — после подтверждения заказа</div>
-      </div>      <div class="grid3">
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+      </div>      
+      <div class="grid3" id="cardsBox">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">60 т · длина 15 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
@@ -4543,7 +4741,7 @@ function setState(btn, mode){
             <span class="price-sm">32 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">30 т · длина 11 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
@@ -4555,7 +4753,7 @@ function setState(btn, mode){
             <span class="price-sm">21 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">40 т · длина 13 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
@@ -4568,6 +4766,25 @@ function setState(btn, mode){
           </div>
         </article>
       </div>
+
+      <script>
+      (function(){
+        var box = document.getElementById('cardsBox');
+        if (!box) return;
+        var btns = document.querySelectorAll('#citySwitch button');
+        btns.forEach(function(b){
+          b.addEventListener('click', function(){
+            btns.forEach(function(x){ x.classList.remove('on'); });
+            b.classList.add('on');
+            var mode = b.getAttribute('data-mode');
+            box.querySelectorAll('.card.machine').forEach(function(c){
+              var m = c.getAttribute('data-mode');
+              c.style.display = (mode === 'all' || m === mode || m === 'both') ? '' : 'none';
+            });
+          });
+        });
+      })();
+      </script>
 
       <div class="svc-empty" style="margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
         <span>Не нашли подходящую машину на нужный день? Оставьте заявку — найдём под задачу и позвоним.</span>
@@ -4669,8 +4886,9 @@ function setState(btn, mode){
       <div class="ymap-wrap">
         <iframe class="ymap" src="https://yandex.ru/map-widget/v1/?ll=37.6173%2C55.7558&z=11" loading="lazy" title="Карта свободных машин"></iframe>
         <div class="map-hint">Точное место машины — после подтверждения заказа</div>
-      </div>      <div class="grid3">
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+      </div>      
+      <div class="grid3" id="cardsBox">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">высота 22 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="38" width="30" height="12" rx="3"/><path d="M30 40L66 12"/><rect x="62" y="6" width="20" height="10" rx="3"/><circle cx="16" cy="52" r="4"/><circle cx="28" cy="52" r="4"/></svg>
           </div>
@@ -4682,7 +4900,7 @@ function setState(btn, mode){
             <span class="price-sm">21 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">высота 28 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="38" width="30" height="12" rx="3"/><path d="M30 40L66 12"/><rect x="62" y="6" width="20" height="10" rx="3"/><circle cx="16" cy="52" r="4"/><circle cx="28" cy="52" r="4"/></svg>
           </div>
@@ -4694,7 +4912,7 @@ function setState(btn, mode){
             <span class="price-sm">26 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">высота 18 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="38" width="30" height="12" rx="3"/><path d="M30 40L66 12"/><rect x="62" y="6" width="20" height="10" rx="3"/><circle cx="16" cy="52" r="4"/><circle cx="28" cy="52" r="4"/></svg>
           </div>
@@ -4706,7 +4924,7 @@ function setState(btn, mode){
             <span class="price-sm">17 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">25 т · стрела 21 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="38" width="30" height="12" rx="3"/><path d="M30 40L66 12"/><rect x="62" y="6" width="20" height="10" rx="3"/><circle cx="16" cy="52" r="4"/><circle cx="28" cy="52" r="4"/></svg>
           </div>
@@ -4720,6 +4938,25 @@ function setState(btn, mode){
           </div>
         </article>
       </div>
+
+      <script>
+      (function(){
+        var box = document.getElementById('cardsBox');
+        if (!box) return;
+        var btns = document.querySelectorAll('#citySwitch button');
+        btns.forEach(function(b){
+          b.addEventListener('click', function(){
+            btns.forEach(function(x){ x.classList.remove('on'); });
+            b.classList.add('on');
+            var mode = b.getAttribute('data-mode');
+            box.querySelectorAll('.card.machine').forEach(function(c){
+              var m = c.getAttribute('data-mode');
+              c.style.display = (mode === 'all' || m === mode || m === 'both') ? '' : 'none';
+            });
+          });
+        });
+      })();
+      </script>
 
       <div class="svc-empty" style="margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
         <span>Не нашли подходящую машину на нужный день? Оставьте заявку — найдём под задачу и позвоним.</span>
@@ -4822,8 +5059,9 @@ function setState(btn, mode){
       <div class="ymap-wrap">
         <iframe class="ymap" src="https://yandex.ru/map-widget/v1/?ll=37.6173%2C55.7558&z=11" loading="lazy" title="Карта свободных машин"></iframe>
         <div class="map-hint">Точное место машины — после подтверждения заказа</div>
-      </div>      <div class="grid3">
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+      </div>      
+      <div class="grid3" id="cardsBox">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">ковш 1 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="26" width="30" height="14" rx="3"/><path d="M48 30L68 18"/><path d="M68 18l-6 14"/><path d="M61 31h11v6H61z"/><circle cx="26" cy="44" r="4.4"/><circle cx="42" cy="44" r="4.4"/></svg>
           </div>
@@ -4836,7 +5074,7 @@ function setState(btn, mode){
             <span class="price-sm">18 500 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">ковш 2,5 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="26" width="30" height="14" rx="3"/><path d="M48 30L68 18"/><path d="M68 18l-6 14"/><path d="M61 31h11v6H61z"/><circle cx="26" cy="44" r="4.4"/><circle cx="42" cy="44" r="4.4"/></svg>
           </div>
@@ -4848,7 +5086,7 @@ function setState(btn, mode){
             <span class="price-sm">23 500 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">ковш 3 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="26" width="30" height="14" rx="3"/><path d="M48 30L68 18"/><path d="M68 18l-6 14"/><path d="M61 31h11v6H61z"/><circle cx="26" cy="44" r="4.4"/><circle cx="42" cy="44" r="4.4"/></svg>
           </div>
@@ -4860,7 +5098,7 @@ function setState(btn, mode){
             <span class="price-sm">27 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">г/п 1 т</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="26" width="30" height="14" rx="3"/><path d="M48 30L68 18"/><path d="M68 18l-6 14"/><path d="M61 31h11v6H61z"/><circle cx="26" cy="44" r="4.4"/><circle cx="42" cy="44" r="4.4"/></svg>
           </div>
@@ -4873,7 +5111,7 @@ function setState(btn, mode){
             <span class="price-sm">17 500 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">г/п 0,9 т</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="26" width="30" height="14" rx="3"/><path d="M48 30L68 18"/><path d="M68 18l-6 14"/><path d="M61 31h11v6H61z"/><circle cx="26" cy="44" r="4.4"/><circle cx="42" cy="44" r="4.4"/></svg>
           </div>
@@ -4885,7 +5123,7 @@ function setState(btn, mode){
             <span class="price-sm">16 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">ковш 1,2 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="26" width="30" height="14" rx="3"/><path d="M48 30L68 18"/><path d="M68 18l-6 14"/><path d="M61 31h11v6H61z"/><circle cx="26" cy="44" r="4.4"/><circle cx="42" cy="44" r="4.4"/></svg>
           </div>
@@ -4897,7 +5135,7 @@ function setState(btn, mode){
             <span class="price-sm">21 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="city" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">10 т · стрела 8 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
@@ -4911,6 +5149,25 @@ function setState(btn, mode){
           </div>
         </article>
       </div>
+
+      <script>
+      (function(){
+        var box = document.getElementById('cardsBox');
+        if (!box) return;
+        var btns = document.querySelectorAll('#citySwitch button');
+        btns.forEach(function(b){
+          b.addEventListener('click', function(){
+            btns.forEach(function(x){ x.classList.remove('on'); });
+            b.classList.add('on');
+            var mode = b.getAttribute('data-mode');
+            box.querySelectorAll('.card.machine').forEach(function(c){
+              var m = c.getAttribute('data-mode');
+              c.style.display = (mode === 'all' || m === mode || m === 'both') ? '' : 'none';
+            });
+          });
+        });
+      })();
+      </script>
 
       <div class="svc-empty" style="margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
         <span>Не нашли подходящую машину на нужный день? Оставьте заявку — найдём под задачу и позвоним.</span>
@@ -5006,8 +5263,8 @@ function setState(btn, mode){
   <div class="wrap" style="padding-top:26px">
     <a href="#index" style="font-size:13.5px;color:var(--muted);text-decoration:none">← Все услуги</a>
     <h1 style="margin-top:14px;font-size:clamp(26px,4vw,42px)">Специальные работы</h1>
-    <p class="lead" style="margin:12px 0 0">Бетонолом, колодцы, бурение, спил деревьев, ремонт.</p>
-    <p class="note" style="margin-top:10px">Свободных машин: 5 · с оператором · документы включены</p>
+    <p class="lead" style="margin:12px 0 0">Колодцы, бурение, спил деревьев, ремонт техники.</p>
+    <p class="note" style="margin-top:10px">Свободных машин: 4 · с оператором · документы включены</p>
   </div>
 
   <section style="padding-top:30px">
@@ -5016,20 +5273,9 @@ function setState(btn, mode){
       <div class="ymap-wrap">
         <iframe class="ymap" src="https://yandex.ru/map-widget/v1/?ll=37.6173%2C55.7558&z=11" loading="lazy" title="Карта свободных машин"></iframe>
         <div class="map-hint">Точное место машины — после подтверждения заказа</div>
-      </div>      <div class="grid3">
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
-          <div class="thumb"><span class="spec">удар 1500 Дж</span>
-            <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="8" width="30" height="14" rx="2"/><path d="M53 22v24"/><circle cx="53" cy="49" r="3"/></svg>
-          </div>
-          <h3>Бетонолом</h3>
-          <div class="meta">4,8 км · электрический</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 23 заказов</div>
-          <div class="line">
-            <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">15 000 ₽</span>
-          </div>
-        </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+      </div>      
+      <div class="grid3" id="cardsBox">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">глубина до 8 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="8" width="30" height="14" rx="2"/><path d="M53 22v24"/><circle cx="53" cy="49" r="3"/></svg>
           </div>
@@ -5041,7 +5287,7 @@ function setState(btn, mode){
             <span class="price-sm">6 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">глубина до 60 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="8" width="30" height="14" rx="2"/><path d="M53 22v24"/><circle cx="53" cy="49" r="3"/></svg>
           </div>
@@ -5053,7 +5299,7 @@ function setState(btn, mode){
             <span class="price-sm">по запросу</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">высота до 25 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="8" width="30" height="14" rx="2"/><path d="M53 22v24"/><circle cx="53" cy="49" r="3"/></svg>
           </div>
@@ -5065,7 +5311,7 @@ function setState(btn, mode){
             <span class="price-sm">12 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">диагностика</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="8" width="30" height="14" rx="2"/><path d="M53 22v24"/><circle cx="53" cy="49" r="3"/></svg>
           </div>
@@ -5078,6 +5324,25 @@ function setState(btn, mode){
           </div>
         </article>
       </div>
+
+      <script>
+      (function(){
+        var box = document.getElementById('cardsBox');
+        if (!box) return;
+        var btns = document.querySelectorAll('#citySwitch button');
+        btns.forEach(function(b){
+          b.addEventListener('click', function(){
+            btns.forEach(function(x){ x.classList.remove('on'); });
+            b.classList.add('on');
+            var mode = b.getAttribute('data-mode');
+            box.querySelectorAll('.card.machine').forEach(function(c){
+              var m = c.getAttribute('data-mode');
+              c.style.display = (mode === 'all' || m === mode || m === 'both') ? '' : 'none';
+            });
+          });
+        });
+      })();
+      </script>
 
       <div class="svc-empty" style="margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
         <span>Не нашли подходящую машину на нужный день? Оставьте заявку — найдём под задачу и позвоним.</span>
@@ -5092,7 +5357,6 @@ function setState(btn, mode){
       <table>
         <thead><tr><th>Машина</th><th>Размер / объём</th><th>Цена</th><th>За</th></tr></thead>
         <tbody>
-          <tr><td>Бетонолом</td><td class="spec-cell">удар 1500 Дж</td><td class="num">15 000 ₽</td><td>смена</td></tr>
           <tr><td>Чистка колодцев</td><td class="spec-cell">глубина до 8 м</td><td class="num">6 000 ₽</td><td>выезд</td></tr>
           <tr><td>Бурение скважин</td><td class="spec-cell">глубина до 60 м</td><td class="num">по запросу</td><td>выезд</td></tr>
           <tr><td>Спил деревьев</td><td class="spec-cell">высота до 25 м</td><td class="num">12 000 ₽</td><td>смена</td></tr>
@@ -5181,8 +5445,9 @@ function setState(btn, mode){
       <div class="ymap-wrap">
         <iframe class="ymap" src="https://yandex.ru/map-widget/v1/?ll=37.6173%2C55.7558&z=11" loading="lazy" title="Карта свободных машин"></iframe>
         <div class="map-hint">Точное место машины — после подтверждения заказа</div>
-      </div>      <div class="grid3">
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+      </div>      
+      <div class="grid3" id="cardsBox">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">кузов 15 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
@@ -5194,7 +5459,7 @@ function setState(btn, mode){
             <span class="price-sm">16 500 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">кузов 25 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
@@ -5206,7 +5471,7 @@ function setState(btn, mode){
             <span class="price-sm">22 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">кузов 30 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
@@ -5218,7 +5483,7 @@ function setState(btn, mode){
             <span class="price-sm">26 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">кузов 35 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
@@ -5230,7 +5495,7 @@ function setState(btn, mode){
             <span class="price-sm">29 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">кузов 20 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
@@ -5244,6 +5509,25 @@ function setState(btn, mode){
           </div>
         </article>
       </div>
+
+      <script>
+      (function(){
+        var box = document.getElementById('cardsBox');
+        if (!box) return;
+        var btns = document.querySelectorAll('#citySwitch button');
+        btns.forEach(function(b){
+          b.addEventListener('click', function(){
+            btns.forEach(function(x){ x.classList.remove('on'); });
+            b.classList.add('on');
+            var mode = b.getAttribute('data-mode');
+            box.querySelectorAll('.card.machine').forEach(function(c){
+              var m = c.getAttribute('data-mode');
+              c.style.display = (mode === 'all' || m === mode || m === 'both') ? '' : 'none';
+            });
+          });
+        });
+      })();
+      </script>
 
       <div class="svc-empty" style="margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
         <span>Не нашли подходящую машину на нужный день? Оставьте заявку — найдём под задачу и позвоним.</span>
@@ -5347,8 +5631,9 @@ function setState(btn, mode){
       <div class="ymap-wrap">
         <iframe class="ymap" src="https://yandex.ru/map-widget/v1/?ll=37.6173%2C55.7558&z=11" loading="lazy" title="Карта свободных машин"></iframe>
         <div class="map-hint">Точное место машины — после подтверждения заказа</div>
-      </div>      <div class="grid3">
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+      </div>      
+      <div class="grid3" id="cardsBox">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">кузов 15 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
@@ -5360,7 +5645,7 @@ function setState(btn, mode){
             <span class="price-sm">16 500 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">кузов 25 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
@@ -5372,7 +5657,7 @@ function setState(btn, mode){
             <span class="price-sm">22 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">кузов 30 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
@@ -5384,7 +5669,7 @@ function setState(btn, mode){
             <span class="price-sm">26 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">кузов 35 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
@@ -5396,7 +5681,7 @@ function setState(btn, mode){
             <span class="price-sm">29 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">бункер 20 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
@@ -5408,7 +5693,7 @@ function setState(btn, mode){
             <span class="price-sm">14 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">кузов 20 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
@@ -5421,7 +5706,7 @@ function setState(btn, mode){
             <span class="price-sm">19 500 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">бункер 8 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
@@ -5434,6 +5719,25 @@ function setState(btn, mode){
           </div>
         </article>
       </div>
+
+      <script>
+      (function(){
+        var box = document.getElementById('cardsBox');
+        if (!box) return;
+        var btns = document.querySelectorAll('#citySwitch button');
+        btns.forEach(function(b){
+          b.addEventListener('click', function(){
+            btns.forEach(function(x){ x.classList.remove('on'); });
+            b.classList.add('on');
+            var mode = b.getAttribute('data-mode');
+            box.querySelectorAll('.card.machine').forEach(function(c){
+              var m = c.getAttribute('data-mode');
+              c.style.display = (mode === 'all' || m === mode || m === 'both') ? '' : 'none';
+            });
+          });
+        });
+      })();
+      </script>
 
       <div class="svc-empty" style="margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
         <span>Не нашли подходящую машину на нужный день? Оставьте заявку — найдём под задачу и позвоним.</span>
@@ -5539,8 +5843,9 @@ function setState(btn, mode){
       <div class="ymap-wrap">
         <iframe class="ymap" src="https://yandex.ru/map-widget/v1/?ll=37.6173%2C55.7558&z=11" loading="lazy" title="Карта свободных машин"></iframe>
         <div class="map-hint">Точное место машины — после подтверждения заказа</div>
-      </div>      <div class="grid3">
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+      </div>      
+      <div class="grid3" id="cardsBox">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">ковш 1 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="26" width="30" height="14" rx="3"/><path d="M48 30L68 18"/><path d="M68 18l-6 14"/><path d="M61 31h11v6H61z"/><circle cx="26" cy="44" r="4.4"/><circle cx="42" cy="44" r="4.4"/></svg>
           </div>
@@ -5553,7 +5858,7 @@ function setState(btn, mode){
             <span class="price-sm">18 500 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">ковш 0,8 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="26" width="30" height="14" rx="3"/><path d="M48 30L68 18"/><path d="M68 18l-6 14"/><path d="M61 31h11v6H61z"/><circle cx="26" cy="44" r="4.4"/><circle cx="42" cy="44" r="4.4"/></svg>
           </div>
@@ -5568,7 +5873,7 @@ function setState(btn, mode){
             <span class="price-sm">22 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">5 т · ковш 0,25 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="26" width="30" height="14" rx="3"/><path d="M48 30L68 18"/><path d="M68 18l-6 14"/><path d="M61 31h11v6H61z"/><circle cx="26" cy="44" r="4.4"/><circle cx="42" cy="44" r="4.4"/></svg>
           </div>
@@ -5583,7 +5888,7 @@ function setState(btn, mode){
             <span class="price-sm">16 500 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">ковш 2,5 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="26" width="30" height="14" rx="3"/><path d="M48 30L68 18"/><path d="M68 18l-6 14"/><path d="M61 31h11v6H61z"/><circle cx="26" cy="44" r="4.4"/><circle cx="42" cy="44" r="4.4"/></svg>
           </div>
@@ -5595,7 +5900,7 @@ function setState(btn, mode){
             <span class="price-sm">23 500 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">ковш 3 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="26" width="30" height="14" rx="3"/><path d="M48 30L68 18"/><path d="M68 18l-6 14"/><path d="M61 31h11v6H61z"/><circle cx="26" cy="44" r="4.4"/><circle cx="42" cy="44" r="4.4"/></svg>
           </div>
@@ -5607,7 +5912,7 @@ function setState(btn, mode){
             <span class="price-sm">27 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">г/п 1 т</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="26" width="30" height="14" rx="3"/><path d="M48 30L68 18"/><path d="M68 18l-6 14"/><path d="M61 31h11v6H61z"/><circle cx="26" cy="44" r="4.4"/><circle cx="42" cy="44" r="4.4"/></svg>
           </div>
@@ -5620,7 +5925,7 @@ function setState(btn, mode){
             <span class="price-sm">17 500 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">свая до 12 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="26" width="30" height="14" rx="3"/><path d="M48 30L68 18"/><path d="M68 18l-6 14"/><path d="M61 31h11v6H61z"/><circle cx="26" cy="44" r="4.4"/><circle cx="42" cy="44" r="4.4"/></svg>
           </div>
@@ -5634,7 +5939,7 @@ function setState(btn, mode){
             <span class="price-sm">35 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">глубина 30 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="26" width="30" height="14" rx="3"/><path d="M48 30L68 18"/><path d="M68 18l-6 14"/><path d="M61 31h11v6H61z"/><circle cx="26" cy="44" r="4.4"/><circle cx="42" cy="44" r="4.4"/></svg>
           </div>
@@ -5648,7 +5953,7 @@ function setState(btn, mode){
             <span class="price-sm">30 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">захват 2 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="26" width="30" height="14" rx="3"/><path d="M48 30L68 18"/><path d="M68 18l-6 14"/><path d="M61 31h11v6H61z"/><circle cx="26" cy="44" r="4.4"/><circle cx="42" cy="44" r="4.4"/></svg>
           </div>
@@ -5662,7 +5967,7 @@ function setState(btn, mode){
             <span class="price-sm">28 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">г/п 0,9 т</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="26" width="30" height="14" rx="3"/><path d="M48 30L68 18"/><path d="M68 18l-6 14"/><path d="M61 31h11v6H61z"/><circle cx="26" cy="44" r="4.4"/><circle cx="42" cy="44" r="4.4"/></svg>
           </div>
@@ -5674,7 +5979,7 @@ function setState(btn, mode){
             <span class="price-sm">16 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">ковш 1,2 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="26" width="30" height="14" rx="3"/><path d="M48 30L68 18"/><path d="M68 18l-6 14"/><path d="M61 31h11v6H61z"/><circle cx="26" cy="44" r="4.4"/><circle cx="42" cy="44" r="4.4"/></svg>
           </div>
@@ -5687,6 +5992,25 @@ function setState(btn, mode){
           </div>
         </article>
       </div>
+
+      <script>
+      (function(){
+        var box = document.getElementById('cardsBox');
+        if (!box) return;
+        var btns = document.querySelectorAll('#citySwitch button');
+        btns.forEach(function(b){
+          b.addEventListener('click', function(){
+            btns.forEach(function(x){ x.classList.remove('on'); });
+            b.classList.add('on');
+            var mode = b.getAttribute('data-mode');
+            box.querySelectorAll('.card.machine').forEach(function(c){
+              var m = c.getAttribute('data-mode');
+              c.style.display = (mode === 'all' || m === mode || m === 'both') ? '' : 'none';
+            });
+          });
+        });
+      })();
+      </script>
 
       <div class="svc-empty" style="margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
         <span>Не нашли подходящую машину на нужный день? Оставьте заявку — найдём под задачу и позвоним.</span>
@@ -6460,6 +6784,19 @@ function hint(text){
 
 setMachine('samosval', null);
 </script>
+
+<script>
+document.addEventListener('keydown', function(e){
+  if (e.key !== 'Enter') return;
+  var tag = (e.target.tagName || '').toLowerCase();
+  if (tag === 'textarea') return;
+  if (tag !== 'input' && tag !== 'select') return;
+  e.preventDefault();
+  var b = document.querySelector('.confirm-btn');
+  if (b) b.click();
+});
+</script>
+
 <script src="phone.js"></script>
 <script src="auth.js"></script>
 <script src="cities.js"></script>
@@ -6649,6 +6986,7 @@ var TYPES = ["Самосвал", "Экскаватор", "Экскаватор-�
 </script>
 
 
+<script>
 (function(){
   var map = document.getElementById('reqMap');
   var pin = document.getElementById('reqPin');
@@ -6667,6 +7005,19 @@ var TYPES = ["Самосвал", "Экскаватор", "Экскаватор-�
     window.__reqPoint = Math.round(x) + '% / ' + Math.round(y) + '%';
   });
 })();
+
+
+document.addEventListener('keydown', function(e){
+  if (e.key !== 'Enter') return;
+  var tag = (e.target.tagName || '').toLowerCase();
+  if (tag === 'textarea') return;
+  if (tag !== 'input' && tag !== 'select') return;
+  var box = document.getElementById('sugg');
+  if (box && box.style.display !== 'none') { box.style.display = 'none'; return; }
+  e.preventDefault();
+  send();
+});
+</script>
 
 <script src="phone.js"></script>
 <script src="auth.js"></script>

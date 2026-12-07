@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Специальные работы — свободные машины и цены | ТехСмена</title>
-<meta name="description" content="Бетонолом, колодцы, бурение, спил деревьев, ремонт. Свободные машины с оператором по России, цены и даты.">
+<meta name="description" content="Колодцы, бурение, спил деревьев, ремонт техники. Свободные машины с оператором по России, цены и даты.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -31,8 +31,8 @@
   <div class="wrap" style="padding-top:26px">
     <a href="index.html" style="font-size:13.5px;color:var(--muted);text-decoration:none">← Все услуги</a>
     <h1 style="margin-top:14px;font-size:clamp(26px,4vw,42px)">Специальные работы</h1>
-    <p class="lead" style="margin:12px 0 0">Бетонолом, колодцы, бурение, спил деревьев, ремонт.</p>
-    <p class="note" style="margin-top:10px">Свободных машин: 5 · с оператором · документы включены</p>
+    <p class="lead" style="margin:12px 0 0">Колодцы, бурение, спил деревьев, ремонт техники.</p>
+    <p class="note" style="margin-top:10px">Свободных машин: 4 · с оператором · документы включены</p>
   </div>
 
   <section style="padding-top:30px">
@@ -41,20 +41,9 @@
       <div class="ymap-wrap">
         <iframe class="ymap" src="https://yandex.ru/map-widget/v1/?ll=37.6173%2C55.7558&z=11" loading="lazy" title="Карта свободных машин"></iframe>
         <div class="map-hint">Точное место машины — после подтверждения заказа</div>
-      </div>      <div class="grid3">
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
-          <div class="thumb"><span class="spec">удар 1500 Дж</span>
-            <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="8" width="30" height="14" rx="2"/><path d="M53 22v24"/><circle cx="53" cy="49" r="3"/></svg>
-          </div>
-          <h3>Бетонолом</h3>
-          <div class="meta">4,8 км · электрический</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 23 заказов</div>
-          <div class="line">
-            <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">15 000 ₽</span>
-          </div>
-        </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+      </div>      
+      <div class="grid3" id="cardsBox">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">глубина до 8 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="8" width="30" height="14" rx="2"/><path d="M53 22v24"/><circle cx="53" cy="49" r="3"/></svg>
           </div>
@@ -66,7 +55,7 @@
             <span class="price-sm">6 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">глубина до 60 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="8" width="30" height="14" rx="2"/><path d="M53 22v24"/><circle cx="53" cy="49" r="3"/></svg>
           </div>
@@ -78,7 +67,7 @@
             <span class="price-sm">по запросу</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">высота до 25 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="8" width="30" height="14" rx="2"/><path d="M53 22v24"/><circle cx="53" cy="49" r="3"/></svg>
           </div>
@@ -90,7 +79,7 @@
             <span class="price-sm">12 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">диагностика</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="8" width="30" height="14" rx="2"/><path d="M53 22v24"/><circle cx="53" cy="49" r="3"/></svg>
           </div>
@@ -103,6 +92,25 @@
           </div>
         </article>
       </div>
+
+      <script>
+      (function(){
+        var box = document.getElementById('cardsBox');
+        if (!box) return;
+        var btns = document.querySelectorAll('#citySwitch button');
+        btns.forEach(function(b){
+          b.addEventListener('click', function(){
+            btns.forEach(function(x){ x.classList.remove('on'); });
+            b.classList.add('on');
+            var mode = b.getAttribute('data-mode');
+            box.querySelectorAll('.card.machine').forEach(function(c){
+              var m = c.getAttribute('data-mode');
+              c.style.display = (mode === 'all' || m === mode || m === 'both') ? '' : 'none';
+            });
+          });
+        });
+      })();
+      </script>
 
       <div class="svc-empty" style="margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
         <span>Не нашли подходящую машину на нужный день? Оставьте заявку — найдём под задачу и позвоним.</span>
@@ -117,7 +125,6 @@
       <table>
         <thead><tr><th>Машина</th><th>Размер / объём</th><th>Цена</th><th>За</th></tr></thead>
         <tbody>
-          <tr><td>Бетонолом</td><td class="spec-cell">удар 1500 Дж</td><td class="num">15 000 ₽</td><td>смена</td></tr>
           <tr><td>Чистка колодцев</td><td class="spec-cell">глубина до 8 м</td><td class="num">6 000 ₽</td><td>выезд</td></tr>
           <tr><td>Бурение скважин</td><td class="spec-cell">глубина до 60 м</td><td class="num">по запросу</td><td>выезд</td></tr>
           <tr><td>Спил деревьев</td><td class="spec-cell">высота до 25 м</td><td class="num">12 000 ₽</td><td>смена</td></tr>

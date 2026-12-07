@@ -190,6 +190,7 @@ var TYPES = ["Самосвал", "Экскаватор", "Экскаватор-�
 </script>
 
 
+<script>
 (function(){
   var map = document.getElementById('reqMap');
   var pin = document.getElementById('reqPin');
@@ -208,6 +209,19 @@ var TYPES = ["Самосвал", "Экскаватор", "Экскаватор-�
     window.__reqPoint = Math.round(x) + '% / ' + Math.round(y) + '%';
   });
 })();
+
+
+document.addEventListener('keydown', function(e){
+  if (e.key !== 'Enter') return;
+  var tag = (e.target.tagName || '').toLowerCase();
+  if (tag === 'textarea') return;
+  if (tag !== 'input' && tag !== 'select') return;
+  var box = document.getElementById('sugg');
+  if (box && box.style.display !== 'none') { box.style.display = 'none'; return; }
+  e.preventDefault();
+  send();
+});
+</script>
 
 <script src="phone.js"></script>
 <script src="auth.js"></script>

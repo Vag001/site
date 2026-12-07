@@ -41,8 +41,9 @@
       <div class="ymap-wrap">
         <iframe class="ymap" src="https://yandex.ru/map-widget/v1/?ll=37.6173%2C55.7558&z=11" loading="lazy" title="Карта свободных машин"></iframe>
         <div class="map-hint">Точное место машины — после подтверждения заказа</div>
-      </div>      <div class="grid3">
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+      </div>      
+      <div class="grid3" id="cardsBox">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">10 т · вибро</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="24" width="34" height="14" rx="3"/><circle cx="56" cy="38" r="10"/><circle cx="18" cy="44" r="4.4"/></svg>
           </div>
@@ -56,7 +57,7 @@
             <span class="price-sm">14 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">ширина 5 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="24" width="34" height="14" rx="3"/><circle cx="56" cy="38" r="10"/><circle cx="18" cy="44" r="4.4"/></svg>
           </div>
@@ -70,7 +71,7 @@
             <span class="price-sm">32 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">отвал 3,7 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="24" width="34" height="14" rx="3"/><circle cx="56" cy="38" r="10"/><circle cx="18" cy="44" r="4.4"/></svg>
           </div>
@@ -84,7 +85,7 @@
             <span class="price-sm">26 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">подача 38 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="24" width="34" height="14" rx="3"/><circle cx="56" cy="38" r="10"/><circle cx="18" cy="44" r="4.4"/></svg>
           </div>
@@ -98,6 +99,25 @@
           </div>
         </article>
       </div>
+
+      <script>
+      (function(){
+        var box = document.getElementById('cardsBox');
+        if (!box) return;
+        var btns = document.querySelectorAll('#citySwitch button');
+        btns.forEach(function(b){
+          b.addEventListener('click', function(){
+            btns.forEach(function(x){ x.classList.remove('on'); });
+            b.classList.add('on');
+            var mode = b.getAttribute('data-mode');
+            box.querySelectorAll('.card.machine').forEach(function(c){
+              var m = c.getAttribute('data-mode');
+              c.style.display = (mode === 'all' || m === mode || m === 'both') ? '' : 'none';
+            });
+          });
+        });
+      })();
+      </script>
 
       <div class="svc-empty" style="margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
         <span>Не нашли подходящую машину на нужный день? Оставьте заявку — найдём под задачу и позвоним.</span>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Грузоперевозки — свободные машины и цены | ТехСмена</title>
-<meta name="description" content="От Газели до фуры. Тент, борт, рефрижератор, манипулятор. Свободные машины с оператором по России, цены и даты.">
+<meta name="description" content="От грузовика до фуры. Тент, борт, рефрижератор, манипулятор. Свободные машины с оператором по России, цены и даты.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -31,8 +31,8 @@
   <div class="wrap" style="padding-top:26px">
     <a href="index.html" style="font-size:13.5px;color:var(--muted);text-decoration:none">← Все услуги</a>
     <h1 style="margin-top:14px;font-size:clamp(26px,4vw,42px)">Грузоперевозки</h1>
-    <p class="lead" style="margin:12px 0 0">От Газели до фуры. Тент, борт, рефрижератор, манипулятор.</p>
-    <p class="note" style="margin-top:10px">Свободных машин: 9 · с оператором · документы включены</p>
+    <p class="lead" style="margin:12px 0 0">От грузовика до фуры. Тент, борт, рефрижератор, манипулятор.</p>
+    <p class="note" style="margin-top:10px">Свободных машин: 10 · с оператором · документы включены</p>
   </div>
 
   <section style="padding-top:30px">
@@ -41,12 +41,18 @@
       <div class="ymap-wrap">
         <iframe class="ymap" src="https://yandex.ru/map-widget/v1/?ll=37.6173%2C55.7558&z=11" loading="lazy" title="Карта свободных машин"></iframe>
         <div class="map-hint">Точное место машины — после подтверждения заказа</div>
-      </div>      <div class="grid3">
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+      </div>      
+      <div class="seg" id="citySwitch" style="margin-bottom:20px;max-width:420px">
+        <button class="on" data-mode="all">Все</button>
+        <button data-mode="city">По городу</button>
+        <button data-mode="intercity">Между городами</button>
+      </div>
+      <div class="grid3" id="cardsBox">
+        <article class="card machine" data-mode="city" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">1,5 т · 12 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
-          <h3>Газель 1,5 т</h3>
+          <h3>Грузовик 1,5 т</h3>
           <div class="meta">3,1 км · 3,0 × 2,0 × 2,0 м · тент</div>
           <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 40 заказов</div>
           <div class="line">
@@ -54,7 +60,7 @@
             <span class="price-sm">6 500 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="city" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">5 т · 32 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
@@ -66,7 +72,7 @@
             <span class="price-sm">12 500 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="city" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">10 т · 48 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
@@ -78,7 +84,7 @@
             <span class="price-sm">17 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="intercity" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">20 т · 82 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
@@ -90,7 +96,7 @@
             <span class="price-sm">28 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="city" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">10 т · стрела 8 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
@@ -103,7 +109,7 @@
             <span class="price-sm">21 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="intercity" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">20 т · −18 °C</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
@@ -115,43 +121,74 @@
             <span class="price-sm">30 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
-          <div class="thumb"><span class="spec">до 8 м³ за рейс</span>
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
+          <div class="thumb"><span class="spec">барабан 8 м³</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
-          <h3>Бетоновоз 8 м³</h3>
-          <div class="meta">12,3 км · бетон М300</div>
+          <h3>Бетономиксер 8 м³</h3>
+          <div class="meta">12,3 км · доставка бетона</div>
           <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 30 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">от 45 000 ₽</span>
           </div>
         </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
+          <div class="thumb"><span class="spec">барабан 6 м³</span>
+            <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
+          </div>
+          <h3>Бетономиксер 6 м³</h3>
+          <div class="meta">8,7 км · доставка бетона</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 30 заказов</div>
+          <div class="line">
+            <span class="badge"><span class="dot"></span> свободен</span>
+            <span class="price-sm">от 36 000 ₽</span>
+          </div>
+        </article>
+        <article class="card machine" data-mode="intercity" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">до 40 т</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
           <h3>Негабарит</h3>
           <div class="meta">17,0 км · с разрешениями</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 30 заказов</div>
-          <div class="line">
-            <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">по запросу</span>
-          </div>
-        </article>
-        <article class="card machine" onclick="location.href='ispolnitel.html'">
-          <div class="thumb"><span class="spec">до 20 т</span>
-            <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
-          </div>
-          <h3>Такелаж</h3>
-          <div class="meta">9,8 км · бригада с оснасткой</div>
           <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 22 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">по запросу</span>
           </div>
         </article>
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html'">
+          <div class="thumb"><span class="spec">до 20 т</span>
+            <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
+          </div>
+          <h3>Такелаж</h3>
+          <div class="meta">9,8 км · бригада с оснасткой</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 55 заказов</div>
+          <div class="line">
+            <span class="badge"><span class="dot"></span> свободен</span>
+            <span class="price-sm">по запросу</span>
+          </div>
+        </article>
       </div>
+
+      <script>
+      (function(){
+        var box = document.getElementById('cardsBox');
+        if (!box) return;
+        var btns = document.querySelectorAll('#citySwitch button');
+        btns.forEach(function(b){
+          b.addEventListener('click', function(){
+            btns.forEach(function(x){ x.classList.remove('on'); });
+            b.classList.add('on');
+            var mode = b.getAttribute('data-mode');
+            box.querySelectorAll('.card.machine').forEach(function(c){
+              var m = c.getAttribute('data-mode');
+              c.style.display = (mode === 'all' || m === mode || m === 'both') ? '' : 'none';
+            });
+          });
+        });
+      })();
+      </script>
 
       <div class="svc-empty" style="margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
         <span>Не нашли подходящую машину на нужный день? Оставьте заявку — найдём под задачу и позвоним.</span>
@@ -166,13 +203,14 @@
       <table>
         <thead><tr><th>Машина</th><th>Размер / объём</th><th>Цена</th><th>За</th></tr></thead>
         <tbody>
-          <tr><td>Газель 1,5 т</td><td class="spec-cell">1,5 т · 12 м³</td><td class="num">6 500 ₽</td><td>смена</td></tr>
+          <tr><td>Грузовик 1,5 т</td><td class="spec-cell">1,5 т · 12 м³</td><td class="num">6 500 ₽</td><td>смена</td></tr>
           <tr><td>Грузовик 5 т</td><td class="spec-cell">5 т · 32 м³</td><td class="num">12 500 ₽</td><td>смена</td></tr>
           <tr><td>Грузовик 10 т</td><td class="spec-cell">10 т · 48 м³</td><td class="num">17 000 ₽</td><td>смена</td></tr>
           <tr><td>Фура 20 т</td><td class="spec-cell">20 т · 82 м³</td><td class="num">28 000 ₽</td><td>смена</td></tr>
           <tr><td>Автоманипулятор 10 т</td><td class="spec-cell">10 т · стрела 8 м</td><td class="num">21 000 ₽</td><td>смена</td></tr>
           <tr><td>Рефрижератор 20 т</td><td class="spec-cell">20 т · −18 °C</td><td class="num">30 000 ₽</td><td>смена</td></tr>
-          <tr><td>Бетоновоз 8 м³</td><td class="spec-cell">до 8 м³ за рейс</td><td class="num">от 45 000 ₽</td><td>рейс</td></tr>
+          <tr><td>Бетономиксер 8 м³</td><td class="spec-cell">барабан 8 м³</td><td class="num">от 45 000 ₽</td><td>рейс</td></tr>
+          <tr><td>Бетономиксер 6 м³</td><td class="spec-cell">барабан 6 м³</td><td class="num">от 36 000 ₽</td><td>рейс</td></tr>
           <tr><td>Негабарит</td><td class="spec-cell">до 40 т</td><td class="num">по запросу</td><td>рейс</td></tr>
           <tr><td>Такелаж</td><td class="spec-cell">до 20 т</td><td class="num">по запросу</td><td>смена</td></tr>
         </tbody>

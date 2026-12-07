@@ -33,14 +33,15 @@ DATA = [
  ("Автокран 25 т","25 т · стрела 21 м","24 000 ₽","смена","7,5 км · с оператором",["podem"]),
  ("Самосвал 20 м³","кузов 20 м³","19 500 ₽","смена","5,1 км · вывоз по ОССиГ",["vyvoz","syphuchie"]),
  ("Бункеровоз 8 м³","бункер 8 м³","9 500 ₽","рейс","4,2 км · вывоз мусора",["vyvoz"]),
- ("Газель 1,5 т","1,5 т · 12 м³","6 500 ₽","смена","3,1 км · 3,0 × 2,0 × 2,0 м · тент",["gruzoperevozki"]),
+ ("Грузовик 1,5 т","1,5 т · 12 м³","6 500 ₽","смена","3,1 км · 3,0 × 2,0 × 2,0 м · тент",["gruzoperevozki"]),
  ("Грузовик 5 т","5 т · 32 м³","12 500 ₽","смена","4,7 км · 6,2 × 2,3 × 2,3 м · тент",["gruzoperevozki"]),
  ("Грузовик 10 т","10 т · 48 м³","17 000 ₽","смена","7,8 км · 8,0 × 2,4 × 2,5 м · тент",["gruzoperevozki"]),
  ("Фура 20 т","20 т · 82 м³","28 000 ₽","смена","12,6 км · 13,6 × 2,45 × 2,7 м · тент",["gruzoperevozki"]),
  ("Автоманипулятор 10 т","10 т · стрела 8 м","21 000 ₽","смена","6,1 км · борт 6,2 м",["gruzoperevozki","pogruzka"]),
  ("Трал 40 т","40 т · длина 13 м","25 000 ₽","смена","19,5 км · низкорамный",["perevozka"]),
  ("Рефрижератор 20 т","20 т · −18 °C","30 000 ₽","смена","13,9 км · 82 м³",["gruzoperevozki"]),
- ("Бетоновоз 8 м³","до 8 м³ за рейс","от 45 000 ₽","рейс","12,3 км · бетон М300",["gruzoperevozki"]),
+ ("Бетономиксер 8 м³","барабан 8 м³","от 45 000 ₽","рейс","12,3 км · доставка бетона",["gruzoperevozki"]),
+ ("Бетономиксер 6 м³","барабан 6 м³","от 36 000 ₽","рейс","8,7 км · доставка бетона",["gruzoperevozki"]),
  ("Негабарит","до 40 т","по запросу","рейс","17,0 км · с разрешениями",["gruzoperevozki"]),
  ("Такелаж","до 20 т","по запросу","смена","9,8 км · бригада с оснасткой",["gruzoperevozki"]),
  ("Ассенизатор 4 м³","бочка 4 м³","7 000 ₽","выезд","9,4 км · септик и биотуалет",["kommunal"]),
@@ -59,7 +60,6 @@ DATA = [
  ("Биотуалет","на 200 посещений","1 200 ₽","сутки","с обслуживанием",["oborudovanie"]),
  ("Строительные леса","высота до 20 м","12 000 ₽","месяц","с монтажом",["oborudovanie"]),
  ("Опалубка","комплект на 100 м²","15 000 ₽","месяц","с доставкой",["oborudovanie"]),
- ("Бетонолом","удар 1500 Дж","15 000 ₽","смена","4,8 км · электрический",["spetraboty"]),
  ("Чистка колодцев","глубина до 8 м","6 000 ₽","выезд","10,2 км · с видеоинспекцией",["spetraboty"]),
  ("Бурение скважин","глубина до 60 м","по запросу","выезд","22,0 км · с обсадкой",["spetraboty"]),
  ("Спил деревьев","высота до 25 м","12 000 ₽","смена","8,8 км · с автовышкой",["spetraboty"]),
@@ -85,11 +85,11 @@ SERVICES = [
  ("podem","Подъём и монтаж","Автовышки и автокраны с оператором. Монтаж, фасады, освещение.","crane","от 17 000 ₽"),
  ("vyvoz","Вывоз грунта и мусора","Самосвалы и бункеровозы. Вывоз по ОССиГ, талоны, полигоны.","truck","от 9 500 ₽"),
  ("syphuchie","Доставка сыпучих","Песок, щебень, ПГС, чернозём, керамзит. Самосвалом, на объект.","box","от 4 500 ₽"),
- ("gruzoperevozki","Грузоперевозки","От Газели до фуры. Тент, борт, рефрижератор, манипулятор.","truck","от 6 500 ₽"),
+ ("gruzoperevozki","Грузоперевозки","От грузовика до фуры. Тент, борт, рефрижератор, манипулятор.","truck","от 6 500 ₽"),
  ("perevozka","Перевозка техники","Трал и низкорамник. Доставить технику на объект и увезти.","truck","от 25 000 ₽"),
  ("kommunal","Коммунальные работы","Ассенизатор, уборка, полив, вывоз снега, эвакуатор.","tank","от 5 000 ₽"),
  ("oborudovanie","Оборудование и быт","Генераторы, компрессоры, бытовки, леса, опалубка.","bolt","от 1 200 ₽"),
- ("spetraboty","Специальные работы","Бетонолом, колодцы, бурение, спил деревьев, ремонт.","hammer","от 6 000 ₽"),
+ ("spetraboty","Специальные работы","Колодцы, бурение, спил деревьев, ремонт техники.","hammer","от 6 000 ₽"),
 ]
 
 ICON24 = {
@@ -165,6 +165,20 @@ MIN_TERM = {
   "Мульчер": "Заказывают от 3 дней",
 }
 
+# грузоперевозки: город или межгород
+CITY_MODE = {
+  "Грузовик 1,5 т": "city",
+  "Грузовик 5 т": "city",
+  "Грузовик 10 т": "city",
+  "Автоманипулятор 10 т": "city",
+  "Фура 20 т": "intercity",
+  "Рефрижератор 20 т": "intercity",
+  "Негабарит": "intercity",
+  "Бетономиксер 8 м³": "both",
+  "Бетономиксер 6 м³": "both",
+  "Такелаж": "both",
+}
+
 def card(it, svc_id):
     r = f'{it["rating"]:.1f}'.replace('.', ',')
     mint = ''
@@ -176,7 +190,7 @@ def card(it, svc_id):
     att = ''
     if it["att"]:
         att = '\n          <div class="att">' + ''.join(f'<span>{a}</span>' for a in it["att"]) + '</div>'
-    return f'''        <article class="card machine" onclick="location.href='ispolnitel.html'">
+    return f'''        <article class="card machine" data-mode="{CITY_MODE.get(it["name"], 'both')}" onclick="location.href='ispolnitel.html'">
           <div class="thumb"><span class="spec">{it["spec"]}</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">{it["icon"]}</svg>
           </div>
@@ -298,6 +312,15 @@ FOOT = '''
 for sid, title, desc, ic, frm in SERVICES:
     ms = [i for i in items if sid in i["svc"]]
     cards = "\n".join(card(i, sid) for i in ms)
+    if sid == 'gruzoperevozki':
+        city_switch = """
+      <div class="seg" id="citySwitch" style="margin-bottom:20px;max-width:420px">
+        <button class="on" data-mode="all">Все</button>
+        <button data-mode="city">По городу</button>
+        <button data-mode="intercity">Между городами</button>
+      </div>"""
+    else:
+        city_switch = ""
     rows = "\n".join(
         f'          <tr><td>{i["name"]}</td><td class="spec-cell">{i["spec"]}</td><td class="num">{i["price"]}</td><td>{i["unit"]}</td></tr>'
         for i in ms)
@@ -313,9 +336,29 @@ for sid, title, desc, ic, frm in SERVICES:
   <section style="padding-top:30px">
     <div class="wrap">
       <h2 style="margin-bottom:18px;font-size:20px">Свободные машины на карте</h2>
-{MAP}      <div class="grid3">
+{MAP}      {city_switch}
+      <div class="grid3" id="cardsBox">
 {cards}
       </div>
+
+      <script>
+      (function(){{
+        var box = document.getElementById('cardsBox');
+        if (!box) return;
+        var btns = document.querySelectorAll('#citySwitch button');
+        btns.forEach(function(b){{
+          b.addEventListener('click', function(){{
+            btns.forEach(function(x){{ x.classList.remove('on'); }});
+            b.classList.add('on');
+            var mode = b.getAttribute('data-mode');
+            box.querySelectorAll('.card.machine').forEach(function(c){{
+              var m = c.getAttribute('data-mode');
+              c.style.display = (mode === 'all' || m === mode || m === 'both') ? '' : 'none';
+            }});
+          }});
+        }});
+      }})();
+      </script>
 
       <div class="svc-empty" style="margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
         <span>Не нашли подходящую машину на нужный день? Оставьте заявку — найдём под задачу и позвоним.</span>

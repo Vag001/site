@@ -24,41 +24,22 @@
     <!-- ШАГ 1 -->
     <div id="s1">
       <div class="lbl" style="margin-bottom:8px">Шаг 1 из 3</div>
-      <h1>Что за машина?</h1>
-      <p class="sub">Выберите тип — от него зависят поля, которые спросим дальше.</p>
+      <h1>Вид техники</h1>
+      <p class="sub">Выберите вид — от него зависят поля, которые спросим дальше.</p>
 
       <div class="field">
-        <label for="cat">Для какой задачи</label>
-        <select class="inp2" id="cat" style="margin-top:0">
-          <option value="">Любая — искать по названию</option>
-          <option value="zemlyanye">Земляные работы</option>
-          <option value="pogruzka">Погрузка и разгрузка</option>
-          <option value="dorozhnye">Дорожные и бетонные работы</option>
-          <option value="podem">Подъём и монтаж</option>
-          <option value="vyvoz">Вывоз грунта и мусора</option>
-          <option value="syphuchie">Доставка сыпучих</option>
-          <option value="gruzoperevozki">Грузоперевозки</option>
-          <option value="perevozka">Перевозка техники</option>
-          <option value="kommunal">Коммунальные работы</option>
-          <option value="oborudovanie">Оборудование и быт</option>
-          <option value="spetraboty">Специальные работы</option>
-        </select>
-        <div style="font-size:12px;color:var(--muted);margin-top:6px">Категория сузит подсказки. Можно не выбирать.</div>
-      </div>
-
-      <div class="field">
-        <label for="typeQ">Что за техника</label>
+        <label for="typeQ">Техника</label>
         <div class="type-wrap">
-          <input class="inp2" id="typeQ" name="ts_machine_type" placeholder="Начните вводить: самосвал, экскаватор-погрузчик, каток…" style="margin-top:0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+          <input class="inp2" id="typeQ" name="ts_machine_type"  style="margin-top:0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
           <div class="suggest" id="sugg" style="display:none"></div>
         </div>
         <div style="font-size:12px;color:var(--muted);margin-top:6px">Нет в списке — напишите своими словами, добавим вручную.</div>
       </div>
 
       <div class="field">
-        <label for="model">Марка и модель</label>
+        <label for="model">Марка</label>
         <input class="inp2" id="model" name="ts_machine_model" style="margin-top:0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-        <div style="font-size:12px;color:var(--muted);margin-top:6px">Или просто «Самосвал 20 кубов» — если модель не помните.</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">Необязательно. Можно не указывать.</div>
       </div>
 
       <button class="btn btn-primary" onclick="go(2)">Дальше</button>
@@ -72,8 +53,56 @@
 
       <div class="field">
         <label for="spec" id="specLabel">Главный параметр</label>
-        <input class="inp2" id="spec" placeholder="например 20 м³" style="margin-top:0">
+        <input class="inp2" id="spec" style="margin-top:0">
         <div style="font-size:12px;color:var(--muted);margin-top:6px" id="specHint">Подстроится под технику — ковш, кузов, высота или тонны.</div>
+      </div>
+
+      <div class="field" id="repairBox" hidden>
+        <label>Где работаете</label>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button type="button" class="chip" id="repVisit" onclick="setRepair('visit')">С выездом</button>
+          <button type="button" class="chip" id="repBox" onclick="setRepair('box')">В своём боксе</button>
+        </div>
+
+        <div id="repVisitBox" hidden style="margin-top:12px">
+          <div class="basemap" style="height:170px">
+            <div class="bm-grid"></div>
+            <div class="bm-radius" id="repRadius" style="width:150px;height:150px"></div>
+            <div class="bm-pin">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+            </div>
+            <div class="bm-label" id="repRadiusLabel">радиус 30 км</div>
+          </div>
+          <select class="inp2" id="repRadiusSel" style="margin-top:10px" onchange="repRadiusChanged()">
+            <option value="10">Выезд до 10 км</option>
+            <option value="20">Выезд до 20 км</option>
+            <option value="30" selected>Выезд до 30 км</option>
+            <option value="50">Выезд до 50 км</option>
+            <option value="100">Выезд до 100 км</option>
+          </select>
+        </div>
+
+        <div id="repBoxBox" hidden style="margin-top:12px">
+          <input class="inp2" id="repAddr" type="text" placeholder="Адрес бокса — город, улица, дом" style="margin-top:0" autocomplete="off">
+          <div style="font-size:12px;color:var(--muted);margin-top:6px">Клиент привезёт технику сам. Адрес покажем в карточке.</div>
+        </div>
+      </div>
+
+      <div class="field" id="bodyBox" hidden>
+        <label for="bodyT">Кузов</label>
+        <input class="inp2" id="bodyT" type="text" placeholder="тент 6 × 2,4 × 2,4 м" style="margin-top:0" autocomplete="off" oninput="setBody(this.value)">
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">Тип и размеры: борт, тент, изотерм, рефрижератор.</div>
+      </div>
+
+      <div class="field" id="trailBox" hidden>
+        <label for="trailL">Длина площадки</label>
+        <input class="inp2" id="trailL" type="number" inputmode="numeric" placeholder="метров" style="margin-top:0" oninput="setTrail(this.value)">
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">Сколько метров техники помещается на площадке.</div>
+      </div>
+
+      <div class="field" id="craneBox" hidden>
+        <label for="craneH">Вылет стрелы</label>
+<input class="inp2" id="craneH" type="number" inputmode="numeric" placeholder="метров" style="margin-top:0" oninput="setCrane(this.value)">
       </div>
 
       <div class="field" id="attBox" hidden>
@@ -175,9 +204,9 @@
       <div class="row2">
         <div class="field">
           <label for="price" id="priceLabel">Цена, ₽</label>
-          <input class="inp2" id="price" type="number" placeholder="19500" style="margin-top:0">
+          <input class="inp2" id="price" type="number" style="margin-top:0">
         </div>
-        <div class="field">
+        <div class="field" id="minBox">
           <label for="min">Минимальный заказ</label>
           <select class="inp2" id="min" style="margin-top:0">
             <option selected>Смена</option>
@@ -226,8 +255,8 @@
     <!-- ШАГ 3 -->
     <div id="s3" hidden>
       <div class="lbl" style="margin-bottom:8px">Шаг 3 из 3</div>
-      <h1>Фото машины</h1>
-      <p class="sub">Одно-два фото — и карточка готова. Клиент выбирает глазами, поэтому снимок важнее описания.</p>
+      <h1>Фото</h1>
+      <p class="sub">Одно-два фото — и карточка готова. Клиент выбирает глазами.</p>
 
       <div class="field">
         <label>Фотографии машины</label>
@@ -267,6 +296,12 @@
         </select>
       </div>
 
+      <div class="field">
+        <label for="cmt">Комментарий</label>
+        <textarea class="ta" id="cmt" placeholder="Например: работаю только по области, есть запасной ковш, минимальная подача 2 часа"></textarea>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">Необязательно. Всё, что важно знать клиенту.</div>
+      </div>
+
       <button class="btn btn-primary" onclick="go(4)">Опубликовать</button>
       <a class="back" onclick="go(2)">← Назад</a>
       <div class="legal">Проверим за пару часов. Пока проверяем — карточка видна, но помечена «На проверке».</div>
@@ -285,6 +320,7 @@
         <h3 id="pvTitle">Самосвал 20 м³</h3>
         <div class="prev-meta" id="pvMeta">Смена · оператор, топливо, подача</div>
         <div class="prev-photo">здесь будет ваше фото</div>
+        <div id="pvNote" style="display:none;font-size:12.5px;color:#5d5854;margin-top:10px;line-height:1.4"></div>
       </div>
 
       <a class="btn btn-primary" href="vladelec.html" style="display:block;text-align:center">В кабинет</a>
@@ -295,14 +331,12 @@
 </main>
 
 <script>
-var SUGGEST = ["dorozhnye", "gruzoperevozki", "kommunal", "oborudovanie", "perevozka", "podem", "pogruzka", "spetraboty", "syphuchie", "vyvoz", "zemlyanye", "Автовышка", "Автовышка 18 м", "Автовышка 22 м", "Автовышка 28 м", "Автокран", "Автокран 25 т", "Автоманипулятор", "Автоманипулятор 10 т", "Ассенизатор", "Ассенизатор 4 м³", "Асфальтоукладчик", "Бетоновоз", "Бетоновоз 8 м³", "Бетонолом", "Бетононасос", "Биотуалет", "Бункеровоз", "Бункеровоз 20 м³", "Бункеровоз 8 м³", "Бурение", "Бурение скважин", "Буровая", "Буровая установка", "Бытовка", "Вывоз", "Вывоз снега", "Газель", "Газель 1,5 т", "Грейдер", "Грузовик", "Грузовик 10 т", "Грузовик 5 т", "Дизель-генератор", "Заправка", "Заправка топливом", "Каток", "Компрессор", "Контейнер", "Контейнер 20 футов", "Мини-погрузчик", "Мини-погрузчик", "Мини-погрузчик", "Мотопомпа", "Мульчер", "Негабарит", "Низкорамник", "Низкорамник 30 т", "Опалубка", "Подметально-уборочная", "Поливомоечная", "Ремонт", "Ремонт техники на выезде", "Рефрижератор", "Рефрижератор 20 т", "Самосвал", "Самосвал 15 м³", "Самосвал 20 м³", "Самосвал 25 м³", "Самосвал 30 м³", "Самосвал 35 м³", "Сваебой", "Сварочный", "Сварочный агрегат", "Световая", "Световая башня", "Спил", "Спил деревьев", "Строительные", "Строительные леса", "Такелаж", "Трал", "Трал 40 т", "Трал 60 т", "Фура", "Фура 20 т", "Чистка", "Чистка колодцев", "Эвакуатор", "Экскаватор", "Экскаватор гусеничный", "Экскаватор полноповоротный", "Экскаватор-погрузчик", "Экскаватор-погрузчик", "Экскаватор-погрузчик"];
-
 var TYPE = '';
 var MOVE = 'self';
 
 
 var TYPE_MAP = {"Самосвал": ["vyvoz", "syphuchie"], "Экскаватор": ["zemlyanye"], "Экскаватор-погрузчик": ["zemlyanye", "pogruzka"],
- "Фронтальный погрузчик": ["pogruzka", "zemlyanye"], "Мини-погрузчик": ["zemlyanye", "pogruzka"], "Сваебой": ["zemlyanye"], "Буровая установка": ["zemlyanye"], "Мульчер": ["zemlyanye"], "Каток": ["dorozhnye"], "Асфальтоукладчик": ["dorozhnye"], "Грейдер": ["dorozhnye"], "Бетононасос": ["dorozhnye"], "Бетоновоз": ["gruzoperevozki"], "Автовышка": ["podem"], "Автокран": ["podem"], "Автоманипулятор": ["gruzoperevozki", "pogruzka"], "Бункеровоз": ["vyvoz"], "Газель": ["gruzoperevozki"], "Грузовик": ["gruzoperevozki"], "Фура": ["gruzoperevozki"], "Рефрижератор": ["gruzoperevozki"], "Негабарит": ["gruzoperevozki"], "Такелаж": ["gruzoperevozki"], "Трал": ["perevozka"], "Низкорамник": ["perevozka"], "Ассенизатор": ["kommunal"], "Подметально-уборочная": ["kommunal"], "Поливомоечная": ["kommunal"], "Вывоз снега": ["kommunal"], "Эвакуатор": ["kommunal"], "Дизель-генератор": ["oborudovanie"], "Световая башня": ["oborudovanie"], "Компрессор": ["oborudovanie"], "Сварочный агрегат": ["oborudovanie"], "Мотопомпа": ["oborudovanie"], "Заправка топливом": ["oborudovanie"], "Бытовка": ["oborudovanie"], "Контейнер": ["oborudovanie"], "Биотуалет": ["oborudovanie"], "Строительные леса": ["oborudovanie"], "Опалубка": ["oborudovanie"], "Бетонолом": ["spetraboty"], "Чистка колодцев": ["spetraboty"], "Бурение скважин": ["spetraboty"], "Спил деревьев": ["spetraboty"], "Ремонт техники": ["spetraboty"]};
+ "Фронтальный погрузчик": ["pogruzka", "zemlyanye"], "Мини-погрузчик": ["zemlyanye", "pogruzka"], "Сваебой": ["zemlyanye"], "Буровая установка": ["zemlyanye"], "Мульчер": ["zemlyanye"], "Каток": ["dorozhnye"], "Асфальтоукладчик": ["dorozhnye"], "Грейдер": ["dorozhnye"], "Бетононасос": ["dorozhnye"], "Бетономиксер": ["gruzoperevozki"], "Автовышка": ["podem"], "Автокран": ["podem"], "Автоманипулятор": ["gruzoperevozki", "pogruzka"], "Бункеровоз": ["vyvoz"], "Грузовик": ["gruzoperevozki"], "Фура": ["gruzoperevozki"], "Рефрижератор": ["gruzoperevozki"], "Негабарит": ["gruzoperevozki"], "Такелаж": ["gruzoperevozki"], "Трал": ["perevozka"], "Низкорамник": ["perevozka"], "Ассенизатор": ["kommunal"], "Подметально-уборочная": ["kommunal"], "Поливомоечная": ["kommunal"], "Вывоз снега": ["kommunal"], "Эвакуатор": ["kommunal"], "Дизель-генератор": ["oborudovanie"], "Световая башня": ["oborudovanie"], "Компрессор": ["oborudovanie"], "Сварочный агрегат": ["oborudovanie"], "Мотопомпа": ["oborudovanie"], "Заправка топливом": ["oborudovanie"], "Бытовка": ["oborudovanie"], "Контейнер": ["oborudovanie"], "Биотуалет": ["oborudovanie"], "Строительные леса": ["oborudovanie"], "Опалубка": ["oborudovanie"], "Чистка колодцев": ["spetraboty"], "Бурение скважин": ["spetraboty"], "Спил деревьев": ["spetraboty"], "Ремонт техники": ["spetraboty"]};
 
 var SPEC = [
   ['самосвал',    'Объём кузова',        '20 м³'],
@@ -318,14 +352,14 @@ var SPEC = [
   ['трал',        'Грузоподъёмность',    '60 т'],
   ['низкорамник', 'Грузоподъёмность',    '30 т'],
   ['бетононасос', 'Производительность',  '60 м³/час'],
-  ['бетоновоз',   'Объём',               '8 м³'],
+  ['бетономиксер','Объём барабана',      '8 м³'],
   ['генератор',   'Мощность',            '100 кВт'],
   ['компрессор',  'Производительность',  '10 м³/мин'],
   ['сваебой',     'Длина сваи',          '12 м'],
+  ['ремонт',      'Какие узлы ремонтируем', 'двигатели, гидравлика'],
   ['буров',       'Глубина бурения',     '30 м'],
   ['грейдер',     'Длина отвала',        '3,7 м'],
   ['фура',        'Грузоподъёмность',    '20 т'],
-  ['газель',      'Грузоподъёмность',    '1,5 т'],
   ['грузовик',    'Грузоподъёмность',    '10 т']
 ];
 
@@ -340,10 +374,10 @@ var TERMS = [
   [['бетононасос'],
    ['От 3 часов','От 4 часов','От 8 часов'], 'Цена за час или смену, ₽'],
   // машины с экипажем, работающие рейсами
-  [['самосвал','бункеровоз','ассенизатор','трал','низкорамник','фура','грузовик','газель'],
+  [['самосвал','бункеровоз','ассенизатор','трал','низкорамник','фура','грузовик','бетономиксер'],
    ['Рейс','Смена','Сутки'], 'Цена за рейс или смену, ₽'],
   // небольшая техника и оборудование
-  [['погрузчик','вышк','генератор','компрессор','мотопомпа','бытовк','леса'],
+  [['погрузчик','вышк','генератор','компрессор','мотопомпа','бытовк','леса','ремонт'],
    ['От 1 часа','От 3 часов','От 7 часов','От 8 часов'], 'Цена за час, ₽'],
   // всё остальное
   [[], ['Смена','Сутки'], 'Цена за смену, ₽']
@@ -365,7 +399,7 @@ function updateTerms(){
   var r = termsFor(t);
   var sel = document.getElementById('min');
   sel.innerHTML = r[1].map(function(o){ return '<option>' + o + '</option>'; }).join('');
-  document.getElementById('priceLabel').textContent = r[2];
+  document.getElementById('priceLabel').textContent = isRepair(t) ? 'Цена, ₽' : r[2];
 }
 
 var UNDER = '';
@@ -432,12 +466,12 @@ function refreshDelivery(){
   MOVE = deliv ? 'trawl' : 'self';
 }
 
-var SELF = ['бетононасос','экскаватор-погрузчик','самосвал','автокран','автовышка','автоманипулятор','бункеровоз','ассенизатор',
-  'газель','грузовик','фура','рефрижератор','эвакуатор','трал','низкорамник','негабарит',
+var SELF = ['бетономиксер','бетононасос','экскаватор-погрузчик','самосвал','автокран','автовышка','автоманипулятор','бункеровоз','ассенизатор',
+  'грузовик','фура','рефрижератор','эвакуатор','трал','низкорамник','негабарит',
   'такелаж','поливомоечная','подметально-уборочная'];
 
 // оборудование привозят и увозят в цене — отдельно спрашивать нечего
-var INCLUDED = ['компрессор','генератор','мотопомпа','бытовка','контейнер','леса','опалубк',
+var INCLUDED = ['ремонт','компрессор','генератор','мотопомпа','бытовка','контейнер','леса','опалубк',
   'биотуалет','световая','сварочный','заправка','дизель'];
 
 function needsDelivery(t){
@@ -470,6 +504,55 @@ var PUMP_VAL = 0;
 
 function setPump(h){
   PUMP_VAL = Number(h) || 0;
+}
+
+var REPAIR = '';
+
+function isRepair(t){ return (t || '').toLowerCase().indexOf('ремонт') > -1; }
+
+function setRepair(m){
+  REPAIR = m;
+  document.getElementById('repVisit').classList.toggle('on', m === 'visit');
+  document.getElementById('repBox').classList.toggle('on', m === 'box');
+  document.getElementById('repVisitBox').hidden = (m !== 'visit');
+  document.getElementById('repBoxBox').hidden = (m !== 'box');
+  repRadiusChanged();
+}
+
+function repRadiusChanged(){
+  var km = Number(document.getElementById('repRadiusSel').value);
+  var r = km * 2.2;
+  var c = document.getElementById('repRadius');
+  c.style.width = (r*2) + 'px';
+  c.style.height = (r*2) + 'px';
+  document.getElementById('repRadiusLabel').textContent = 'радиус ' + km + ' км';
+}
+
+var BODY = '';
+
+function setBody(v){ BODY = (v || '').trim(); }
+
+function isTruck(t){
+  t = (t || '').toLowerCase();
+  return t.indexOf('грузовик') > -1 || t.indexOf('фура') > -1 ||
+         t.indexOf('рефрижератор') > -1;
+}
+
+var TRAIL_L = 0;
+
+function setTrail(v){ TRAIL_L = Number(v) || 0; }
+
+function isTrail(t){
+  t = (t || '').toLowerCase();
+  return t.indexOf('трал') > -1 || t.indexOf('низкорамник') > -1;
+}
+
+var CRANE_H = 0;
+
+function setCrane(v){ CRANE_H = Number(v) || 0; }
+
+function isCrane(t){
+  return (t || '').toLowerCase().indexOf('кран') > -1;
 }
 
 function isPump(t){
@@ -540,6 +623,16 @@ function updateSpec(){
   var r = specFor(v);
   document.getElementById('compBox').hidden = !isComp(v);
   document.getElementById('pumpBox').hidden = !isPump(v);
+  document.getElementById('craneBox').hidden = !isCrane(v);
+  document.getElementById('trailBox').hidden = !isTrail(v);
+  document.getElementById('bodyBox').hidden = !isTruck(v);
+  var rep = isRepair(v);
+  document.getElementById('repairBox').hidden = !rep;
+  document.getElementById('minBox').hidden = rep;
+  if (!rep) { REPAIR = ''; }
+  if (!isTruck(v)) BODY = '';
+  if (!isTrail(v)) TRAIL_L = 0;
+  if (!isCrane(v)) CRANE_H = 0;
   document.getElementById('dumpBox').hidden = !isDump(v);
   syncAtt(v);
   var slow = isSlow(v);
@@ -554,17 +647,13 @@ function updateSpec(){
   box.hidden = !deliv;
   if (deliv) MOVE = 'trawl'; else MOVE = 'self';
   document.getElementById('specLabel').textContent = r[1];
-  document.getElementById('spec').placeholder = 'например ' + r[2];
   document.getElementById('specHint').textContent = 'Для ' + (v || 'этой техники').toLowerCase() + ' — ' + r[1].toLowerCase() + '.';
 }
 var typeInput = document.getElementById('typeQ');
 var box = document.getElementById('sugg');
 
 function poolNames(){
-  var cat = document.getElementById('cat').value;
-  var names = Object.keys(TYPE_MAP);
-  if (cat) names = names.filter(function(n){ return TYPE_MAP[n].indexOf(cat) > -1; });
-  return names;
+  return Object.keys(TYPE_MAP);
 }
 
 function hideSugg(){ box.style.display = 'none'; }
@@ -609,10 +698,6 @@ box.addEventListener('mousedown', function(e){
 });
 
 typeInput.addEventListener('keydown', function(e){
-  if (e.key === 'Enter' && box.style.display !== 'none'){
-    var first = box.querySelector('.sg-item');
-    if (first){ e.preventDefault(); setType(first.getAttribute('data-v')); }
-  }
   if (e.key === 'Escape') hideSugg();
 });
 
@@ -622,8 +707,7 @@ document.addEventListener('click', function(e){
   if (!box.contains(e.target) && e.target !== typeInput) hideSugg();
 });
 
-document.getElementById('cat').addEventListener('change', function(){ renderSugg(); });
-setRadius();
+try { setRadius(); } catch(e){}
 
 // предзаполнение по ссылке: dobavit.html?t=Автовышка
 (function(){
@@ -639,16 +723,17 @@ setRadius();
 })();
 
 
-document.addEventListener('keydown', function(e){
-  if (e.key !== 'Enter') return;
+document.addEventListener('keydown', onEnter, true);
+
+var STEP = 1;
+
+function onEnter(e){
+  if (e.key !== 'Enter' && e.key !== 'NumpadEnter') return;
   var tag = (e.target.tagName || '').toLowerCase();
-  if (tag !== 'input' && tag !== 'select') return;
-  if (e.defaultPrevented) return;
+  if (tag === 'textarea') return;
   e.preventDefault();
-  if (!document.getElementById('s1').hidden) go(2);
-  else if (!document.getElementById('s2').hidden) go(3);
-  else if (!document.getElementById('s3').hidden) go(4);
-});
+  if (STEP < 4) go(STEP + 1);
+}
 
 var BM_SCALE = 2.4;
 
@@ -708,6 +793,7 @@ function geoLocate(){
 }
 
 function go(n){
+  STEP = n;
   ['s1','s2','s3','s4'].forEach(function(id){
     document.getElementById(id).hidden = (id !== 's'+n);
   });
@@ -717,6 +803,7 @@ function go(n){
     var price = document.getElementById('price').value.trim() || '0';
     var min = document.getElementById('min').value;
     var t = typeInput.value.trim() || 'Техника';
+    var minVal = isRepair(t) ? (REPAIR === 'box' ? 'в боксе' : (REPAIR === 'visit' ? 'с выездом' : '—')) : min;
     var und = (UNDER === 'track') ? 'гусеничный' : (UNDER === 'wheel' ? 'колёсный' : '');
     var one = document.getElementById('delivOne').checked;
     var two = document.getElementById('delivTwo').checked;
@@ -730,14 +817,20 @@ function go(n){
     var word = cl.length ? (cl[0] === '1' ? 'отбойник' : 'отбойника') : '';
     var comp = cl.length ? (cl[0] + ' ' + word) : '';
     var pumpStr = (PUMP_VAL && isPump(t)) ? ('подача ' + PUMP_VAL + ' м') : '';
+    var craneStr = (CRANE_H && isCrane(t)) ? ('вылет ' + CRANE_H + ' м') : '';
+    var trailStr = (TRAIL_L && isTrail(t)) ? ('площадка ' + TRAIL_L + ' м') : '';
+    var bodyStr = (BODY && isTruck(t)) ? BODY : '';
     var at = attList();
     var attStr = at.length ? (at.join(', ')) : '';
     var dl = dumpList();
     var dumpStr = dl.length ? ('разгрузка ' + dl.join(' и ')) : '';
-    document.getElementById('pvTitle').textContent = [t, und, spec, pumpStr, dumpStr, attStr, comp, model].filter(Boolean).join(' · ');
-    document.getElementById('pvMeta').textContent = min + ' · радиус ' + document.getElementById('radius').value + ' км · оператор, топливо, ' +
+    document.getElementById('pvTitle').textContent = [t, und, spec, pumpStr, craneStr, trailStr, bodyStr, dumpStr, attStr, comp, model].filter(Boolean).join(' · ');
+    document.getElementById('pvMeta').textContent = minVal + ' · радиус ' + document.getElementById('radius').value + ' км · оператор, топливо, ' +
       (MOVE === 'trawl' ? ('перевозка, ' + dir) : 'подача') ;
     document.getElementById('pvPrice').textContent = (price === '0' ? 'цена не указана' : Number(price).toLocaleString('ru-RU') + ' ₽');
+    var cmt = document.getElementById('cmt').value.trim();
+    var pvNote = document.getElementById('pvNote');
+    if (pvNote) { pvNote.textContent = cmt; pvNote.style.display = cmt ? 'block' : 'none'; }
   }
   window.scrollTo(0,0);
 }

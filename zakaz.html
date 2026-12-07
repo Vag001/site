@@ -314,6 +314,19 @@ function hint(text){
 
 setMachine('samosval', null);
 </script>
+
+<script>
+document.addEventListener('keydown', function(e){
+  if (e.key !== 'Enter') return;
+  var tag = (e.target.tagName || '').toLowerCase();
+  if (tag === 'textarea') return;
+  if (tag !== 'input' && tag !== 'select') return;
+  e.preventDefault();
+  var b = document.querySelector('.confirm-btn');
+  if (b) b.click();
+});
+</script>
+
 <script src="phone.js"></script>
 <script src="auth.js"></script>
 <script src="cities.js"></script>
