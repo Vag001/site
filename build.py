@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Генератор: услуги -> страницы. Данные -> index.html + usluga-*.html."""
 import json, re, random, os
+from urllib.parse import quote
 
 # ---------------------------------------------------------------- машины
 # name, spec, price, unit, meta, [services]
@@ -81,6 +82,13 @@ ATT = {
 }
 
 # ---------------------------------------------------------------- услуги
+PACKAGES = [
+ ("Вывоз грунта","1 экскаватор + 8 самосвалов","Копка, погрузка и вывоз за один день. Техника едет вместе — простой не оплачивается.","от 145 000 ₽"),
+ ("Асфальтирование","1 асфальтоукладчик + 2 катка + 3 самосвала","Укладка от 300 м². Бригада с мастером, материал отдельно.","от 180 000 ₽"),
+ ("Земляные работы","1 экскаватор + 1 фронтальный погрузчик + 4 самосвала","Планировка участка и вывоз лишнего грунта одним комплектом.","от 98 000 ₽"),
+ ("Монтаж и подъём","2 автовышки + 1 автокран","Фасадные работы и монтаж конструкций. Стропальщики по договорённости.","от 65 000 ₽"),
+]
+
 SERVICES = [
  ("zemlyanye","Земляные работы","Экскаваторы, погрузчики, сваебой, буровая. Копка, планировка, снос.","exc","от 16 500 ₽"),
  ("pogruzka","Погрузка и разгрузка","Загрузить самосвал, поднять груз, отодвинуть. Работа на час, без полной смены.","exc","от 5 000 ₽"),
@@ -93,6 +101,7 @@ SERVICES = [
  ("kommunal","Коммунальные работы","Ассенизатор, уборка, полив, эвакуатор.","tank","от 5 000 ₽"),
  ("oborudovanie","Оборудование и быт","Генераторы, компрессоры, бытовки, леса, опалубка.","bolt","от 1 200 ₽"),
  ("spetraboty","Специальные работы","Колодцы, бурение, спил деревьев, ремонт техники.","hammer","от 6 000 ₽"),
+ ("avtopark","Автопарк","Комплект техники под задачу: экскаватор и самосвалы, асфальтовая бригада.","truck","по запросу"),
 ]
 
 ICON24 = {
@@ -182,6 +191,16 @@ CITY_MODE = {
   "Такелаж": "both",
 }
 
+def kind_of(name):
+    n = name.lower()
+    if "экскаватор" in n or "погрузчик" in n or "вибропогружатель" in n or "сваебой" in n: return "exc"
+    if "самосвал" in n: return "dump"
+    if "вышка" in n: return "lift"
+    if "кран" in n or "манипулятор" in n: return "crane"
+    if "фура" in n or "грузовик" in n or "рефрижератор" in n or "газель" in n: return "truck"
+    if "контейнер" in n or "бытовк" in n or "ёмкость" in n or "емкость" in n or "биотуалет" in n or "леса" in n or "опалубк" in n: return "equip"
+    return "dump"
+
 def card(it, svc_id):
     r = f'{it["rating"]:.1f}'.replace('.', ',')
     mint = ''
@@ -193,7 +212,7 @@ def card(it, svc_id):
     att = ''
     if it["att"]:
         att = '\n          <div class="att">' + ''.join(f'<span>{a}</span>' for a in it["att"]) + '</div>'
-    return f'''        <article class="card machine" data-mode="{CITY_MODE.get(it["name"], 'both')}" onclick="location.href='ispolnitel.html'">
+    return f'''        <article class="card machine" data-mode="{CITY_MODE.get(it["name"], 'both')}" onclick="location.href='ispolnitel.html?m={quote(it["name"])}&p={quote(it["price"])}'">
           <div class="thumb"><span class="spec">{it["spec"]}</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">{it["icon"]}</svg>
           </div>
@@ -314,9 +333,21 @@ for sid, title, desc, ic, frm in SERVICES:
       </div>"""
     else:
         city_switch = ""
-    rows = "\n".join(
-        f'          <tr><td>{i["name"]}</td><td class="spec-cell">{i["spec"]}</td><td class="num">{i["price"]}</td><td>{i["unit"]}</td></tr>'
-        for i in ms)
+    if sid == 'avtopark':
+        cards = "\n".join(
+            f'''<article class="card pack">
+          <div class="pack-h">{p[0]}</div>
+          <div class="pack-comp">{p[1]}</div>
+          <p class="pack-desc">{p[2]}</p>
+          <div class="pack-foot"><span class="pack-price">{p[3]}</span><a class="btn btn-primary" href="zapros.html">Оставить заявку</a></div>
+        </article>''' for p in PACKAGES)
+        rows = "\n".join(
+            f'          <tr><td>{p[0]}</td><td class="spec-cell">{p[1]}</td><td class="num">{p[3]}</td><td>смена</td></tr>'
+            for p in PACKAGES)
+    else:
+        rows = "\n".join(
+            f'          <tr><td>{i["name"]}</td><td class="spec-cell">{i["spec"]}</td><td class="num">{i["price"]}</td><td>{i["unit"]}</td></tr>'
+            for i in ms)
     body = f'''
 <main>
   <div class="wrap" style="padding-top:26px">

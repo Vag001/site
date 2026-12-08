@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Добавить автопарк — Машрут</title>
+<link rel="stylesheet" href="styles.css?v=55">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">
+      <img src="logo-full.png" alt="Машрут" class="logo-img">
+    </div>
+    <div class="spacer"></div>
+    <a class="btn btn-ghost" href="usluga-avtopark.html">К автопарку</a>
+  </div>
+</header>
+
+<main class="auth-wrap">
+  <div class="auth" style="max-width:600px">
+
+    <div id="s1">
+      <div class="lbl" style="margin-bottom:8px">Шаг 1 из 3</div>
+      <h1>Что за комплект</h1>
+      <p class="sub">Одна фирма — несколько машин под задачу. Клиент берёт весь комплект, а не по одной.</p>
+
+      <div class="field">
+        <label for="pkTask">Для какой задачи</label>
+        <input class="inp2" id="pkTask" type="text" style="margin-top:0" autocomplete="off">
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">Это же станет названием услуги автопарка.</div>
+      </div>
+
+      <button class="btn btn-primary" onclick="go(2)">Дальше</button>
+    </div>
+
+    <div id="s2" hidden>
+      <div class="lbl" style="margin-bottom:8px">Шаг 2 из 3</div>
+      <h1>Состав и цена</h1>
+      <p class="sub">Сколько каких машин входит в комплект. Клиент видит состав сразу.</p>
+
+      <div class="field">
+        <label>Состав комплекта</label>
+        <div id="compRows" style="margin-top:10px"></div>
+        <div id="compEmpty" style="font-size:12.5px;color:var(--muted);margin-top:6px">Пока пусто — нажмите «Добавить машину».</div>
+        <button type="button" class="btn btn-ghost" style="margin-top:8px" onclick="addRow()">+ Добавить машину</button>
+      </div>
+
+      <div class="field">
+        <label for="pkPrice">Цена за комплект</label>
+        <input class="inp2" id="pkPrice" type="number" style="margin-top:0">
+      </div>
+
+      <div class="field">
+        <label for="pkTerm">Минимальный срок</label>
+        <select class="inp2" id="pkTerm" style="margin-top:0">
+          <option>Смена</option>
+          <option>Несколько смен</option>
+          <option>Сутки</option>
+          <option>От 3 дней</option>
+        </select>
+      </div>
+
+      <button class="btn btn-primary" onclick="go(3)">Дальше</button>
+      <a class="back" onclick="go(1)">← Назад</a>
+    </div>
+
+    <div id="s3" hidden>
+      <div class="lbl" style="margin-bottom:8px">Шаг 3 из 3</div>
+      <h1>Где работаете</h1>
+      <p class="sub">Куда выезжает автопарк и насколько далеко.</p>
+
+      <div class="basemap" style="height:190px">
+        <div class="bm-grid"></div>
+        <div class="bm-radius" style="width:170px;height:170px"></div>
+        <div class="bm-pin">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+        </div>
+        <div class="bm-label">радиус 40 км</div>
+      </div>
+
+      <div class="field" style="margin-top:14px">
+        <label for="pkRadius">Радиус выезда</label>
+        <select class="inp2" id="pkRadius" style="margin-top:0">
+          <option>До 20 км</option>
+          <option selected>До 40 км</option>
+          <option>До 80 км</option>
+          <option>По области</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Как получает клиент</label>
+        <div style="margin-top:8px">
+          <label class="consent" style="margin:0 0 8px">
+            <input type="checkbox" class="pk-get" value="доставка" checked><span>Доставка техники</span>
+          </label>
+          <label class="consent" style="margin:0">
+            <input type="checkbox" class="pk-get" value="самовывоз"><span>Самовывоз</span>
+          </label>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" onclick="go(4)">Опубликовать</button>
+      <a class="back" onclick="go(2)">← Назад</a>
+    </div>
+
+    <div id="s4" hidden>
+      <h1>Автопарк опубликован</h1>
+      <p class="sub">Так его увидят клиенты.</p>
+
+      <div class="card pack" style="margin:18px 0">
+        <div class="pack-h" id="pvH">Вывоз грунта</div>
+        <div class="pack-comp" id="pvComp">1 экскаватор + 8 самосвалов</div>
+        <p class="pack-desc" id="pvDesc">Работаем сменами. Техника едет вместе, простой не оплачивается.</p>
+        <div class="pack-foot"><span class="pack-price" id="pvPrice">—</span><span class="pill">На проверке</span></div>
+      </div>
+
+      <a class="btn btn-primary" href="usluga-avtopark.html" style="display:block;text-align:center">К автопарку</a>
+    </div>
+
+  </div>
+</main>
+
+<script>
+var STEP = 1;
+
+function go(n){
+  STEP = n;
+  ['s1','s2','s3','s4'].forEach(function(id){
+    document.getElementById(id).hidden = (id !== 's' + n);
+  });
+  if (n === 4) preview();
+  window.scrollTo(0,0);
+}
+
+var ALL_TYPES = ["Самосвал", "Экскаватор", "Экскаватор-погрузчик", "Фронтальный погрузчик", "Мини-погрузчик", "Сваебой", "Вибропогружатель", "Буровая установка", "Мульчер", "Каток", "Асфальтоукладчик", "Грейдер", "Бетононасос", "Бетономиксер", "Автовышка", "Автокран", "Автоманипулятор", "Бункеровоз", "Грузовик", "Фура", "Рефрижератор", "Негабарит", "Такелаж", "Трал", "Низкорамник", "Ассенизатор", "Подметально-уборочная", "Поливомоечная", "Эвакуатор", "Дизель-генератор", "Световая башня", "Компрессор", "Сварочный агрегат", "Мотопомпа", "Заправка топливом", "Бытовка", "Морской контейнер (под склад)", "Биотуалет", "Ёмкость для воды/топливо", "Строительные леса", "Опалубка", "Чистка колодцев", "Бурение скважин", "Спил деревьев", "Ремонт техники"];
+// не техника: работы и объекты на площадке. Всё новое по умолчанию попадает в список.
+var NOT_MACHINE = ["Ремонт техники", "Спил деревьев", "Бурение скважин", "Чистка колодцев", "Бытовка", "Морской контейнер (под склад)", "Биотуалет", "Ёмкость для воды/топливо", "Строительные леса", "Опалубка"];
+var TYPES = ALL_TYPES.filter(function(t){ return NOT_MACHINE.indexOf(t) === -1; });
+
+function rowHtml(){
+  var opts = TYPES.map(function(t){ return '<option>' + t + '</option>'; }).join('');
+  return '<div class="comp-row">' +
+    '<select class="inp2 comp-type">' + opts + '</select>' +
+    '<input class="inp2 comp-qty" type="number" min="1" value="1">' +
+    '<button type="button" class="icon-btn" onclick="this.parentNode.remove()">×</button>' +
+  '</div>';
+}
+
+function addRow(){
+  document.getElementById('compRows').insertAdjacentHTML('beforeend', rowHtml());
+  var e = document.getElementById('compEmpty');
+  if (e) e.hidden = true;
+}
+
+function compText(){
+  var out = [];
+  document.querySelectorAll('.comp-row').forEach(function(r){
+    var t = r.querySelector('.comp-type').value;
+    var q = r.querySelector('.comp-qty').value || 1;
+    out.push(q + ' ' + t.toLowerCase());
+  });
+  return out.join(' + ');
+}
+
+function preview(){
+  var name = document.getElementById('pkTask').value.trim();
+  var price = document.getElementById('pkPrice').value.trim();
+  var term = document.getElementById('pkTerm').value;
+  document.getElementById('pvH').textContent = name;
+  document.getElementById('pvComp').textContent = compText() || 'состав не указан';
+  document.getElementById('pvDesc').textContent = 'Работаем: ' + term.toLowerCase() + '. Техника едет вместе, простой не оплачивается.';
+  document.getElementById('pvPrice').textContent = price ? Number(price).toLocaleString('ru-RU') + ' ₽' : 'цена по запросу';
+}
+
+</script>
+<script src="auth.js"></script>
+</body>
+</html>

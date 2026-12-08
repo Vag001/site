@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Автопарк — свободные машины и цены | Машрут</title>
+<meta name="description" content="Комплект техники под задачу: экскаватор и самосвалы, асфальтовая бригада. Свободные машины с оператором по России, цены и даты.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">
+      <img src="logo-full.png" alt="Машрут" class="logo-img">
+    </div>
+    <div class="spacer"></div>
+    <button class="city-btn">Москва <i>▾</i></button>
+    <a class="phone" href="tel:+74950000000">+7 495 000-00-00</a>
+    <a class="btn btn-ghost auth-out" href="vhod.html">Войти</a>
+    <a class="btn btn-primary order-btn" href="index.html#form">Заказать</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" style="padding-top:26px">
+    <a href="index.html" style="font-size:13.5px;color:var(--muted);text-decoration:none">← Все услуги</a>
+    <h1 style="margin-top:14px;font-size:clamp(26px,4vw,42px)">Автопарк</h1>
+    <p class="lead" style="margin:12px 0 0">Комплект техники под задачу: экскаватор и самосвалы, асфальтовая бригада.</p>
+    <p class="note" style="margin-top:10px">Свободных машин: 0 · с оператором · документы включены</p>
+  </div>
+
+  <section style="padding-top:30px">
+    <div class="wrap">
+      <h2 style="margin-bottom:18px;font-size:20px">Свободные машины на карте</h2>
+      <div class="ymap-wrap">
+        <iframe class="ymap" src="https://yandex.ru/map-widget/v1/?ll=37.6173%2C55.7558&z=11" loading="lazy" title="Карта свободных машин"></iframe>
+        <div class="map-hint">Точное место машины — после подтверждения заказа</div>
+      </div>      
+      <div class="grid3" id="cardsBox">
+<article class="card pack">
+          <div class="pack-h">Вывоз грунта</div>
+          <div class="pack-comp">1 экскаватор + 8 самосвалов</div>
+          <p class="pack-desc">Копка, погрузка и вывоз за один день. Техника едет вместе — простой не оплачивается.</p>
+          <div class="pack-foot"><span class="pack-price">от 145 000 ₽</span><a class="btn btn-primary" href="zapros.html">Оставить заявку</a></div>
+        </article>
+<article class="card pack">
+          <div class="pack-h">Асфальтирование</div>
+          <div class="pack-comp">1 асфальтоукладчик + 2 катка + 3 самосвала</div>
+          <p class="pack-desc">Укладка от 300 м². Бригада с мастером, материал отдельно.</p>
+          <div class="pack-foot"><span class="pack-price">от 180 000 ₽</span><a class="btn btn-primary" href="zapros.html">Оставить заявку</a></div>
+        </article>
+<article class="card pack">
+          <div class="pack-h">Земляные работы</div>
+          <div class="pack-comp">1 экскаватор + 1 фронтальный погрузчик + 4 самосвала</div>
+          <p class="pack-desc">Планировка участка и вывоз лишнего грунта одним комплектом.</p>
+          <div class="pack-foot"><span class="pack-price">от 98 000 ₽</span><a class="btn btn-primary" href="zapros.html">Оставить заявку</a></div>
+        </article>
+<article class="card pack">
+          <div class="pack-h">Монтаж и подъём</div>
+          <div class="pack-comp">2 автовышки + 1 автокран</div>
+          <p class="pack-desc">Фасадные работы и монтаж конструкций. Стропальщики по договорённости.</p>
+          <div class="pack-foot"><span class="pack-price">от 65 000 ₽</span><a class="btn btn-primary" href="zapros.html">Оставить заявку</a></div>
+        </article>
+      </div>
+
+      <script>
+      (function(){
+        var box = document.getElementById('cardsBox');
+        if (!box) return;
+        var btns = document.querySelectorAll('#citySwitch button');
+        btns.forEach(function(b){
+          b.addEventListener('click', function(){
+            btns.forEach(function(x){ x.classList.remove('on'); });
+            b.classList.add('on');
+            var mode = b.getAttribute('data-mode');
+            box.querySelectorAll('.card.machine').forEach(function(c){
+              var m = c.getAttribute('data-mode');
+              c.style.display = (mode === 'all' || m === mode || m === 'both') ? '' : 'none';
+            });
+          });
+        });
+      })();
+      </script>
+
+      <div class="svc-empty" style="margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+        <span>Не нашли подходящую машину на нужный день? Оставьте заявку — найдём под задачу и позвоним.</span>
+        <a class="btn btn-primary" href="zapros.html">Оставить заявку</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><h2>Цены</h2><p>Цену ставит исполнитель. На сайте показывается минимум по свободным машинам.</p></div>
+      <table>
+        <thead><tr><th>Машина</th><th>Размер / объём</th><th>Цена</th><th>За</th></tr></thead>
+        <tbody>
+          <tr><td>Вывоз грунта</td><td class="spec-cell">1 экскаватор + 8 самосвалов</td><td class="num">от 145 000 ₽</td><td>смена</td></tr>
+          <tr><td>Асфальтирование</td><td class="spec-cell">1 асфальтоукладчик + 2 катка + 3 самосвала</td><td class="num">от 180 000 ₽</td><td>смена</td></tr>
+          <tr><td>Земляные работы</td><td class="spec-cell">1 экскаватор + 1 фронтальный погрузчик + 4 самосвала</td><td class="num">от 98 000 ₽</td><td>смена</td></tr>
+          <tr><td>Монтаж и подъём</td><td class="spec-cell">2 автовышки + 1 автокран</td><td class="num">от 65 000 ₽</td><td>смена</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Простой по вине заказчика свыше 30 минут — по часовой ставке.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="form-wrap">
+        <div>
+          <h2>Не нашли нужное?</h2>
+          <p>Оставьте заявку — подберём машину под задачу и скажем цену. Если нужного нет в списке, найдём через партнёров.</p>
+        </div>
+        <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Заявка отправлена ✓';">
+          <div><label for="tel">Телефон</label><input id="tel" type="tel" placeholder="+7 999 000-00-00" required></div>
+          <div><label for="need">Что нужно</label><input id="need" type="text" placeholder="Автопарк"></div>
+          <div><label for="addr">Адрес объекта</label><input id="addr" type="text" placeholder="Город, улица, дом"></div>
+          <button class="btn btn-primary" type="submit">Узнать стоимость</button>
+          <div class="fine">Оформить заказ можно без регистрации.<br>Нажимая, вы соглашаетесь с политикой обработки данных</div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer style="margin-top:50px">
+  <div class="wrap foot">
+    <div>
+      <div class="logo" style="font-size:16px;margin-bottom:10px">
+        <img src="logo-full.png" alt="Машрут" class="logo-img">
+      </div>
+      <div>Работаем по всей России · ежедневно 8:00–22:00</div>
+      <div style="margin-top:6px"><a href="tel:+74950000000">+7 495 000-00-00</a></div>
+    </div>
+    <div style="display:flex;gap:28px;flex-wrap:wrap">
+      <a href="index.html">Все услуги</a>
+      <a href="#">Оферта</a>
+      <a href="#">Политика данных</a>
+      <a href="#">Стать исполнителем</a>
+    </div>
+  </div>
+</footer>
+</body>
+<script src="phone.js"></script>
+</html>

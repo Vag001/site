@@ -6,7 +6,7 @@
 <title>Иван Петров — самосвал 20 м³, рейтинг 4,9 · Машрут</title>
 <meta name="description" content="Проверенный исполнитель: самосвал 20 м³ с водителем. 127 заказов, рейтинг 4,9, 98% без отмен.">
 <link rel="icon" href="logo-h-armenian.png">
-<link rel="stylesheet" href="styles.css?v=53">
+<link rel="stylesheet" href="styles.css?v=54">
 </head>
 <body>
 
@@ -33,7 +33,7 @@
       <div class="av-lg">И</div>
       <div>
         <h1>Иван Петров</h1>
-        <div class="sub">Самосвал 20 м³ · Москва и область · на площадке с марта 2026</div>
+        <div class="sub" id="specSub">Самосвал 20 м³ · Москва и область · на площадке с марта 2026</div>
         <div class="rt"><span class="star" style="font-size:16px">★★★★★</span> <b>4,9</b> <span class="muted">· 127 заказов</span></div>
         <div class="badges">
           <span class="bdg ver">Проверен</span>
@@ -41,7 +41,7 @@
         </div>
       </div>
       <div style="margin-left:auto">
-        <a class="btn btn-primary" href="zakaz.html">Заказать — от 9 500 ₽</a>
+        <a class="btn btn-primary" id="orderBtn" href="zakaz.html">Заказать — от 9 500 ₽</a>
       </div>
     </div>
   </div>
@@ -62,7 +62,7 @@
       <div class="card" style="padding:24px">
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
           <h3>Где машина и куда выезжает</h3>
-          <span style="font-size:13px;color:var(--muted)">до объекта 2,4 км</span>
+          <span style="font-size:13px;color:var(--muted)" id="mapDist">до объекта 2,4 км</span>
         </div>
 
         <div class="basemap" style="height:220px;margin-top:16px">
@@ -71,7 +71,7 @@
           <div class="bm-pin">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
           </div>
-          <div class="bm-label">радиус 30 км</div>
+          <div class="bm-label" id="mapRad">радиус 30 км</div>
         </div>
 
         <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:13.5px">
@@ -87,15 +87,8 @@
     <div class="wrap">
       <div class="card" style="padding:24px;margin-bottom:22px">
         <h3>Характеристики</h3>
-        <div class="specs">
-          <div class="sp"><span>Кузов</span><b>20 м³</b></div>
-          <div class="sp"><span>Разгрузка</span><b>назад и в бок</b></div>
-          <div class="sp"><span>Грузоподъёмность</span><b>до 25 т</b></div>
-          <div class="sp"><span>ОССиГ</span><b>оформляет исполнитель</b></div>
-          <div class="sp"><span>Минимальный заказ</span><b>рейс</b></div>
-          <div class="sp"><span>Радиус выезда</span><b>до 30 км</b></div>
-        </div>
-        <div class="sp-note">Всё это владелец указал при добавлении машины. Если чего-то нет — уточните в переписке.</div>
+        <div class="specs" id="specsBox"></div>
+        <div class="sp-note" id="specNote">Всё это владелец указал при добавлении машины. Если чего-то нет — уточните в переписке.</div>
       </div>
 
       <div class="grid3" style="align-items:start">
@@ -199,6 +192,102 @@
     </div>
   </div>
 </footer>
+
+
+<script>
+function minTerm(n){
+  n = n.toLowerCase();
+  if (n.indexOf('погрузчик') > -1) return 'от 1 часа';
+  if (n.indexOf('грейдер')>-1 || n.indexOf('каток')>-1 || n.indexOf('асфальтоукладчик')>-1 ||
+      n.indexOf('мульчер')>-1 || n.indexOf('подметальн')>-1) return 'смена';
+  if (n.indexOf('поливомоечн')>-1) return 'рейс';
+  if (n.indexOf('эвакуатор')>-1) return 'рейс';
+  if (n.indexOf('фура')>-1 || n.indexOf('рефрижератор')>-1 || n.indexOf('негабарит')>-1 || n.indexOf('такелаж')>-1) return 'рейс';
+  if (n.indexOf('экскаватор')>-1 || n.indexOf('сваебой')>-1 || n.indexOf('вибропогружатель')>-1) return 'от 1 дня';
+  if (n.indexOf('буров')>-1) return 'смена';
+  if (n.indexOf('кран')>-1 || n.indexOf('вышк')>-1) return 'смена';
+  if (n.indexOf('бытовк')>-1 || n.indexOf('контейнер')>-1 || n.indexOf('биотуалет')>-1 ||
+      n.indexOf('мкость')>-1 || n.indexOf('леса')>-1 || n.indexOf('опалубк')>-1) return 'месяц';
+  if (n.indexOf('генератор')>-1 || n.indexOf('световая')>-1 || n.indexOf('сварочн')>-1 ||
+      n.indexOf('мотопомпа')>-1 || n.indexOf('заправка')>-1) return 'месяц';
+  if (n.indexOf('компрессор')>-1) return 'час';
+  if (n.indexOf('колодц')>-1 || n.indexOf('скважин')>-1 || n.indexOf('спил')>-1 || n.indexOf('ремонт')>-1) return 'смена';
+  return 'смена';
+}
+
+function selfPropelled(n){
+  n = n.toLowerCase();
+  if (n.indexOf('мини-погрузчик') > -1) return false;
+  var self = ['самосвал','автокран','автовышка','автоманипулятор','бункеровоз','ассенизатор',
+    'грузовик','фура','рефрижератор','эвакуатор','трал','низкорамник','негабарит','такелаж',
+    'поливомоечная','подметально','бетономиксер','бетононасос'];
+  for (var i=0;i<self.length;i++){ if (n.indexOf(self[i])>-1) return true; }
+  if (n.indexOf('погрузчик')>-1) return true;
+  return false;
+}
+
+function includedDelivery(n){
+  n = n.toLowerCase();
+  var k = ['компрессор','генератор','световая','сварочн','мотопомпа','заправка',
+    'бытовк','контейнер','биотуалет','мкость','леса','опалубк','ремонт'];
+  for (var i=0;i<k.length;i++){ if (n.indexOf(k[i])>-1) return true; }
+  return false;
+}
+
+function extras(n){
+  var out = [];
+  n = n.toLowerCase();
+  if (n.indexOf('экскаватор')>-1 && n.indexOf('погрузчик')>-1) out.push(['Навесное','ковш, гидромолот, ножницы, вилы']);
+  else if (n.indexOf('экскаватор')>-1) out.push(['Навесное','гидромолот, ножницы']);
+  if (n.indexOf('мини-погрузчик')>-1) out.push(['Навесное','ковш, метла, вилы, гидромолот']);
+  if (n.indexOf('вышк')>-1) out.push(['Люлька','2 человека, 300 кг']);
+  if (n.indexOf('кран')>-1 || n.indexOf('манипулятор')>-1) out.push(['Вылет стрелы','18 м']);
+  if (n.indexOf('манипулятор')>-1) out.push(['Размер кузова','6 × 2,4 м']);
+  if (n.indexOf('самосвал')>-1) out.push(['Разгрузка','назад и в бок']);
+  if (n.indexOf('фура')>-1 || n.indexOf('грузовик')>-1 || n.indexOf('рефрижератор')>-1)
+    out.push(['Тип кузова','тент, борт']);
+  if (n.indexOf('контейнер')>-1) out.push(['Состояние','новое и б/у']);
+  if (n.indexOf('компрессор')>-1) out.push(['Отбойников','до 4']);
+  if (n.indexOf('бетононасос')>-1) out.push(['Высота подачи','до 60 м']);
+  if (n.indexOf('трал')>-1 || n.indexOf('низкорамник')>-1) out.push(['Длина площадки','12 м']);
+  if (n.indexOf('ремонт')>-1) out.push(['Формат','выезд и свой бокс']);
+  return out;
+}
+
+(function(){
+  var q = new URLSearchParams(location.search);
+  var name = q.get('m');
+  var price = q.get('p');
+
+  var sub = document.getElementById('specSub');
+  if (sub){
+    if (name) sub.innerHTML = '<b>' + name + '</b> · Москва и область · на площадке с марта 2026';
+    else sub.innerHTML = '<b>Самосвал 20 м³</b> · Москва и область · на площадке с марта 2026';
+  }
+
+  var btn = document.getElementById('orderBtn');
+  if (btn){
+    if (price) btn.textContent = 'Заказать — от ' + price;
+    else btn.textContent = 'Заказать — от 9 500 ₽';
+  }
+
+  var box = document.getElementById('specsBox');
+  if (box){
+    var n = name || 'Самосвал 20 м³';
+    var rows = [];
+    rows.push(['Минимальный заказ', minTerm(n)]);
+    var deliv = selfPropelled(n) ? 'не нужна — едет сам'
+              : (includedDelivery(n) ? 'входит в цену' : 'тралом, оплачивает заказчик');
+    rows.push(['Перевозка', deliv]);
+    rows.push(['С оператором', 'да']);
+    rows = rows.concat(extras(n));
+    rows.push(['Радиус выезда', 'до 30 км']);
+    box.innerHTML = rows.map(function(s){
+      return '<div class="sp"><span>' + s[0] + '</span><b>' + s[1] + '</b></div>';
+    }).join('');
+  }
+})();
+</script>
 
 <script src="phone.js"></script>
 <script src="auth.js"></script>

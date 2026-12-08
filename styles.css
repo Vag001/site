@@ -826,3 +826,21 @@ footer .logo-img{height:40px;margin-top:0}
 .sp span{color:var(--muted)}
 .sp b{font-weight:700;text-align:right}
 .sp-note{font-size:12.5px;color:var(--muted);margin-top:14px}
+
+/* название техники под именем — жирным */
+.pf .sub b{font-weight:800;color:var(--ink)}
+
+/* ---------- комплекты автопарка ---------- */
+.card.pack{padding:20px}
+.pack-h{font-size:17px;font-weight:800;margin-bottom:6px}
+.pack-comp{font-size:13.5px;font-weight:700;color:#B35400;background:#fff3ea;border-radius:9px;padding:8px 11px;margin-bottom:10px}
+.pack-desc{font-size:13px;color:var(--muted);line-height:1.45;margin:0 0 14px}
+.pack-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pack-price{font-size:17px;font-weight:800}
+
+/* ---------- форма автопарка ---------- */
+.comp-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.comp-row .inp2{margin-top:0}
+.comp-type{flex:1}
+.comp-qty{width:86px;flex:0 0 86px;text-align:center}
+.comp-row .icon-btn{flex:0 0 42px;width:42px;height:42px;font-size:18px;line-height:1}
