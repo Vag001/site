@@ -819,3 +819,10 @@ footer .logo-img{height:40px;margin-top:0}
   .bar{height:80px}
   .logo-img{height:50px}
 }
+
+/* ---------- характеристики машины ---------- */
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 26px;margin-top:16px}
+.sp{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid #f2efec;font-size:14px}
+.sp span{color:var(--muted)}
+.sp b{font-weight:700;text-align:right}
+.sp-note{font-size:12.5px;color:var(--muted);margin-top:14px}

@@ -43,7 +43,7 @@
   {
    "id": "kommunal",
    "title": "Коммунальные работы",
-   "desc": "Ассенизатор, уборка, полив, вывоз снега, эвакуатор."
+   "desc": "Ассенизатор, уборка, полив, эвакуатор."
   },
   {
    "id": "oborudovanie",
@@ -166,6 +166,21 @@
    "icon": "<rect x=\"18\" y=\"26\" width=\"30\" height=\"14\" rx=\"3\"/><path d=\"M48 30L68 18\"/><path d=\"M68 18l-6 14\"/><path d=\"M61 31h11v6H61z\"/><circle cx=\"26\" cy=\"44\" r=\"4.4\"/><circle cx=\"42\" cy=\"44\" r=\"4.4\"/>"
   },
   {
+   "name": "Вибропогружатель",
+   "svc": [
+    "zemlyanye"
+   ],
+   "spec": "усилие 60 т",
+   "price": "28 000 ₽",
+   "unit": "смена",
+   "meta": "6,9 км · для шпунта",
+   "att": [],
+   "rating": 4.9,
+   "orders": 11,
+   "status": "свободен",
+   "icon": "<rect x=\"18\" y=\"26\" width=\"30\" height=\"14\" rx=\"3\"/><path d=\"M48 30L68 18\"/><path d=\"M68 18l-6 14\"/><path d=\"M61 31h11v6H61z\"/><circle cx=\"26\" cy=\"44\" r=\"4.4\"/><circle cx=\"42\" cy=\"44\" r=\"4.4\"/>"
+  },
+  {
    "name": "Сваебой",
    "svc": [
     "zemlyanye"
@@ -175,8 +190,8 @@
    "unit": "смена",
    "meta": "14,2 км · дизельный",
    "att": [],
-   "rating": 4.9,
-   "orders": 11,
+   "rating": 4.8,
+   "orders": 56,
    "status": "свободен",
    "icon": "<rect x=\"18\" y=\"26\" width=\"30\" height=\"14\" rx=\"3\"/><path d=\"M48 30L68 18\"/><path d=\"M68 18l-6 14\"/><path d=\"M61 31h11v6H61z\"/><circle cx=\"26\" cy=\"44\" r=\"4.4\"/><circle cx=\"42\" cy=\"44\" r=\"4.4\"/>"
   },
@@ -190,8 +205,8 @@
    "unit": "смена",
    "meta": "11,5 км · шнековая",
    "att": [],
-   "rating": 4.8,
-   "orders": 56,
+   "rating": 5.0,
+   "orders": 26,
    "status": "свободна",
    "icon": "<rect x=\"18\" y=\"26\" width=\"30\" height=\"14\" rx=\"3\"/><path d=\"M48 30L68 18\"/><path d=\"M68 18l-6 14\"/><path d=\"M61 31h11v6H61z\"/><circle cx=\"26\" cy=\"44\" r=\"4.4\"/><circle cx=\"42\" cy=\"44\" r=\"4.4\"/>"
   },
@@ -205,8 +220,8 @@
    "unit": "смена",
    "meta": "16,8 км · на гусеницах",
    "att": [],
-   "rating": 5.0,
-   "orders": 26,
+   "rating": 4.8,
+   "orders": 73,
    "status": "свободен",
    "icon": "<rect x=\"18\" y=\"26\" width=\"30\" height=\"14\" rx=\"3\"/><path d=\"M48 30L68 18\"/><path d=\"M68 18l-6 14\"/><path d=\"M61 31h11v6H61z\"/><circle cx=\"26\" cy=\"44\" r=\"4.4\"/><circle cx=\"42\" cy=\"44\" r=\"4.4\"/>"
   },
@@ -221,8 +236,8 @@
    "unit": "смена",
    "meta": "4,6 км · маневренный",
    "att": [],
-   "rating": 4.8,
-   "orders": 73,
+   "rating": 4.5,
+   "orders": 10,
    "status": "свободен",
    "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
   },
@@ -237,8 +252,8 @@
    "unit": "смена",
    "meta": "9,1 км · для больших объёмов",
    "att": [],
-   "rating": 4.5,
-   "orders": 10,
+   "rating": 4.6,
+   "orders": 36,
    "status": "свободен",
    "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
   },
@@ -253,8 +268,8 @@
    "unit": "смена",
    "meta": "11,2 км · для больших объёмов",
    "att": [],
-   "rating": 4.6,
-   "orders": 36,
+   "rating": 4.8,
+   "orders": 65,
    "status": "свободен",
    "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
   },
@@ -269,8 +284,8 @@
    "unit": "смена",
    "meta": "14,7 км · максимальный кузов",
    "att": [],
-   "rating": 4.8,
-   "orders": 65,
+   "rating": 4.7,
+   "orders": 31,
    "status": "свободен",
    "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
   },
@@ -284,8 +299,8 @@
    "unit": "смена",
    "meta": "6,2 км · оператор в люльке",
    "att": [],
-   "rating": 4.7,
-   "orders": 31,
+   "rating": 4.8,
+   "orders": 43,
    "status": "свободен",
    "icon": "<rect x=\"6\" y=\"38\" width=\"30\" height=\"12\" rx=\"3\"/><path d=\"M30 40L66 12\"/><rect x=\"62\" y=\"6\" width=\"20\" height=\"10\" rx=\"3\"/><circle cx=\"16\" cy=\"52\" r=\"4\"/><circle cx=\"28\" cy=\"52\" r=\"4\"/>"
   },
@@ -299,8 +314,8 @@
    "unit": "смена",
    "meta": "11,4 км · для высотных работ",
    "att": [],
-   "rating": 4.8,
-   "orders": 43,
+   "rating": 4.7,
+   "orders": 16,
    "status": "свободен",
    "icon": "<rect x=\"6\" y=\"38\" width=\"30\" height=\"12\" rx=\"3\"/><path d=\"M30 40L66 12\"/><rect x=\"62\" y=\"6\" width=\"20\" height=\"10\" rx=\"3\"/><circle cx=\"16\" cy=\"52\" r=\"4\"/><circle cx=\"28\" cy=\"52\" r=\"4\"/>"
   },
@@ -315,7 +330,7 @@
    "meta": "24,0 км · низкорамный",
    "att": [],
    "rating": 4.7,
-   "orders": 16,
+   "orders": 41,
    "status": "свободен",
    "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
   },
@@ -330,7 +345,7 @@
    "meta": "16,3 км · для мини-техники",
    "att": [],
    "rating": 4.7,
-   "orders": 41,
+   "orders": 16,
    "status": "свободен",
    "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
   },
@@ -344,8 +359,8 @@
    "unit": "рейс",
    "meta": "7,8 км · вывоз мусора",
    "att": [],
-   "rating": 4.7,
-   "orders": 16,
+   "rating": 4.9,
+   "orders": 46,
    "status": "свободен",
    "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
   },
@@ -361,7 +376,7 @@
    "meta": "5,3 км · ковш и щётка",
    "att": [],
    "rating": 4.9,
-   "orders": 46,
+   "orders": 71,
    "status": "свободен",
    "icon": "<rect x=\"18\" y=\"26\" width=\"30\" height=\"14\" rx=\"3\"/><path d=\"M48 30L68 18\"/><path d=\"M68 18l-6 14\"/><path d=\"M61 31h11v6H61z\"/><circle cx=\"26\" cy=\"44\" r=\"4.4\"/><circle cx=\"42\" cy=\"44\" r=\"4.4\"/>"
   },
@@ -376,8 +391,8 @@
    "unit": "смена",
    "meta": "12,8 км · с гидромолотом",
    "att": [],
-   "rating": 4.9,
-   "orders": 71,
+   "rating": 4.6,
+   "orders": 14,
    "status": "свободен",
    "icon": "<rect x=\"18\" y=\"26\" width=\"30\" height=\"14\" rx=\"3\"/><path d=\"M48 30L68 18\"/><path d=\"M68 18l-6 14\"/><path d=\"M61 31h11v6H61z\"/><circle cx=\"26\" cy=\"44\" r=\"4.4\"/><circle cx=\"42\" cy=\"44\" r=\"4.4\"/>"
   },
@@ -391,8 +406,8 @@
    "unit": "смена",
    "meta": "7,2 км · грунтовый",
    "att": [],
-   "rating": 4.6,
-   "orders": 14,
+   "rating": 4.8,
+   "orders": 19,
    "status": "свободен",
    "icon": "<rect x=\"8\" y=\"24\" width=\"34\" height=\"14\" rx=\"3\"/><circle cx=\"56\" cy=\"38\" r=\"10\"/><circle cx=\"18\" cy=\"44\" r=\"4.4\"/>"
   },
@@ -406,8 +421,8 @@
    "unit": "смена",
    "meta": "18,4 км · гусеничный",
    "att": [],
-   "rating": 4.8,
-   "orders": 19,
+   "rating": 4.7,
+   "orders": 43,
    "status": "свободен",
    "icon": "<rect x=\"8\" y=\"24\" width=\"34\" height=\"14\" rx=\"3\"/><circle cx=\"56\" cy=\"38\" r=\"10\"/><circle cx=\"18\" cy=\"44\" r=\"4.4\"/>"
   },
@@ -422,7 +437,7 @@
    "meta": "21,0 км · самоходный",
    "att": [],
    "rating": 4.7,
-   "orders": 43,
+   "orders": 8,
    "status": "свободен",
    "icon": "<rect x=\"8\" y=\"24\" width=\"34\" height=\"14\" rx=\"3\"/><circle cx=\"56\" cy=\"38\" r=\"10\"/><circle cx=\"18\" cy=\"44\" r=\"4.4\"/>"
   },
@@ -436,8 +451,8 @@
    "unit": "смена",
    "meta": "15,7 км · стационарный",
    "att": [],
-   "rating": 4.7,
-   "orders": 8,
+   "rating": 4.9,
+   "orders": 6,
    "status": "свободен",
    "icon": "<rect x=\"8\" y=\"24\" width=\"34\" height=\"14\" rx=\"3\"/><circle cx=\"56\" cy=\"38\" r=\"10\"/><circle cx=\"18\" cy=\"44\" r=\"4.4\"/>"
   },
@@ -451,8 +466,8 @@
    "unit": "смена",
    "meta": "3,8 км · оператор в люльке",
    "att": [],
-   "rating": 4.9,
-   "orders": 6,
+   "rating": 4.6,
+   "orders": 12,
    "status": "свободен",
    "icon": "<rect x=\"6\" y=\"38\" width=\"30\" height=\"12\" rx=\"3\"/><path d=\"M30 40L66 12\"/><rect x=\"62\" y=\"6\" width=\"20\" height=\"10\" rx=\"3\"/><circle cx=\"16\" cy=\"52\" r=\"4\"/><circle cx=\"28\" cy=\"52\" r=\"4\"/>"
   },
@@ -469,8 +484,8 @@
     "крюк",
     "грейфер"
    ],
-   "rating": 4.6,
-   "orders": 12,
+   "rating": 4.7,
+   "orders": 56,
    "status": "свободен",
    "icon": "<rect x=\"6\" y=\"38\" width=\"30\" height=\"12\" rx=\"3\"/><path d=\"M30 40L66 12\"/><rect x=\"62\" y=\"6\" width=\"20\" height=\"10\" rx=\"3\"/><circle cx=\"16\" cy=\"52\" r=\"4\"/><circle cx=\"28\" cy=\"52\" r=\"4\"/>"
   },
@@ -488,7 +503,7 @@
     "ОССиГ"
    ],
    "rating": 4.7,
-   "orders": 56,
+   "orders": 31,
    "status": "свободен",
    "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
   },
@@ -502,8 +517,8 @@
    "unit": "рейс",
    "meta": "4,2 км · вывоз мусора",
    "att": [],
-   "rating": 4.7,
-   "orders": 31,
+   "rating": 4.9,
+   "orders": 40,
    "status": "свободен",
    "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
   },
@@ -517,8 +532,8 @@
    "unit": "смена",
    "meta": "3,1 км · 3,0 × 2,0 × 2,0 м · тент",
    "att": [],
-   "rating": 4.9,
-   "orders": 40,
+   "rating": 4.7,
+   "orders": 45,
    "status": "свободен",
    "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
   },
@@ -533,7 +548,7 @@
    "meta": "4,7 км · 6,2 × 2,3 × 2,3 м · тент",
    "att": [],
    "rating": 4.7,
-   "orders": 45,
+   "orders": 58,
    "status": "свободен",
    "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
   },
@@ -547,8 +562,8 @@
    "unit": "смена",
    "meta": "7,8 км · 8,0 × 2,4 × 2,5 м · тент",
    "att": [],
-   "rating": 4.7,
-   "orders": 58,
+   "rating": 4.9,
+   "orders": 21,
    "status": "свободен",
    "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
   },
@@ -562,8 +577,8 @@
    "unit": "смена",
    "meta": "12,6 км · 13,6 × 2,45 × 2,7 м · тент",
    "att": [],
-   "rating": 4.9,
-   "orders": 21,
+   "rating": 4.6,
+   "orders": 18,
    "status": "свободен",
    "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
   },
@@ -581,8 +596,8 @@
     "борт",
     "люлька"
    ],
-   "rating": 4.6,
-   "orders": 18,
+   "rating": 4.5,
+   "orders": 65,
    "status": "свободен",
    "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
   },
@@ -596,8 +611,8 @@
    "unit": "смена",
    "meta": "19,5 км · низкорамный",
    "att": [],
-   "rating": 4.5,
-   "orders": 65,
+   "rating": 4.9,
+   "orders": 28,
    "status": "свободен",
    "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
   },
@@ -611,8 +626,8 @@
    "unit": "смена",
    "meta": "13,9 км · 82 м³",
    "att": [],
-   "rating": 4.9,
-   "orders": 28,
+   "rating": 4.8,
+   "orders": 30,
    "status": "свободен",
    "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
   },
@@ -626,7 +641,7 @@
    "unit": "рейс",
    "meta": "12,3 км · доставка бетона",
    "att": [],
-   "rating": 4.8,
+   "rating": 4.7,
    "orders": 30,
    "status": "свободен",
    "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
@@ -641,8 +656,8 @@
    "unit": "рейс",
    "meta": "8,7 км · доставка бетона",
    "att": [],
-   "rating": 4.7,
-   "orders": 30,
+   "rating": 5.0,
+   "orders": 22,
    "status": "свободен",
    "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
   },
@@ -656,8 +671,8 @@
    "unit": "рейс",
    "meta": "17,0 км · с разрешениями",
    "att": [],
-   "rating": 5.0,
-   "orders": 22,
+   "rating": 4.7,
+   "orders": 55,
    "status": "свободен",
    "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
   },
@@ -671,8 +686,8 @@
    "unit": "смена",
    "meta": "9,8 км · бригада с оснасткой",
    "att": [],
-   "rating": 4.7,
-   "orders": 55,
+   "rating": 4.6,
+   "orders": 59,
    "status": "свободен",
    "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
   },
@@ -688,8 +703,8 @@
    "att": [
     "шланг 30 м"
    ],
-   "rating": 4.6,
-   "orders": 59,
+   "rating": 5.0,
+   "orders": 6,
    "status": "свободен",
    "icon": "<rect x=\"8\" y=\"20\" width=\"38\" height=\"18\" rx=\"9\"/><path d=\"M46 38V26h12l8 12\"/><circle cx=\"18\" cy=\"43\" r=\"4\"/><circle cx=\"36\" cy=\"43\" r=\"4\"/><circle cx=\"58\" cy=\"43\" r=\"4\"/>"
   },
@@ -703,8 +718,8 @@
    "unit": "смена",
    "meta": "6,9 км · с водителем",
    "att": [],
-   "rating": 5.0,
-   "orders": 6,
+   "rating": 4.6,
+   "orders": 44,
    "status": "свободна",
    "icon": "<rect x=\"8\" y=\"20\" width=\"38\" height=\"18\" rx=\"9\"/><path d=\"M46 38V26h12l8 12\"/><circle cx=\"18\" cy=\"43\" r=\"4\"/><circle cx=\"36\" cy=\"43\" r=\"4\"/><circle cx=\"58\" cy=\"43\" r=\"4\"/>"
   },
@@ -717,21 +732,6 @@
    "price": "10 000 ₽",
    "unit": "смена",
    "meta": "8,1 км · с водителем",
-   "att": [],
-   "rating": 4.6,
-   "orders": 44,
-   "status": "свободна",
-   "icon": "<rect x=\"8\" y=\"20\" width=\"38\" height=\"18\" rx=\"9\"/><path d=\"M46 38V26h12l8 12\"/><circle cx=\"18\" cy=\"43\" r=\"4\"/><circle cx=\"36\" cy=\"43\" r=\"4\"/><circle cx=\"58\" cy=\"43\" r=\"4\"/>"
-  },
-  {
-   "name": "Вывоз снега",
-   "svc": [
-    "kommunal"
-   ],
-   "spec": "погрузчик + самосвал",
-   "price": "8 000 ₽",
-   "unit": "смена",
-   "meta": "6,5 км · зимний сезон",
    "att": [],
    "rating": 5.0,
    "orders": 8,
@@ -859,7 +859,52 @@
    "icon": "<path d=\"M52 8L28 38h15l-6 22 25-32H47z\"/>"
   },
   {
-   "name": "Контейнер 20 футов",
+   "name": "Морской контейнер 40 футов",
+   "svc": [
+    "oborudovanie"
+   ],
+   "spec": "40 футов · склад",
+   "price": "21 000 ₽",
+   "unit": "месяц",
+   "meta": "5,2 км · под склад",
+   "att": [],
+   "rating": 4.5,
+   "orders": 53,
+   "status": "свободен",
+   "icon": "<path d=\"M52 8L28 38h15l-6 22 25-32H47z\"/>"
+  },
+  {
+   "name": "Ёмкость для воды 5 м³",
+   "svc": [
+    "oborudovanie"
+   ],
+   "spec": "5 м³ · пластик",
+   "price": "12 000 ₽",
+   "unit": "месяц",
+   "meta": "4,1 км · под воду",
+   "att": [],
+   "rating": 4.7,
+   "orders": 64,
+   "status": "свободен",
+   "icon": "<path d=\"M52 8L28 38h15l-6 22 25-32H47z\"/>"
+  },
+  {
+   "name": "Ёмкость для топлива 3 м³",
+   "svc": [
+    "oborudovanie"
+   ],
+   "spec": "3 м³ · сталь",
+   "price": "18 000 ₽",
+   "unit": "месяц",
+   "meta": "7,6 км · под дизель",
+   "att": [],
+   "rating": 4.6,
+   "orders": 67,
+   "status": "свободен",
+   "icon": "<path d=\"M52 8L28 38h15l-6 22 25-32H47z\"/>"
+  },
+  {
+   "name": "Морской контейнер 20 футов",
    "svc": [
     "oborudovanie"
    ],
@@ -868,8 +913,8 @@
    "unit": "сутки",
    "meta": "с доставкой · склад",
    "att": [],
-   "rating": 4.5,
-   "orders": 53,
+   "rating": 4.9,
+   "orders": 23,
    "status": "свободен",
    "icon": "<path d=\"M52 8L28 38h15l-6 22 25-32H47z\"/>"
   },
@@ -883,8 +928,8 @@
    "unit": "сутки",
    "meta": "с обслуживанием",
    "att": [],
-   "rating": 4.7,
-   "orders": 64,
+   "rating": 4.9,
+   "orders": 29,
    "status": "свободен",
    "icon": "<path d=\"M52 8L28 38h15l-6 22 25-32H47z\"/>"
   },
@@ -898,8 +943,8 @@
    "unit": "месяц",
    "meta": "с монтажом",
    "att": [],
-   "rating": 4.6,
-   "orders": 67,
+   "rating": 4.8,
+   "orders": 45,
    "status": "свободна",
    "icon": "<path d=\"M52 8L28 38h15l-6 22 25-32H47z\"/>"
   },
@@ -913,8 +958,8 @@
    "unit": "месяц",
    "meta": "с доставкой",
    "att": [],
-   "rating": 4.9,
-   "orders": 23,
+   "rating": 5.0,
+   "orders": 37,
    "status": "свободна",
    "icon": "<path d=\"M52 8L28 38h15l-6 22 25-32H47z\"/>"
   },
@@ -929,7 +974,7 @@
    "meta": "10,2 км · с видеоинспекцией",
    "att": [],
    "rating": 4.9,
-   "orders": 29,
+   "orders": 26,
    "status": "свободен",
    "icon": "<rect x=\"38\" y=\"8\" width=\"30\" height=\"14\" rx=\"2\"/><path d=\"M53 22v24\"/><circle cx=\"53\" cy=\"49\" r=\"3\"/>"
   },
@@ -943,8 +988,8 @@
    "unit": "выезд",
    "meta": "22,0 км · с обсадкой",
    "att": [],
-   "rating": 4.8,
-   "orders": 45,
+   "rating": 4.9,
+   "orders": 31,
    "status": "свободен",
    "icon": "<rect x=\"38\" y=\"8\" width=\"30\" height=\"14\" rx=\"2\"/><path d=\"M53 22v24\"/><circle cx=\"53\" cy=\"49\" r=\"3\"/>"
   },
@@ -958,8 +1003,8 @@
    "unit": "смена",
    "meta": "8,8 км · с автовышкой",
    "att": [],
-   "rating": 5.0,
-   "orders": 37,
+   "rating": 4.8,
+   "orders": 55,
    "status": "свободен",
    "icon": "<rect x=\"38\" y=\"8\" width=\"30\" height=\"14\" rx=\"2\"/><path d=\"M53 22v24\"/><circle cx=\"53\" cy=\"49\" r=\"3\"/>"
   },
@@ -974,7 +1019,7 @@
    "meta": "в пределах города · выездной мастер",
    "att": [],
    "rating": 4.9,
-   "orders": 26,
+   "orders": 16,
    "status": "свободен",
    "icon": "<rect x=\"38\" y=\"8\" width=\"30\" height=\"14\" rx=\"2\"/><path d=\"M53 22v24\"/><circle cx=\"53\" cy=\"49\" r=\"3\"/>"
   }
