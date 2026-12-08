@@ -765,6 +765,28 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 @keyframes wv{50%{transform:scaleY(.5)}}
 .voice .dur{font-size:12px;opacity:.75}
 
+/* ---------- фильтры заявок ---------- */
+.filters{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:22px}
+.f-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.f-row + .f-row{margin-top:12px}
+.f-lbl{font-size:12px;font-weight:750;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;min-width:92px}
+.f-note{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+/* ---------- уведомления MAX ---------- */
+.mx-sys{text-align:center;font-size:11px;color:#9a938c;margin:6px 0 10px}
+.mx-msg{background:#fff;border:1px solid #e9e5e1;border-radius:14px;padding:12px;margin-bottom:10px}
+.mx-msg b{font-size:13px;display:block;margin-bottom:8px}
+.mx-card{background:#f7f5f2;border-radius:10px;padding:10px 11px}
+.mx-h{font-size:13px;font-weight:750;margin-bottom:4px}
+.mx-line{font-size:11.5px;color:#6f6a66;line-height:1.45}
+.mx-price{font-size:15px;font-weight:800;margin-top:7px;color:#141414}
+.mx-old{font-size:11.5px;font-weight:600;color:#a9a29b;text-decoration:line-through;margin-left:6px}
+.mx-btns{display:flex;gap:7px;margin-top:10px}
+.mx-btn{flex:1;border:1px solid #e1dcd6;background:#fff;border-radius:9px;padding:9px 8px;
+  font:inherit;font-size:12px;font-weight:700;color:#141414;cursor:pointer}
+.mx-btn.primary{background:#141414;border-color:#141414;color:#fff}
+.mx-time{font-size:10.5px;color:#a9a29b;text-align:right;margin-top:6px}
+
 /* SPA-обёртка */
 .ts-page[hidden]{display:none}
 </style>
@@ -1146,11 +1168,10 @@ document.getElementById('msg').addEventListener('keydown', function(e){
     <!-- ШАГ 1 -->
     <div id="s1">
       <div class="lbl" style="margin-bottom:8px">Шаг 1 из 3</div>
-      <h1>Вид техники</h1>
+      <h1>Вид услуги</h1>
       <p class="sub">Выберите вид — от него зависят поля, которые спросим дальше.</p>
 
       <div class="field">
-        <label for="typeQ">Техника</label>
         <div class="type-wrap">
           <input class="inp2" id="typeQ" name="ts_machine_type"  style="margin-top:0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
           <div class="suggest" id="sugg" style="display:none"></div>
@@ -1158,11 +1179,7 @@ document.getElementById('msg').addEventListener('keydown', function(e){
         <div style="font-size:12px;color:var(--muted);margin-top:6px">Нет в списке — напишите своими словами, добавим вручную.</div>
       </div>
 
-      <div class="field">
-        <label for="model">Марка</label>
-        <input class="inp2" id="model" name="ts_machine_model" style="margin-top:0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-        <div style="font-size:12px;color:var(--muted);margin-top:6px">Необязательно. Можно не указывать.</div>
-      </div>
+
 
       <button class="btn btn-primary" onclick="go(2)">Дальше</button>
     </div>
@@ -1177,6 +1194,22 @@ document.getElementById('msg').addEventListener('keydown', function(e){
         <label for="spec" id="specLabel">Главный параметр</label>
         <input class="inp2" id="spec" style="margin-top:0">
         <div style="font-size:12px;color:var(--muted);margin-top:6px" id="specHint">Подстроится под технику — ковш, кузов, высота или тонны.</div>
+      </div>
+
+
+
+      <div class="field" id="evacBox" hidden>
+        <label>Что эвакуируете</label>
+        <div style="margin-top:10px">
+          <label class="consent" style="margin:0 0 9px">
+            <input type="checkbox" class="evac-chk" value="легковой">
+            <span>Легковой</span>
+          </label>
+          <label class="consent" style="margin:0">
+            <input type="checkbox" class="evac-chk" value="грузовой">
+            <span>Грузовой</span>
+          </label>
+        </div>
       </div>
 
       <div class="field" id="repairBox" hidden>
@@ -1328,12 +1361,6 @@ document.getElementById('msg').addEventListener('keydown', function(e){
           <label for="price" id="priceLabel">Цена, ₽</label>
           <input class="inp2" id="price" type="number" style="margin-top:0">
         </div>
-        <div class="field" id="minBox">
-          <label for="min">Минимальный заказ</label>
-          <select class="inp2" id="min" style="margin-top:0">
-            <option selected>Смена</option>
-          </select>
-        </div>
       </div>
 
       <div class="field" id="trawlBox" hidden>
@@ -1461,7 +1488,28 @@ var TYPE_MAP = {"Самосвал": ["vyvoz", "syphuchie"], "Экскавато�
  "Фронтальный погрузчик": ["pogruzka", "zemlyanye"], "Мини-погрузчик": ["zemlyanye", "pogruzka"], "Сваебой": ["zemlyanye"], "Буровая установка": ["zemlyanye"], "Мульчер": ["zemlyanye"], "Каток": ["dorozhnye"], "Асфальтоукладчик": ["dorozhnye"], "Грейдер": ["dorozhnye"], "Бетононасос": ["dorozhnye"], "Бетономиксер": ["gruzoperevozki"], "Автовышка": ["podem"], "Автокран": ["podem"], "Автоманипулятор": ["gruzoperevozki", "pogruzka"], "Бункеровоз": ["vyvoz"], "Грузовик": ["gruzoperevozki"], "Фура": ["gruzoperevozki"], "Рефрижератор": ["gruzoperevozki"], "Негабарит": ["gruzoperevozki"], "Такелаж": ["gruzoperevozki"], "Трал": ["perevozka"], "Низкорамник": ["perevozka"], "Ассенизатор": ["kommunal"], "Подметально-уборочная": ["kommunal"], "Поливомоечная": ["kommunal"], "Вывоз снега": ["kommunal"], "Эвакуатор": ["kommunal"], "Дизель-генератор": ["oborudovanie"], "Световая башня": ["oborudovanie"], "Компрессор": ["oborudovanie"], "Сварочный агрегат": ["oborudovanie"], "Мотопомпа": ["oborudovanie"], "Заправка топливом": ["oborudovanie"], "Бытовка": ["oborudovanie"], "Контейнер": ["oborudovanie"], "Биотуалет": ["oborudovanie"], "Строительные леса": ["oborudovanie"], "Опалубка": ["oborudovanie"], "Чистка колодцев": ["spetraboty"], "Бурение скважин": ["spetraboty"], "Спил деревьев": ["spetraboty"], "Ремонт техники": ["spetraboty"]};
 
 var SPEC = [
+  ['мини-погрузчик','Объём ковша',       '0,5 м³'],
   ['самосвал',    'Объём кузова',        '20 м³'],
+  ['мульчер',     'Ширина захвата',      '2 м'],
+  ['асфальтоукладчик','Ширина укладки',  '4 м'],
+  ['негабарит',   'Тоннаж',              '40 т'],
+  ['такелаж',     'Тоннаж',              '20 т'],
+  ['подметальн',  'Ширина уборки',       '2 м'],
+  ['поливомоечн', 'Объём цистерны',      '6 м³'],
+  ['снег',        'Объём кузова',        '10 м³'],
+  ['эвакуатор',   'Грузоподъёмность',    '5 т'],
+  ['световая',    'Мощность',            '4 кВт'],
+  ['сварочн',     'Ток',                 '200 А'],
+  ['мотопомпа',   'Производительность',  '500 л/мин'],
+  ['заправка',    'Объём',               '1000 л'],
+  ['бытовк',      'Размер',              '6 × 2,4 м'],
+  ['контейнер',   'Объём',               '20 футов'],
+  ['биотуалет',   'Количество',          '1'],
+  ['леса',        'Площадь',             '100 м²'],
+  ['опалубк',     'Площадь',             '50 м²'],
+  ['колодц',      'Глубина',             '10 м'],
+  ['скважин',     'Глубина',             '30 м'],
+  ['спил',        'Высота дерева',       '15 м'],
   ['экскаватор',  'Объём ковша',         '1 м³'],
   ['фронтальн',   'Объём ковша',         '2,5 м³'],
   ['погрузчик',   'Объём ковша',         '1 м³'],
@@ -1482,6 +1530,7 @@ var SPEC = [
   ['буров',       'Глубина бурения',     '30 м'],
   ['грейдер',     'Длина отвала',        '3,7 м'],
   ['фура',        'Грузоподъёмность',    '20 т'],
+  ['рефрижератор','Грузоподъёмность',    '20 т'],
   ['грузовик',    'Грузоподъёмность',    '10 т']
 ];
 
@@ -1496,11 +1545,17 @@ var TERMS = [
   [['бетононасос'],
    ['От 3 часов','От 4 часов','От 8 часов'], 'Цена за час или смену, ₽'],
   // машины с экипажем, работающие рейсами
-  [['самосвал','бункеровоз','ассенизатор','трал','низкорамник','фура','грузовик','бетономиксер'],
+  [['самосвал','бункеровоз','ассенизатор','трал','низкорамник','фура','грузовик','бетономиксер','эвакуатор','подметальн','поливомоечн','снег','негабарит','такелаж','рефрижератор'],
    ['Рейс','Смена','Сутки'], 'Цена за рейс или смену, ₽'],
   // небольшая техника и оборудование
-  [['погрузчик','вышк','генератор','компрессор','мотопомпа','бытовк','леса','ремонт'],
+  // силовое оборудование — берут на объект надолго
+  [['генератор','световая','сварочн','мотопомпа','заправка'],
+   ['От месяца','От недели','От 1 дня'], 'Цена за месяц, ₽'],
+  [['погрузчик','вышк','компрессор','ремонт','колодц','скважин','спил','мульчер','асфальтоукладчик'],
    ['От 1 часа','От 3 часов','От 7 часов','От 8 часов'], 'Цена за час, ₽'],
+  // бытовки, леса, контейнеры — берут на срок
+  [['бытовк','контейнер','биотуалет','леса','опалубк'],
+   ['От месяца','От недели','От суток'], 'Цена за месяц, ₽'],
   // всё остальное
   [[], ['Смена','Сутки'], 'Цена за смену, ₽']
 ];
@@ -1519,9 +1574,7 @@ function termsFor(t){
 function updateTerms(){
   var t = (TYPE || typeInput.value || '');
   var r = termsFor(t);
-  var sel = document.getElementById('min');
-  sel.innerHTML = r[1].map(function(o){ return '<option>' + o + '</option>'; }).join('');
-  document.getElementById('priceLabel').textContent = isRepair(t) ? 'Цена, ₽' : r[2];
+  document.getElementById('priceLabel').textContent = 'Цена, ₽';
 }
 
 var UNDER = '';
@@ -1554,6 +1607,22 @@ function syncAtt(t){
   if (!ex){
     document.querySelectorAll('.att-chk').forEach(function(c){ c.checked = false; });
   }
+}
+
+function isEvac(t){
+  return (t || '').toLowerCase().indexOf('эвакуатор') > -1;
+}
+
+function evacList(){
+  var out = [];
+  document.querySelectorAll('.evac-chk').forEach(function(c){ if (c.checked) out.push(c.value); });
+  return out;
+}
+
+function dealList(){
+  var out = [];
+  document.querySelectorAll('.deal-chk').forEach(function(c){ if (c.checked) out.push(c.value); });
+  return out;
 }
 
 function dumpChanged(){}
@@ -1737,39 +1806,44 @@ function specFor(t){
   for (var i = 0; i < SPEC.length; i++){
     if (t.indexOf(SPEC[i][0]) > -1) return SPEC[i];
   }
-  return ['Главный параметр', 'например 20 м³ или 25 т'];
+  return ['', 'Главный параметр', ''];
+
+}
+
+function show(id, on){
+  var el = document.getElementById(id);
+  if (el) el.hidden = !on;
 }
 
 function updateSpec(){
-  var v = (TYPE || typeInput.value || '');
+  var v = (TYPE || (typeInput ? typeInput.value : '') || '');
   var r = specFor(v);
-  document.getElementById('compBox').hidden = !isComp(v);
-  document.getElementById('pumpBox').hidden = !isPump(v);
-  document.getElementById('craneBox').hidden = !isCrane(v);
-  document.getElementById('trailBox').hidden = !isTrail(v);
-  document.getElementById('bodyBox').hidden = !isTruck(v);
-  var rep = isRepair(v);
-  document.getElementById('repairBox').hidden = !rep;
-  document.getElementById('minBox').hidden = rep;
-  if (!rep) { REPAIR = ''; }
+
+  show('compBox', isComp(v));
+  show('pumpBox', isPump(v));
+  show('craneBox', isCrane(v));
+  show('trailBox', isTrail(v));
+  show('bodyBox', isTruck(v));
+  show('repairBox', isRepair(v));
+  show('evacBox', isEvac(v));
+  show('dumpBox', isDump(v));
+  show('underBox', underNeeded(v));
+  show('moveBox', isSlow(v));
+
+  if (!isEvac(v)) document.querySelectorAll('.evac-chk').forEach(function(c){ c.checked = false; });
+  if (!isRepair(v)) { REPAIR = ''; }
   if (!isTruck(v)) BODY = '';
   if (!isTrail(v)) TRAIL_L = 0;
   if (!isCrane(v)) CRANE_H = 0;
-  document.getElementById('dumpBox').hidden = !isDump(v);
-  syncAtt(v);
-  var slow = isSlow(v);
-  document.getElementById('moveBox').hidden = !slow;
-  if (!slow) { MOVE2 = ''; }
-  refreshDelivery();
-  var need = underNeeded(v);
-  document.getElementById('underBox').hidden = !need;
-  if (!need && UNDER) { UNDER = ''; }
-  var deliv = needsDelivery(v);
-  var box = document.getElementById('trawlBox');
-  box.hidden = !deliv;
-  if (deliv) MOVE = 'trawl'; else MOVE = 'self';
-  document.getElementById('specLabel').textContent = r[1];
-  document.getElementById('specHint').textContent = 'Для ' + (v || 'этой техники').toLowerCase() + ' — ' + r[1].toLowerCase() + '.';
+  if (!isSlow(v)) MOVE2 = '';
+
+  try { syncAtt(v); } catch(e){}
+  try { refreshDelivery(); } catch(e){}
+
+  var lbl = document.getElementById('specLabel');
+  if (lbl) lbl.textContent = r[1];
+  var hint = document.getElementById('specHint');
+  if (hint) hint.textContent = 'Для ' + (v || 'этой техники').toLowerCase() + ' — ' + r[1].toLowerCase() + '.';
 }
 var typeInput = document.getElementById('typeQ');
 var box = document.getElementById('sugg');
@@ -1920,10 +1994,10 @@ function go(n){
     document.getElementById(id).hidden = (id !== 's'+n);
   });
   if (n === 4){
-    var model = document.getElementById('model').value.trim();
+    var model = '';
     var spec = document.getElementById('spec').value.trim();
     var price = document.getElementById('price').value.trim() || '0';
-    var min = document.getElementById('min').value;
+    var min = '';
     var t = typeInput.value.trim() || 'Техника';
     var minVal = isRepair(t) ? (REPAIR === 'box' ? 'в боксе' : (REPAIR === 'visit' ? 'с выездом' : '—')) : min;
     var und = (UNDER === 'track') ? 'гусеничный' : (UNDER === 'wheel' ? 'колёсный' : '');
@@ -1944,9 +2018,13 @@ function go(n){
     var bodyStr = (BODY && isTruck(t)) ? BODY : '';
     var at = attList();
     var attStr = at.length ? (at.join(', ')) : '';
+    var evl = evacList();
+    var evacStr = evl.length ? ('эвакуация: ' + evl.join(' и ')) : '';
+    var dls = dealList();
+    var dealStr = dls.length ? dls.join(' и ') : '';
     var dl = dumpList();
     var dumpStr = dl.length ? ('разгрузка ' + dl.join(' и ')) : '';
-    document.getElementById('pvTitle').textContent = [t, und, spec, pumpStr, craneStr, trailStr, bodyStr, dumpStr, attStr, comp, model].filter(Boolean).join(' · ');
+    document.getElementById('pvTitle').textContent = [t, dealStr, und, spec, pumpStr, craneStr, trailStr, bodyStr, evacStr, dumpStr, attStr, comp, model].filter(Boolean).join(' · ');
     document.getElementById('pvMeta').textContent = minVal + ' · радиус ' + document.getElementById('radius').value + ' км · оператор, топливо, ' +
       (MOVE === 'trawl' ? ('перевозка, ' + dir) : 'подача') ;
     document.getElementById('pvPrice').textContent = (price === '0' ? 'цена не указана' : Number(price).toLocaleString('ru-RU') + ' ₽');
@@ -3226,6 +3304,7 @@ document.querySelectorAll('.region-chip').forEach(function(c){
 
 
 
+
 <script>
 (function(){
   var inp = document.getElementById('svcSearch');
@@ -3806,6 +3885,126 @@ function setState(btn, mode){
 <script src="phone.js"></script>
 <script src="auth.js"></script>
 <script src="cities.js"></script>
+
+</div>
+<div class="ts-page" id="p-max" hidden>
+
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#index" style="text-decoration:none">
+      <span class="mark"><img src="data:image/png;base64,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" alt=""></span>ТехСмена
+    </a>
+    <div class="spacer"></div>
+    <a class="btn btn-ghost" href="#index">На сайт</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" style="padding-top:34px">
+    <h1 style="font-size:clamp(24px,3.4vw,34px)">Уведомления в MAX</h1>
+    <p class="lead" style="margin-top:12px;max-width:62ch">Заявка приходит туда, где человек и так общается. Не нужно ставить приложение — MAX уже стоит.</p>
+  </div>
+
+  <div class="wrap apps">
+
+    <!-- ИСПОЛНИТЕЛЮ: новая заявка -->
+    <div class="device">
+      <div class="scr">
+        <div class="sbar"><span>9:41</span><span>▮▮▮ 📶</span></div>
+        <div class="abar"><h4>ТехСмена</h4><span class="r">бот</span></div>
+        <div class="body">
+          <div class="mx-sys">Сегодня</div>
+
+          <div class="mx-msg">
+            <b>Новая заявка в 3 км от вас</b>
+            <div class="mx-card">
+              <div class="mx-h">Самосвал 20 м³ · вывоз грунта</div>
+              <div class="mx-line">5 декабря, 8:00 · Строгино</div>
+              <div class="mx-line">3 рейса · ОССиГ оформлен</div>
+              <div class="mx-price">2 500 ₽/час</div>
+            </div>
+            <div class="mx-btns">
+              <button class="mx-btn primary">Взять</button>
+              <button class="mx-btn">Предложить цену</button>
+            </div>
+            <div class="mx-time">9:41</div>
+          </div>
+
+          <div class="mx-msg">
+            <b>Напоминание</b>
+            <div class="mx-card">
+              <div class="mx-h">Заказ №1042 · завтра в 8:00</div>
+              <div class="mx-line">Строгино, Таллинская 12</div>
+              <div class="mx-line">Клиент: Дмитрий · +7 999 …</div>
+            </div>
+            <div class="mx-btns">
+              <button class="mx-btn">Открыть заказ</button>
+              <button class="mx-btn">Позвонить</button>
+            </div>
+            <div class="mx-time">вчера</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ЗАКАЗЧИКУ: исполнитель назвал цену -->
+    <div class="device">
+      <div class="scr">
+        <div class="sbar"><span>9:41</span><span>▮▮▮ 📶</span></div>
+        <div class="abar"><h4>ТехСмена</h4><span class="r">бот</span></div>
+        <div class="body">
+          <div class="mx-sys">Сегодня</div>
+
+          <div class="mx-msg">
+            <b>На вашу заявку откликнулись</b>
+            <div class="mx-card">
+              <div class="mx-h">Иван Петров · ★ 4,9</div>
+              <div class="mx-line">Самосвал 20 м³, 127 заказов</div>
+              <div class="mx-line">Подача за 2 часа</div>
+              <div class="mx-price">17 500 ₽ <span class="mx-old">19 500 ₽</span></div>
+            </div>
+            <div class="mx-btns">
+              <button class="mx-btn primary">Выбрать</button>
+              <button class="mx-btn">Ответить</button>
+            </div>
+            <div class="mx-time">9:41</div>
+          </div>
+
+          <div class="mx-msg">
+            <b>Заявка снята</b>
+            <div class="mx-card">
+              <div class="mx-h">Никто не взял до срока</div>
+              <div class="mx-line">Заявка на 5 декабря, 8:00 закрыта.</div>
+              <div class="mx-line">Создать новую?</div>
+            </div>
+            <div class="mx-btns">
+              <button class="mx-btn primary">Создать заново</button>
+            </div>
+            <div class="mx-time">10:05</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer style="margin-top:40px">
+  <div class="wrap foot">
+    <div>
+      <div class="logo" style="font-size:16px;margin-bottom:10px">
+        <span class="mark"><img src="data:image/png;base64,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" alt=""></span>ТехСмена
+      </div>
+      <div>Работаем по всей России</div>
+    </div>
+    <div style="display:flex;gap:28px;flex-wrap:wrap">
+      <a href="#index">Сайт</a>
+      <a href="#zayavki">Заявки</a>
+    </div>
+  </div>
+</footer>
+
 
 </div>
 <div class="ts-page" id="p-usluga-dorozhnye" hidden>
@@ -6832,8 +7031,18 @@ document.addEventListener('keydown', function(e){
       </div>
 
       <div class="field">
-        <label for="date">На какой день</label>
-        <input class="inp2" id="date" type="date" style="margin-top:0">
+        <label for="date">Когда нужно</label>
+        <div class="row2">
+          <div>
+            <input class="inp2" id="date" type="date" style="margin-top:0">
+          </div>
+          <div>
+            <input class="inp2" id="time" type="time" style="margin-top:0">
+          </div>
+        </div>
+        <div style="font-size:12px;color:#8a5a2b;background:#fdf4ea;border-radius:8px;padding:9px 11px;margin-top:8px">
+          Если к этому времени никто не возьмёт заявку — она снимется автоматически. Никто не позвонит «постфактум».
+        </div>
       </div>
 
       <div class="field">
@@ -6927,7 +7136,8 @@ function send(){
 
   var parts = [];
   parts.push('Техника: ' + what);
-  if (date) parts.push('Дата: ' + date);
+  var time = document.getElementById('time').value;
+  if (date) parts.push('Когда: ' + date + (time ? ' в ' + time : ''));
   if (addr) parts.push('Адрес: ' + addr);
   if (window.__reqPoint) parts.push('Точка на карте: указана');
   var durOn = document.querySelector('#dur button.on');
@@ -7225,16 +7435,40 @@ setState(2, null);
 
       <!-- ИСПОЛНИТЕЛЬ -->
       <div id="exec">
-        <div class="sec-head" style="margin-bottom:22px">
+        <div class="sec-head" style="margin-bottom:18px">
           <h2>Открытые заявки</h2>
-          <p>Сначала взял — тот и работает. Заявка исчезает из списка, как только её приняли.</p>
+          <p>Сначала взял — тот и работает. Заявка исчезает, как только её приняли или когда прошёл срок исполнения.</p>
         </div>
 
-        <div class="req">
+        <div class="filters">
+          <div class="f-row">
+            <span class="f-lbl">Город</span>
+            <button class="city-btn">Москва <i>▾</i></button>
+            <select class="inp2" id="radius" style="max-width:190px;margin:0" onchange="filterReq()">
+              <option value="10">в радиусе 10 км</option>
+              <option value="30" selected>в радиусе 30 км</option>
+              <option value="60">в радиусе 60 км</option>
+              <option value="999">по всей области</option>
+            </select>
+          </div>
+          <div class="f-row" id="catRow">
+            <span class="f-lbl">Категория</span>
+            <button class="chip on" data-cat="all" onclick="setCat(this)">Все</button>
+            <button class="chip" data-cat="vyvoz" onclick="setCat(this)">Вывоз</button>
+            <button class="chip" data-cat="zemlyanye" onclick="setCat(this)">Земляные</button>
+            <button class="chip" data-cat="pogruzka" onclick="setCat(this)">Погрузка</button>
+            <button class="chip" data-cat="podem" onclick="setCat(this)">Подъём</button>
+            <button class="chip" data-cat="kommunal" onclick="setCat(this)">Коммунальные</button>
+          </div>
+          <div class="f-note" id="fNote">Показываем заявки в радиусе 30 км от вашей базы.</div>
+        </div>
+
+        <div class="req" data-cat="vyvoz" data-dist="3">
           <div>
             <h3>Самосвал 20 м³ · вывоз грунта</h3>
             <div class="meta">5 декабря, 8:00 · Строгино · 3 рейса · ОССиГ оформлен</div>
             <div class="deadline" data-hours="6"></div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:4px">после срока заявка снимается автоматически</div>
             <div class="cmt">Узкий подъезд, во двор не заезжать — газон. Пропуск на машину оформим сами.</div>
           </div>
           <div class="right">
@@ -7245,7 +7479,7 @@ setState(2, null);
           </div>
         </div>
 
-        <div class="req">
+        <div class="req" data-cat="zemlyanye" data-dist="8">
           <div>
             <h3>Экскаватор-погрузчик · копка траншеи</h3>
             <div class="meta">6 декабря · Химки · одна смена · подъезд свободный</div>
@@ -7257,7 +7491,7 @@ setState(2, null);
           </div>
         </div>
 
-        <div class="req" style="border-style:dashed;background:#fbfaf8">
+        <div class="req" data-cat="podem" data-dist="12" style="border-style:dashed;background:#fbfaf8">
           <div>
             <h3>Автовышка 18 м · монтаж вывески</h3>
             <div class="meta">4 декабря, 10:00 · ЦАО · 4 часа · пропуск в центр есть</div>
@@ -7269,7 +7503,7 @@ setState(2, null);
           </div>
         </div>
 
-        <div class="req">
+        <div class="req" data-cat="vyvoz" data-dist="24">
           <div>
             <h3>Бункеровоз 8 м³ · вывоз мусора</h3>
             <div class="meta">7 декабря · Балашиха · один рейс · стройка, 3-й этаж</div>
@@ -7280,7 +7514,7 @@ setState(2, null);
           </div>
         </div>
 
-        <div class="req">
+        <div class="req" data-cat="kommunal" data-dist="41">
           <div>
             <h3>Ассенизатор · откачка септика</h3>
             <div class="meta">9 декабря · Одинцово · дача, 4 м³</div>
@@ -7520,9 +7754,39 @@ document.querySelectorAll('.tab').forEach(function(t){
   });
 });
 </script>
+
+<script>
+var CUR_CAT = 'all';
+
+function setCat(btn){
+  document.querySelectorAll('#catRow .chip').forEach(function(c){ c.classList.remove('on'); });
+  btn.classList.add('on');
+  CUR_CAT = btn.getAttribute('data-cat');
+  filterReq();
+}
+
+function filterReq(){
+  var rad = Number(document.getElementById('radius').value);
+  var shown = 0, total = 0;
+  document.querySelectorAll('.req').forEach(function(c){
+    var cat = c.getAttribute('data-cat') || '';
+    var dist = Number(c.getAttribute('data-dist') || 0);
+    var ok = (CUR_CAT === 'all' || cat === CUR_CAT) && dist <= rad;
+    c.style.display = ok ? '' : 'none';
+    total++;
+    if (ok) shown++;
+  });
+  var note = document.getElementById('fNote');
+  var catName = (CUR_CAT === 'all') ? 'все категории' : document.querySelector('#catRow .chip.on').textContent.trim().toLowerCase();
+  note.textContent = 'Показываем ' + shown + ' из ' + total + ' заявок · ' + catName + ' · в радиусе ' + (rad === 999 ? 'всей области' : rad + ' км') + ' от вашей базы.';
+  if (shown === 0) note.innerHTML = 'В этом радиусе подходящих заявок пока нет — загляните позже или <a href="#zapros">оставьте свою</a>.';
+}
+</script>
+
 <script src="phone.js"></script>
 <script src="auth.js"></script>
 <script src="cities.js"></script>
+<script>try{ filterReq(); }catch(e){}</script>
 
 </div>
 <script>

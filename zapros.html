@@ -36,8 +36,18 @@
       </div>
 
       <div class="field">
-        <label for="date">На какой день</label>
-        <input class="inp2" id="date" type="date" style="margin-top:0">
+        <label for="date">Когда нужно</label>
+        <div class="row2">
+          <div>
+            <input class="inp2" id="date" type="date" style="margin-top:0">
+          </div>
+          <div>
+            <input class="inp2" id="time" type="time" style="margin-top:0">
+          </div>
+        </div>
+        <div style="font-size:12px;color:#8a5a2b;background:#fdf4ea;border-radius:8px;padding:9px 11px;margin-top:8px">
+          Если к этому времени никто не возьмёт заявку — она снимется автоматически. Никто не позвонит «постфактум».
+        </div>
       </div>
 
       <div class="field">
@@ -131,7 +141,8 @@ function send(){
 
   var parts = [];
   parts.push('Техника: ' + what);
-  if (date) parts.push('Дата: ' + date);
+  var time = document.getElementById('time').value;
+  if (date) parts.push('Когда: ' + date + (time ? ' в ' + time : ''));
   if (addr) parts.push('Адрес: ' + addr);
   if (window.__reqPoint) parts.push('Точка на карте: указана');
   var durOn = document.querySelector('#dur button.on');

@@ -757,3 +757,25 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .voice .wave i:nth-child(5){height:6px;animation-delay:.4s}
 @keyframes wv{50%{transform:scaleY(.5)}}
 .voice .dur{font-size:12px;opacity:.75}
+
+/* ---------- фильтры заявок ---------- */
+.filters{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:22px}
+.f-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.f-row + .f-row{margin-top:12px}
+.f-lbl{font-size:12px;font-weight:750;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;min-width:92px}
+.f-note{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+/* ---------- уведомления MAX ---------- */
+.mx-sys{text-align:center;font-size:11px;color:#9a938c;margin:6px 0 10px}
+.mx-msg{background:#fff;border:1px solid #e9e5e1;border-radius:14px;padding:12px;margin-bottom:10px}
+.mx-msg b{font-size:13px;display:block;margin-bottom:8px}
+.mx-card{background:#f7f5f2;border-radius:10px;padding:10px 11px}
+.mx-h{font-size:13px;font-weight:750;margin-bottom:4px}
+.mx-line{font-size:11.5px;color:#6f6a66;line-height:1.45}
+.mx-price{font-size:15px;font-weight:800;margin-top:7px;color:#141414}
+.mx-old{font-size:11.5px;font-weight:600;color:#a9a29b;text-decoration:line-through;margin-left:6px}
+.mx-btns{display:flex;gap:7px;margin-top:10px}
+.mx-btn{flex:1;border:1px solid #e1dcd6;background:#fff;border-radius:9px;padding:9px 8px;
+  font:inherit;font-size:12px;font-weight:700;color:#141414;cursor:pointer}
+.mx-btn.primary{background:#141414;border-color:#141414;color:#fff}
+.mx-time{font-size:10.5px;color:#a9a29b;text-align:right;margin-top:6px}

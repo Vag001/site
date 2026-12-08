@@ -24,11 +24,10 @@
     <!-- ШАГ 1 -->
     <div id="s1">
       <div class="lbl" style="margin-bottom:8px">Шаг 1 из 3</div>
-      <h1>Вид техники</h1>
+      <h1>Вид услуги</h1>
       <p class="sub">Выберите вид — от него зависят поля, которые спросим дальше.</p>
 
       <div class="field">
-        <label for="typeQ">Техника</label>
         <div class="type-wrap">
           <input class="inp2" id="typeQ" name="ts_machine_type"  style="margin-top:0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
           <div class="suggest" id="sugg" style="display:none"></div>
@@ -36,11 +35,7 @@
         <div style="font-size:12px;color:var(--muted);margin-top:6px">Нет в списке — напишите своими словами, добавим вручную.</div>
       </div>
 
-      <div class="field">
-        <label for="model">Марка</label>
-        <input class="inp2" id="model" name="ts_machine_model" style="margin-top:0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-        <div style="font-size:12px;color:var(--muted);margin-top:6px">Необязательно. Можно не указывать.</div>
-      </div>
+
 
       <button class="btn btn-primary" onclick="go(2)">Дальше</button>
     </div>
@@ -55,6 +50,22 @@
         <label for="spec" id="specLabel">Главный параметр</label>
         <input class="inp2" id="spec" style="margin-top:0">
         <div style="font-size:12px;color:var(--muted);margin-top:6px" id="specHint">Подстроится под технику — ковш, кузов, высота или тонны.</div>
+      </div>
+
+
+
+      <div class="field" id="evacBox" hidden>
+        <label>Что эвакуируете</label>
+        <div style="margin-top:10px">
+          <label class="consent" style="margin:0 0 9px">
+            <input type="checkbox" class="evac-chk" value="легковой">
+            <span>Легковой</span>
+          </label>
+          <label class="consent" style="margin:0">
+            <input type="checkbox" class="evac-chk" value="грузовой">
+            <span>Грузовой</span>
+          </label>
+        </div>
       </div>
 
       <div class="field" id="repairBox" hidden>
@@ -206,12 +217,6 @@
           <label for="price" id="priceLabel">Цена, ₽</label>
           <input class="inp2" id="price" type="number" style="margin-top:0">
         </div>
-        <div class="field" id="minBox">
-          <label for="min">Минимальный заказ</label>
-          <select class="inp2" id="min" style="margin-top:0">
-            <option selected>Смена</option>
-          </select>
-        </div>
       </div>
 
       <div class="field" id="trawlBox" hidden>
@@ -339,7 +344,28 @@ var TYPE_MAP = {"Самосвал": ["vyvoz", "syphuchie"], "Экскавато�
  "Фронтальный погрузчик": ["pogruzka", "zemlyanye"], "Мини-погрузчик": ["zemlyanye", "pogruzka"], "Сваебой": ["zemlyanye"], "Буровая установка": ["zemlyanye"], "Мульчер": ["zemlyanye"], "Каток": ["dorozhnye"], "Асфальтоукладчик": ["dorozhnye"], "Грейдер": ["dorozhnye"], "Бетононасос": ["dorozhnye"], "Бетономиксер": ["gruzoperevozki"], "Автовышка": ["podem"], "Автокран": ["podem"], "Автоманипулятор": ["gruzoperevozki", "pogruzka"], "Бункеровоз": ["vyvoz"], "Грузовик": ["gruzoperevozki"], "Фура": ["gruzoperevozki"], "Рефрижератор": ["gruzoperevozki"], "Негабарит": ["gruzoperevozki"], "Такелаж": ["gruzoperevozki"], "Трал": ["perevozka"], "Низкорамник": ["perevozka"], "Ассенизатор": ["kommunal"], "Подметально-уборочная": ["kommunal"], "Поливомоечная": ["kommunal"], "Вывоз снега": ["kommunal"], "Эвакуатор": ["kommunal"], "Дизель-генератор": ["oborudovanie"], "Световая башня": ["oborudovanie"], "Компрессор": ["oborudovanie"], "Сварочный агрегат": ["oborudovanie"], "Мотопомпа": ["oborudovanie"], "Заправка топливом": ["oborudovanie"], "Бытовка": ["oborudovanie"], "Контейнер": ["oborudovanie"], "Биотуалет": ["oborudovanie"], "Строительные леса": ["oborudovanie"], "Опалубка": ["oborudovanie"], "Чистка колодцев": ["spetraboty"], "Бурение скважин": ["spetraboty"], "Спил деревьев": ["spetraboty"], "Ремонт техники": ["spetraboty"]};
 
 var SPEC = [
+  ['мини-погрузчик','Объём ковша',       '0,5 м³'],
   ['самосвал',    'Объём кузова',        '20 м³'],
+  ['мульчер',     'Ширина захвата',      '2 м'],
+  ['асфальтоукладчик','Ширина укладки',  '4 м'],
+  ['негабарит',   'Тоннаж',              '40 т'],
+  ['такелаж',     'Тоннаж',              '20 т'],
+  ['подметальн',  'Ширина уборки',       '2 м'],
+  ['поливомоечн', 'Объём цистерны',      '6 м³'],
+  ['снег',        'Объём кузова',        '10 м³'],
+  ['эвакуатор',   'Грузоподъёмность',    '5 т'],
+  ['световая',    'Мощность',            '4 кВт'],
+  ['сварочн',     'Ток',                 '200 А'],
+  ['мотопомпа',   'Производительность',  '500 л/мин'],
+  ['заправка',    'Объём',               '1000 л'],
+  ['бытовк',      'Размер',              '6 × 2,4 м'],
+  ['контейнер',   'Объём',               '20 футов'],
+  ['биотуалет',   'Количество',          '1'],
+  ['леса',        'Площадь',             '100 м²'],
+  ['опалубк',     'Площадь',             '50 м²'],
+  ['колодц',      'Глубина',             '10 м'],
+  ['скважин',     'Глубина',             '30 м'],
+  ['спил',        'Высота дерева',       '15 м'],
   ['экскаватор',  'Объём ковша',         '1 м³'],
   ['фронтальн',   'Объём ковша',         '2,5 м³'],
   ['погрузчик',   'Объём ковша',         '1 м³'],
@@ -360,6 +386,7 @@ var SPEC = [
   ['буров',       'Глубина бурения',     '30 м'],
   ['грейдер',     'Длина отвала',        '3,7 м'],
   ['фура',        'Грузоподъёмность',    '20 т'],
+  ['рефрижератор','Грузоподъёмность',    '20 т'],
   ['грузовик',    'Грузоподъёмность',    '10 т']
 ];
 
@@ -374,11 +401,17 @@ var TERMS = [
   [['бетононасос'],
    ['От 3 часов','От 4 часов','От 8 часов'], 'Цена за час или смену, ₽'],
   // машины с экипажем, работающие рейсами
-  [['самосвал','бункеровоз','ассенизатор','трал','низкорамник','фура','грузовик','бетономиксер'],
+  [['самосвал','бункеровоз','ассенизатор','трал','низкорамник','фура','грузовик','бетономиксер','эвакуатор','подметальн','поливомоечн','снег','негабарит','такелаж','рефрижератор'],
    ['Рейс','Смена','Сутки'], 'Цена за рейс или смену, ₽'],
   // небольшая техника и оборудование
-  [['погрузчик','вышк','генератор','компрессор','мотопомпа','бытовк','леса','ремонт'],
+  // силовое оборудование — берут на объект надолго
+  [['генератор','световая','сварочн','мотопомпа','заправка'],
+   ['От месяца','От недели','От 1 дня'], 'Цена за месяц, ₽'],
+  [['погрузчик','вышк','компрессор','ремонт','колодц','скважин','спил','мульчер','асфальтоукладчик'],
    ['От 1 часа','От 3 часов','От 7 часов','От 8 часов'], 'Цена за час, ₽'],
+  // бытовки, леса, контейнеры — берут на срок
+  [['бытовк','контейнер','биотуалет','леса','опалубк'],
+   ['От месяца','От недели','От суток'], 'Цена за месяц, ₽'],
   // всё остальное
   [[], ['Смена','Сутки'], 'Цена за смену, ₽']
 ];
@@ -397,9 +430,7 @@ function termsFor(t){
 function updateTerms(){
   var t = (TYPE || typeInput.value || '');
   var r = termsFor(t);
-  var sel = document.getElementById('min');
-  sel.innerHTML = r[1].map(function(o){ return '<option>' + o + '</option>'; }).join('');
-  document.getElementById('priceLabel').textContent = isRepair(t) ? 'Цена, ₽' : r[2];
+  document.getElementById('priceLabel').textContent = 'Цена, ₽';
 }
 
 var UNDER = '';
@@ -432,6 +463,22 @@ function syncAtt(t){
   if (!ex){
     document.querySelectorAll('.att-chk').forEach(function(c){ c.checked = false; });
   }
+}
+
+function isEvac(t){
+  return (t || '').toLowerCase().indexOf('эвакуатор') > -1;
+}
+
+function evacList(){
+  var out = [];
+  document.querySelectorAll('.evac-chk').forEach(function(c){ if (c.checked) out.push(c.value); });
+  return out;
+}
+
+function dealList(){
+  var out = [];
+  document.querySelectorAll('.deal-chk').forEach(function(c){ if (c.checked) out.push(c.value); });
+  return out;
 }
 
 function dumpChanged(){}
@@ -615,39 +662,44 @@ function specFor(t){
   for (var i = 0; i < SPEC.length; i++){
     if (t.indexOf(SPEC[i][0]) > -1) return SPEC[i];
   }
-  return ['Главный параметр', 'например 20 м³ или 25 т'];
+  return ['', 'Главный параметр', ''];
+
+}
+
+function show(id, on){
+  var el = document.getElementById(id);
+  if (el) el.hidden = !on;
 }
 
 function updateSpec(){
-  var v = (TYPE || typeInput.value || '');
+  var v = (TYPE || (typeInput ? typeInput.value : '') || '');
   var r = specFor(v);
-  document.getElementById('compBox').hidden = !isComp(v);
-  document.getElementById('pumpBox').hidden = !isPump(v);
-  document.getElementById('craneBox').hidden = !isCrane(v);
-  document.getElementById('trailBox').hidden = !isTrail(v);
-  document.getElementById('bodyBox').hidden = !isTruck(v);
-  var rep = isRepair(v);
-  document.getElementById('repairBox').hidden = !rep;
-  document.getElementById('minBox').hidden = rep;
-  if (!rep) { REPAIR = ''; }
+
+  show('compBox', isComp(v));
+  show('pumpBox', isPump(v));
+  show('craneBox', isCrane(v));
+  show('trailBox', isTrail(v));
+  show('bodyBox', isTruck(v));
+  show('repairBox', isRepair(v));
+  show('evacBox', isEvac(v));
+  show('dumpBox', isDump(v));
+  show('underBox', underNeeded(v));
+  show('moveBox', isSlow(v));
+
+  if (!isEvac(v)) document.querySelectorAll('.evac-chk').forEach(function(c){ c.checked = false; });
+  if (!isRepair(v)) { REPAIR = ''; }
   if (!isTruck(v)) BODY = '';
   if (!isTrail(v)) TRAIL_L = 0;
   if (!isCrane(v)) CRANE_H = 0;
-  document.getElementById('dumpBox').hidden = !isDump(v);
-  syncAtt(v);
-  var slow = isSlow(v);
-  document.getElementById('moveBox').hidden = !slow;
-  if (!slow) { MOVE2 = ''; }
-  refreshDelivery();
-  var need = underNeeded(v);
-  document.getElementById('underBox').hidden = !need;
-  if (!need && UNDER) { UNDER = ''; }
-  var deliv = needsDelivery(v);
-  var box = document.getElementById('trawlBox');
-  box.hidden = !deliv;
-  if (deliv) MOVE = 'trawl'; else MOVE = 'self';
-  document.getElementById('specLabel').textContent = r[1];
-  document.getElementById('specHint').textContent = 'Для ' + (v || 'этой техники').toLowerCase() + ' — ' + r[1].toLowerCase() + '.';
+  if (!isSlow(v)) MOVE2 = '';
+
+  try { syncAtt(v); } catch(e){}
+  try { refreshDelivery(); } catch(e){}
+
+  var lbl = document.getElementById('specLabel');
+  if (lbl) lbl.textContent = r[1];
+  var hint = document.getElementById('specHint');
+  if (hint) hint.textContent = 'Для ' + (v || 'этой техники').toLowerCase() + ' — ' + r[1].toLowerCase() + '.';
 }
 var typeInput = document.getElementById('typeQ');
 var box = document.getElementById('sugg');
@@ -798,10 +850,10 @@ function go(n){
     document.getElementById(id).hidden = (id !== 's'+n);
   });
   if (n === 4){
-    var model = document.getElementById('model').value.trim();
+    var model = '';
     var spec = document.getElementById('spec').value.trim();
     var price = document.getElementById('price').value.trim() || '0';
-    var min = document.getElementById('min').value;
+    var min = '';
     var t = typeInput.value.trim() || 'Техника';
     var minVal = isRepair(t) ? (REPAIR === 'box' ? 'в боксе' : (REPAIR === 'visit' ? 'с выездом' : '—')) : min;
     var und = (UNDER === 'track') ? 'гусеничный' : (UNDER === 'wheel' ? 'колёсный' : '');
@@ -822,9 +874,13 @@ function go(n){
     var bodyStr = (BODY && isTruck(t)) ? BODY : '';
     var at = attList();
     var attStr = at.length ? (at.join(', ')) : '';
+    var evl = evacList();
+    var evacStr = evl.length ? ('эвакуация: ' + evl.join(' и ')) : '';
+    var dls = dealList();
+    var dealStr = dls.length ? dls.join(' и ') : '';
     var dl = dumpList();
     var dumpStr = dl.length ? ('разгрузка ' + dl.join(' и ')) : '';
-    document.getElementById('pvTitle').textContent = [t, und, spec, pumpStr, craneStr, trailStr, bodyStr, dumpStr, attStr, comp, model].filter(Boolean).join(' · ');
+    document.getElementById('pvTitle').textContent = [t, dealStr, und, spec, pumpStr, craneStr, trailStr, bodyStr, evacStr, dumpStr, attStr, comp, model].filter(Boolean).join(' · ');
     document.getElementById('pvMeta').textContent = minVal + ' · радиус ' + document.getElementById('radius').value + ' км · оператор, топливо, ' +
       (MOVE === 'trawl' ? ('перевозка, ' + dir) : 'подача') ;
     document.getElementById('pvPrice').textContent = (price === '0' ? 'цена не указана' : Number(price).toLocaleString('ru-RU') + ' ₽');

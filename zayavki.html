@@ -44,16 +44,40 @@
 
       <!-- ИСПОЛНИТЕЛЬ -->
       <div id="exec">
-        <div class="sec-head" style="margin-bottom:22px">
+        <div class="sec-head" style="margin-bottom:18px">
           <h2>Открытые заявки</h2>
-          <p>Сначала взял — тот и работает. Заявка исчезает из списка, как только её приняли.</p>
+          <p>Сначала взял — тот и работает. Заявка исчезает, как только её приняли или когда прошёл срок исполнения.</p>
         </div>
 
-        <div class="req">
+        <div class="filters">
+          <div class="f-row">
+            <span class="f-lbl">Город</span>
+            <button class="city-btn">Москва <i>▾</i></button>
+            <select class="inp2" id="radius" style="max-width:190px;margin:0" onchange="filterReq()">
+              <option value="10">в радиусе 10 км</option>
+              <option value="30" selected>в радиусе 30 км</option>
+              <option value="60">в радиусе 60 км</option>
+              <option value="999">по всей области</option>
+            </select>
+          </div>
+          <div class="f-row" id="catRow">
+            <span class="f-lbl">Категория</span>
+            <button class="chip on" data-cat="all" onclick="setCat(this)">Все</button>
+            <button class="chip" data-cat="vyvoz" onclick="setCat(this)">Вывоз</button>
+            <button class="chip" data-cat="zemlyanye" onclick="setCat(this)">Земляные</button>
+            <button class="chip" data-cat="pogruzka" onclick="setCat(this)">Погрузка</button>
+            <button class="chip" data-cat="podem" onclick="setCat(this)">Подъём</button>
+            <button class="chip" data-cat="kommunal" onclick="setCat(this)">Коммунальные</button>
+          </div>
+          <div class="f-note" id="fNote">Показываем заявки в радиусе 30 км от вашей базы.</div>
+        </div>
+
+        <div class="req" data-cat="vyvoz" data-dist="3">
           <div>
             <h3>Самосвал 20 м³ · вывоз грунта</h3>
             <div class="meta">5 декабря, 8:00 · Строгино · 3 рейса · ОССиГ оформлен</div>
             <div class="deadline" data-hours="6"></div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:4px">после срока заявка снимается автоматически</div>
             <div class="cmt">Узкий подъезд, во двор не заезжать — газон. Пропуск на машину оформим сами.</div>
           </div>
           <div class="right">
@@ -64,7 +88,7 @@
           </div>
         </div>
 
-        <div class="req">
+        <div class="req" data-cat="zemlyanye" data-dist="8">
           <div>
             <h3>Экскаватор-погрузчик · копка траншеи</h3>
             <div class="meta">6 декабря · Химки · одна смена · подъезд свободный</div>
@@ -76,7 +100,7 @@
           </div>
         </div>
 
-        <div class="req" style="border-style:dashed;background:#fbfaf8">
+        <div class="req" data-cat="podem" data-dist="12" style="border-style:dashed;background:#fbfaf8">
           <div>
             <h3>Автовышка 18 м · монтаж вывески</h3>
             <div class="meta">4 декабря, 10:00 · ЦАО · 4 часа · пропуск в центр есть</div>
@@ -88,7 +112,7 @@
           </div>
         </div>
 
-        <div class="req">
+        <div class="req" data-cat="vyvoz" data-dist="24">
           <div>
             <h3>Бункеровоз 8 м³ · вывоз мусора</h3>
             <div class="meta">7 декабря · Балашиха · один рейс · стройка, 3-й этаж</div>
@@ -99,7 +123,7 @@
           </div>
         </div>
 
-        <div class="req">
+        <div class="req" data-cat="kommunal" data-dist="41">
           <div>
             <h3>Ассенизатор · откачка септика</h3>
             <div class="meta">9 декабря · Одинцово · дача, 4 м³</div>
@@ -339,8 +363,38 @@ document.querySelectorAll('.tab').forEach(function(t){
   });
 });
 </script>
+
+<script>
+var CUR_CAT = 'all';
+
+function setCat(btn){
+  document.querySelectorAll('#catRow .chip').forEach(function(c){ c.classList.remove('on'); });
+  btn.classList.add('on');
+  CUR_CAT = btn.getAttribute('data-cat');
+  filterReq();
+}
+
+function filterReq(){
+  var rad = Number(document.getElementById('radius').value);
+  var shown = 0, total = 0;
+  document.querySelectorAll('.req').forEach(function(c){
+    var cat = c.getAttribute('data-cat') || '';
+    var dist = Number(c.getAttribute('data-dist') || 0);
+    var ok = (CUR_CAT === 'all' || cat === CUR_CAT) && dist <= rad;
+    c.style.display = ok ? '' : 'none';
+    total++;
+    if (ok) shown++;
+  });
+  var note = document.getElementById('fNote');
+  var catName = (CUR_CAT === 'all') ? 'все категории' : document.querySelector('#catRow .chip.on').textContent.trim().toLowerCase();
+  note.textContent = 'Показываем ' + shown + ' из ' + total + ' заявок · ' + catName + ' · в радиусе ' + (rad === 999 ? 'всей области' : rad + ' км') + ' от вашей базы.';
+  if (shown === 0) note.innerHTML = 'В этом радиусе подходящих заявок пока нет — загляните позже или <a href="zapros.html">оставьте свою</a>.';
+}
+</script>
+
 <script src="phone.js"></script>
 <script src="auth.js"></script>
 <script src="cities.js"></script>
+<script>try{ filterReq(); }catch(e){}</script>
 </body>
 </html>
