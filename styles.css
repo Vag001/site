@@ -22,7 +22,7 @@
     position:sticky;top:0;z-index:50;background:rgba(250,249,247,.9);
     backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);
   }
-  .bar{display:flex;align-items:center;gap:16px;height:64px}
+  .bar{display:flex;align-items:center;gap:16px;height:100px}
   .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}
   .logo .mark{width:34px;height:34px;border-radius:10px;background:#141414;display:grid;place-items:center}
   .spacer{flex:1}
@@ -779,3 +779,43 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   font:inherit;font-size:12px;font-weight:700;color:#141414;cursor:pointer}
 .mx-btn.primary{background:#141414;border-color:#141414;color:#fff}
 .mx-time{font-size:10.5px;color:#a9a29b;text-align:right;margin-top:6px}
+
+/* ---------- отклики на заявку ---------- */
+.offers{display:flex;flex-direction:column;gap:12px}
+.offer{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.offer.best{border-color:#FF6B00;box-shadow:0 14px 34px -26px rgba(255,107,0,.7)}
+.of-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.of-who{display:flex;gap:12px;align-items:center}
+.of-who .av{width:42px;height:42px;border-radius:50%;background:#f1efec;display:grid;place-items:center;
+  font-weight:800;color:#6f6a66;flex:0 0 42px}
+.of-name{font-size:15px;font-weight:750}
+.of-badge{font-size:10.5px;font-weight:750;color:#B35400;background:#fff3ea;border-radius:999px;padding:3px 8px;margin-left:6px}
+.of-meta{font-size:12.5px;color:var(--muted);margin-top:2px}
+.of-price{font-size:19px;font-weight:800;white-space:nowrap}
+.of-note{font-size:13px;color:#4a4540;margin-top:10px;line-height:1.45;background:#faf8f6;border-radius:10px;padding:9px 11px}
+.of-btns{display:flex;gap:10px;margin-top:12px}
+.of-btns .btn{flex:1}
+
+/* ---------- мои заявки ---------- */
+.myreq{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.mr{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.mr.done{opacity:.85}
+.mr-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.mr h3{font-size:16px;margin:0}
+.mr .meta{font-size:12.5px;color:var(--muted);margin-top:3px}
+.mr-note{font-size:13px;color:#5d5854;margin-top:10px;background:#faf8f6;border-radius:10px;padding:9px 11px;line-height:1.45}
+.mr-btns{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.mr-btns .btn{flex:1;min-width:150px;text-align:center}
+
+/* ---------- логотип картинкой ---------- */
+.logo-img{height:64px;width:auto;display:block;margin-top:4px}
+.logo{display:flex;align-items:center}
+footer .logo-img{height:40px;margin-top:0}
+
+
+
+/* на телефоне шапка компактнее */
+@media(max-width:760px){
+  .bar{height:80px}
+  .logo-img{height:50px}
+}

@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Добавить машину — ТехСмена</title>
-<link rel="stylesheet" href="styles.css">
+<title>Добавить машину — Машрут</title>
+<link rel="stylesheet" href="styles.css?v=52">
 </head>
 <body>
 
 <header>
   <div class="wrap bar">
     <a class="logo" href="index.html" style="text-decoration:none">
-      <span class="mark"><img src="logo-mark.png" alt=""></span>ТехСмена
+      <img src="logo-full.png" alt="Машрут" class="logo-img">
     </a>
     <div class="spacer"></div>
     <a class="btn btn-ghost" href="vladelec.html">В кабинет</a>
@@ -216,6 +216,11 @@
         <div class="field">
           <label for="price" id="priceLabel">Цена, ₽</label>
           <input class="inp2" id="price" type="number" style="margin-top:0">
+        </div>
+
+        <div class="field" id="minBox" hidden>
+          <label for="min">Минимальный заказ</label>
+          <select class="inp2" id="min" style="margin-top:0"></select>
         </div>
       </div>
 
@@ -427,10 +432,37 @@ function termsFor(t){
   return TERMS[TERMS.length - 1];
 }
 
+var MIN_RULES = [
+  // погрузчик проверяем первым: «экскаватор-погрузчик» тоже содержит «экскаватор»
+  [['погрузчик'], ['От 1 часа','От 3 часов','От 8 часов']],
+  [['самосвал','бетономиксер','бункеровоз','ассенизатор'], ['Рейс','Смена','Сутки']],
+  [['экскаватор','сваебой','буров'], ['От 1 дня','От 3 дней','От 7 дней','От 2 недель']]
+];
+
+function minOptions(t){
+  t = (t || '').toLowerCase();
+  for (var i = 0; i < MIN_RULES.length; i++){
+    var keys = MIN_RULES[i][0];
+    for (var k = 0; k < keys.length; k++){
+      if (t.indexOf(keys[k]) > -1) return MIN_RULES[i][1];
+    }
+  }
+  return null;
+}
+
 function updateTerms(){
   var t = (TYPE || typeInput.value || '');
   var r = termsFor(t);
   document.getElementById('priceLabel').textContent = 'Цена, ₽';
+  var opts = minOptions(t);
+  var box = document.getElementById('minBox');
+  var sel = document.getElementById('min');
+  if (box && sel){
+    box.hidden = !opts;
+    if (opts){
+      sel.innerHTML = opts.map(function(o){ return '<option>' + o + '</option>'; }).join('');
+    }
+  }
 }
 
 var UNDER = '';

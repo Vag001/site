@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отклики на заявку — Машрут</title>
+<link rel="stylesheet" href="styles.css?v=52">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html" style="text-decoration:none">
+      <img src="logo-full.png" alt="Машрут" class="logo-img">
+    </a>
+    <div class="spacer"></div>
+    <a class="btn btn-ghost" href="index.html">На главную</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" style="max-width:760px;padding-top:26px">
+
+    <div class="order-head">
+      <div>
+        <div class="lbl">Заявка №1044 · 3 отклика</div>
+        <h1 style="font-size:22px;margin-top:6px">Самосвал 20 м³ · вывоз грунта</h1>
+        <div class="meta">8 декабря, 8:00 · Строгино · 3 рейса</div>
+      </div>
+      <span class="pill hot">ждёт выбора до 18:00</span>
+    </div>
+
+    <div class="offers">
+
+      <div class="offer best">
+        <div class="of-top">
+          <div class="of-who">
+            <div class="av">И</div>
+            <div>
+              <div class="of-name">Иван Петров <span class="of-badge">дешевле всех</span></div>
+              <div class="of-meta">★ 4,9 · 127 заказов · подача за 2 часа</div>
+            </div>
+          </div>
+          <div class="of-price">17 500 ₽</div>
+        </div>
+        <div class="of-note">Машина свободна, могу быть к 7:40. Пропуск оформлю сам.</div>
+        <div class="of-btns">
+          <button class="btn btn-primary" onclick="pick('Иван Петров')">Выбрать</button>
+          <button class="btn btn-ghost" onclick="location.href='chat.html'">Написать</button>
+        </div>
+      </div>
+
+      <div class="offer">
+        <div class="of-top">
+          <div class="of-who">
+            <div class="av">А</div>
+            <div>
+              <div class="of-name">Александр Ким</div>
+              <div class="of-meta">★ 4,8 · 64 заказа · подача за 1 час</div>
+            </div>
+          </div>
+          <div class="of-price">19 000 ₽</div>
+        </div>
+        <div class="of-note">Свободен с утра, ближе всех — 1,2 км до объекта.</div>
+        <div class="of-btns">
+          <button class="btn btn-primary" onclick="pick('Александр Ким')">Выбрать</button>
+          <button class="btn btn-ghost" onclick="location.href='chat.html'">Написать</button>
+        </div>
+      </div>
+
+      <div class="offer">
+        <div class="of-top">
+          <div class="of-who">
+            <div class="av">С</div>
+            <div>
+              <div class="of-name">Сергей Волков</div>
+              <div class="of-meta">★ 4,6 · 21 заказ · подача за 3 часа</div>
+            </div>
+          </div>
+          <div class="of-price">21 500 ₽</div>
+        </div>
+        <div class="of-note">Возьму, если не найдёте ближе. Могу с двумя рейсами вместо трёх.</div>
+        <div class="of-btns">
+          <button class="btn btn-primary" onclick="pick('Сергей Волков')">Выбрать</button>
+          <button class="btn btn-ghost" onclick="location.href='chat.html'">Написать</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="fine2" style="margin-top:16px">Отклики приходят в течение 30 минут после публикации заявки. Если никто не откликнулся — заявка снимается по сроку.</div>
+
+  </div>
+</main>
+
+<script>
+function pick(name){
+  var box = document.querySelector('.offers');
+  box.innerHTML = '<div class="offer best" style="text-align:center;padding:28px">' +
+    '<div style="font-size:34px;margin-bottom:8px">✓</div>' +
+    '<div style="font-size:17px;font-weight:800">Вы выбрали исполнителя</div>' +
+    '<div class="of-meta" style="margin-top:6px">' + name + ' подтвердит заказ в течение 15 минут</div>' +
+    '<a class="btn btn-primary" href="chat.html" style="display:inline-block;margin-top:16px">Открыть переписку</a>' +
+    '</div>';
+}
+</script>
+<script src="auth.js"></script>
+<script src="cities.js"></script>
+</body>
+</html>

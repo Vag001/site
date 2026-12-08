@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Оставить заявку — ТехСмена</title>
+<title>Оставить заявку — Машрут</title>
 <meta name="description" content="Оставьте заявку на технику, если свободной не нашлось. Укажите дату и адрес — подберём машину и позвоним.">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=52">
 </head>
 <body>
 
 <header>
   <div class="wrap bar">
     <a class="logo" href="index.html" style="text-decoration:none">
-      <span class="mark"><img src="logo-mark.png" alt=""></span>ТехСмена
+      <img src="logo-full.png" alt="Машрут" class="logo-img">
     </a>
     <div class="spacer"></div>
     <button class="city-btn">Москва <i>▾</i></button>
@@ -32,6 +32,20 @@
         <div class="type-wrap">
           <input class="inp2" id="what" type="text" placeholder="Начните вводить: самосвал, экскаватор, вышка…" style="margin-top:0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
           <div class="suggest" id="sugg" style="display:none"></div>
+        </div>
+      </div>
+
+      <div class="field" id="dealBox" hidden>
+        <label>Что нужно</label>
+        <div style="margin-top:10px">
+          <label class="consent" style="margin:0 0 9px">
+            <input type="checkbox" class="zdeal-chk" value="аренда" checked>
+            <span>Аренда</span>
+          </label>
+          <label class="consent" style="margin:0">
+            <input type="checkbox" class="zdeal-chk" value="покупка">
+            <span>Покупка</span>
+          </label>
         </div>
       </div>
 
@@ -104,7 +118,8 @@
       <h1>Заявка отправлена</h1>
       <p class="sub">Приняли. Перезвоним в течение 15 минут и скажем, есть ли машина на эту дату.</p>
       <div class="ok" id="summary"></div>
-      <a class="btn btn-primary" href="index.html" style="display:block;text-align:center">На главную</a>
+      <a class="btn btn-primary" href="otkliki.html" style="display:block;text-align:center">Смотреть отклики</a>
+      <a class="back" href="index.html" style="display:block;text-align:center;margin-top:14px">На главную</a>
     </div>
 
   </div>
@@ -147,6 +162,9 @@ function send(){
   if (window.__reqPoint) parts.push('Точка на карте: указана');
   var durOn = document.querySelector('#dur button.on');
   if (durOn) parts.push('На сколько: ' + durOn.textContent.trim());
+  var zdl = [];
+  document.querySelectorAll('.zdeal-chk').forEach(function(c){ if (c.checked) zdl.push(c.value); });
+  if (zdl.length && !document.getElementById('dealBox').hidden) parts.push('Нужно: ' + zdl.join(' и '));
   var pay = payChoice();
   if (pay) parts.push('Оплата: ' + pay);
   parts.push('Телефон: ' + tel);
@@ -159,6 +177,13 @@ function send(){
 </script>
 
 <script>
+function checkDeal(){
+  var inp = document.getElementById('what');
+  var box = document.getElementById('dealBox');
+  if (!inp || !box) return;
+  box.hidden = (inp.value || '').toLowerCase().indexOf('бытовк') === -1;
+}
+
 var TYPES = ["Самосвал", "Экскаватор", "Экскаватор-погрузчик", "Мини-погрузчик", "Сваебой", "Буровая установка", "Мульчер", "Каток", "Асфальтоукладчик", "Грейдер", "Бетононасос", "Бетоновоз", "Автовышка", "Автокран", "Автоманипулятор", "Бункеровоз", "Газель", "Грузовик", "Фура", "Рефрижератор", "Негабарит", "Такелаж", "Трал", "Низкорамник", "Ассенизатор", "Подметально-уборочная", "Поливомоечная", "Вывоз снега", "Эвакуатор", "Дизель-генератор", "Световая башня", "Компрессор", "Сварочный агрегат", "Мотопомпа", "Заправка топливом", "Бытовка", "Контейнер", "Биотуалет", "Строительные леса", "Опалубка", "Бетонолом", "Чистка колодцев", "Бурение скважин", "Спил деревьев", "Ремонт техники"];
 
 (function(){
@@ -188,11 +213,11 @@ var TYPES = ["Самосвал", "Экскаватор", "Экскаватор-�
   }
 
   inp.addEventListener('focus', render);
-  inp.addEventListener('input', render);
+  inp.addEventListener('input', function(){ render(); checkDeal(); });
   inp.addEventListener('blur', function(){ setTimeout(hide, 150); });
   box.addEventListener('mousedown', function(e){
     var b = e.target.closest('.sg-item');
-    if (b){ e.preventDefault(); inp.value = b.getAttribute('data-v'); hide(); }
+    if (b){ e.preventDefault(); inp.value = b.getAttribute('data-v'); hide(); checkDeal(); }
   });
   document.addEventListener('click', function(e){
     if (!box.contains(e.target) && e.target !== inp) hide();
