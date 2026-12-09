@@ -52,6 +52,21 @@
     bind();
   }
 
+  function fillPhone(){
+    var ph = '';
+    try { ph = localStorage.getItem('ts_phone') || ''; } catch(e){}
+    if (!ph) return;
+    document.querySelectorAll('input[type="tel"]').forEach(function(el){
+      if (!el.value.trim()) el.value = ph;
+    });
+  }
+
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', fillPhone);
+  } else {
+    fillPhone();
+  }
+
   window.tsLogin = function(){ try { localStorage.setItem(KEY,'1'); } catch(e){} };
   window.tsLogout = function(){ try { localStorage.removeItem(KEY); } catch(e){} location.href = 'index.html'; };
 })();

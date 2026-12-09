@@ -84,6 +84,19 @@
       <p class="sub">Три поля — и всё. Остальное спросим только тогда, когда понадобится.</p>
 
       <div class="field">
+        <label>Вы</label>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button type="button" class="chip on" id="lfPhys" onclick="setLegal('phys')">Физлицо</button>
+          <button type="button" class="chip" id="lfJur" onclick="setLegal('jur')">Юрлицо или ИП</button>
+        </div>
+      </div>
+
+      <div class="field" id="jurBox" hidden>
+        <label for="jurName">Название организации</label>
+        <input class="inp2" id="jurName" type="text" style="margin-top:0" autocomplete="off">
+      </div>
+
+      <div class="field">
         <label for="first">Имя</label>
         <input class="inp2" id="first" type="text" placeholder="Иван" style="margin-top:0">
       </div>
@@ -118,7 +131,9 @@
       <h1>Готово</h1>
       <p class="sub">Вы вошли. В кабинете — ваши заказы и ваша техника, если вы её сдаёте.</p>
       <div class="ok" id="whoShown"></div>
-      <a class="btn btn-primary" href="kabinet.html" style="display:block;text-align:center">В кабинет</a>
+      <a class="btn btn-primary" id="goMain" href="index.html#services" style="display:block;text-align:center">Найти технику</a>
+      <a class="btn btn-ghost" id="goSecond" href="moizayavki.html" style="display:block;text-align:center;margin-top:10px">Мои заявки</a>
+      <a class="back" href="kabinet.html" style="display:block;text-align:center;margin-top:14px">В кабинет</a>
     </div>
 
   </div>
@@ -156,6 +171,15 @@ function done(){
   document.getElementById('stepRole').hidden = false;
 }
 
+var LEGAL = 'phys';
+
+function setLegal(v){
+  LEGAL = v;
+  document.getElementById('lfPhys').classList.toggle('on', v === 'phys');
+  document.getElementById('lfJur').classList.toggle('on', v === 'jur');
+  document.getElementById('jurBox').hidden = (v !== 'jur');
+}
+
 var ROLE = '';
 function pickRole(r){
   ROLE = r;
@@ -166,13 +190,41 @@ function pickRole(r){
 }
 
 function finish(who){
-  try { localStorage.setItem('ts_consent','1'); } catch(e) {}
+  try {
+    localStorage.setItem('ts_consent','1');
+    var phoneEl = document.getElementById('phoneShown');
+    if (phoneEl) localStorage.setItem('ts_phone', phoneEl.textContent.trim());
+    var f = document.getElementById('first');
+    var l = document.getElementById('last');
+    var nm = ((f ? f.value : '') + ' ' + (l ? l.value : '')).trim();
+    if (nm) localStorage.setItem('ts_name', nm);
+    if (LEGAL === 'jur'){
+      var j = document.getElementById('jurName');
+      if (j && j.value.trim()) localStorage.setItem('ts_org', j.value.trim());
+    }
+  } catch(e) {}
   if (window.tsLogin) window.tsLogin();
   document.getElementById('step3').hidden = true;
   document.getElementById('step4').hidden = false;
+  var jur = document.getElementById('jurName').value.trim();
+  var legal = (LEGAL === 'jur' && jur) ? (jur + ' (юрлицо) · ') : '';
   var roles = {'zakaz':'Заказчик','ispoln':'Исполнитель','both':'Заказчик и исполнитель'};
   var line = ROLE ? ('Роль: ' + roles[ROLE] + ' · ') : '';
-  document.getElementById('whoShown').textContent = line + who;
+  document.getElementById('whoShown').textContent = legal + line + who;
+
+  var main = document.getElementById('goMain');
+  var second = document.getElementById('goSecond');
+  if (ROLE === 'ispoln'){
+    main.textContent = 'Смотреть заявки';
+    main.href = 'zayavki.html';
+    second.textContent = 'Мои машины';
+    second.href = 'vladelec.html';
+  } else {
+    main.textContent = 'Найти технику';
+    main.href = 'index.html#services';
+    second.textContent = 'Мои заявки';
+    second.href = 'moizayavki.html';
+  }
 }
 
 function saveNick(){

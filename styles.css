@@ -844,3 +844,8 @@ footer .logo-img{height:40px;margin-top:0}
 .comp-type{flex:1}
 .comp-qty{width:86px;flex:0 0 86px;text-align:center}
 .comp-row .icon-btn{flex:0 0 42px;width:42px;height:42px;font-size:18px;line-height:1}
+
+/* ---------- быстрые действия в кабинете ---------- */
+.quick{display:flex;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:14px;margin:0 0 24px}
+.quick .btn{flex:1;min-width:160px;text-align:center}

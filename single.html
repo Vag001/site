@@ -852,6 +852,11 @@ footer .logo-img{height:40px;margin-top:0}
 .comp-qty{width:86px;flex:0 0 86px;text-align:center}
 .comp-row .icon-btn{flex:0 0 42px;width:42px;height:42px;font-size:18px;line-height:1}
 
+/* ---------- быстрые действия в кабинете ---------- */
+.quick{display:flex;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:14px;margin:0 0 24px}
+.quick .btn{flex:1;min-width:160px;text-align:center}
+
 /* SPA-обёртка */
 .ts-page[hidden]{display:none}
 </style>
@@ -2319,7 +2324,7 @@ var typeInput = document.getElementById('typeQ');
 var box = document.getElementById('sugg');
 
 function poolNames(){
-  return Object.keys(TYPE_MAP);
+  return ['Автопарк'].concat(Object.keys(TYPE_MAP));
 }
 
 function hideSugg(){ box.style.display = 'none'; }
@@ -2336,7 +2341,12 @@ function renderSugg(){
   });
   var found = starts.concat(has).slice(0, 10);
   if (!found.length){
-    box.innerHTML = '<div class="sg-empty">Не нашли — так и напишите, добавим вручную</div>';
+    var qq = norm(typeInput.value).trim();
+    if (qq.indexOf('автопарк') > -1){
+      box.innerHTML = '<div class="sg-empty">Автопарк — это комплект из нескольких машин. <a href="#avtopark-form" style="color:#B35400;font-weight:700">Создать автопарк →</a></div>';
+    } else {
+      box.innerHTML = '<div class="sg-empty">Не нашли — так и напишите, добавим вручную</div>';
+    }
   } else {
     box.innerHTML = found.map(function(x){
       return '<button type="button" class="sg-item" data-v="' + x.replace(/"/g,'&quot;') + '">' + x + '</button>';
@@ -2346,6 +2356,7 @@ function renderSugg(){
 }
 
 function setType(v){
+  if (v === 'Автопарк'){ location.href = 'avtopark-form.html'; return; }
   typeInput.value = v;
   TYPE = v;
   hideSugg();
@@ -3799,6 +3810,7 @@ document.querySelectorAll('.region-chip').forEach(function(c){
 
 
 
+
 <script>
 (function(){
   var inp = document.getElementById('svcSearch');
@@ -4175,6 +4187,14 @@ function extras(n){
     <!-- ЗАКАЗЫ -->
     <div id="orders">
       <div class="sec-head" style="margin-bottom:18px">
+        <div class="quick">
+          <a class="btn btn-primary" href="#index">Найти технику</a>
+          <a class="btn btn-ghost" href="#zapros">Оставить заявку</a>
+          <a class="btn btn-ghost" href="#moizayavki">Мои заявки</a>
+          <a class="btn btn-ghost" href="#avtopark-form">Добавить автопарк</a>
+          <a class="btn btn-ghost auth-in" href="#" onclick="event.preventDefault(); tsLogout()">Выйти</a>
+        </div>
+
         <h2>Активные</h2>
       </div>
 
@@ -7214,6 +7234,19 @@ function pick(name){
       <p class="sub">Три поля — и всё. Остальное спросим только тогда, когда понадобится.</p>
 
       <div class="field">
+        <label>Вы</label>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button type="button" class="chip on" id="lfPhys" onclick="setLegal('phys')">Физлицо</button>
+          <button type="button" class="chip" id="lfJur" onclick="setLegal('jur')">Юрлицо или ИП</button>
+        </div>
+      </div>
+
+      <div class="field" id="jurBox" hidden>
+        <label for="jurName">Название организации</label>
+        <input class="inp2" id="jurName" type="text" style="margin-top:0" autocomplete="off">
+      </div>
+
+      <div class="field">
         <label for="first">Имя</label>
         <input class="inp2" id="first" type="text" placeholder="Иван" style="margin-top:0">
       </div>
@@ -7248,7 +7281,9 @@ function pick(name){
       <h1>Готово</h1>
       <p class="sub">Вы вошли. В кабинете — ваши заказы и ваша техника, если вы её сдаёте.</p>
       <div class="ok" id="whoShown"></div>
-      <a class="btn btn-primary" href="#kabinet" style="display:block;text-align:center">В кабинет</a>
+      <a class="btn btn-primary" id="goMain" href="#index" style="display:block;text-align:center">Найти технику</a>
+      <a class="btn btn-ghost" id="goSecond" href="#moizayavki" style="display:block;text-align:center;margin-top:10px">Мои заявки</a>
+      <a class="back" href="#kabinet" style="display:block;text-align:center;margin-top:14px">В кабинет</a>
     </div>
 
   </div>
@@ -7286,6 +7321,15 @@ function done(){
   document.getElementById('stepRole').hidden = false;
 }
 
+var LEGAL = 'phys';
+
+function setLegal(v){
+  LEGAL = v;
+  document.getElementById('lfPhys').classList.toggle('on', v === 'phys');
+  document.getElementById('lfJur').classList.toggle('on', v === 'jur');
+  document.getElementById('jurBox').hidden = (v !== 'jur');
+}
+
 var ROLE = '';
 function pickRole(r){
   ROLE = r;
@@ -7296,13 +7340,41 @@ function pickRole(r){
 }
 
 function finish(who){
-  try { localStorage.setItem('ts_consent','1'); } catch(e) {}
+  try {
+    localStorage.setItem('ts_consent','1');
+    var phoneEl = document.getElementById('phoneShown');
+    if (phoneEl) localStorage.setItem('ts_phone', phoneEl.textContent.trim());
+    var f = document.getElementById('first');
+    var l = document.getElementById('last');
+    var nm = ((f ? f.value : '') + ' ' + (l ? l.value : '')).trim();
+    if (nm) localStorage.setItem('ts_name', nm);
+    if (LEGAL === 'jur'){
+      var j = document.getElementById('jurName');
+      if (j && j.value.trim()) localStorage.setItem('ts_org', j.value.trim());
+    }
+  } catch(e) {}
   if (window.tsLogin) window.tsLogin();
   document.getElementById('step3').hidden = true;
   document.getElementById('step4').hidden = false;
+  var jur = document.getElementById('jurName').value.trim();
+  var legal = (LEGAL === 'jur' && jur) ? (jur + ' (юрлицо) · ') : '';
   var roles = {'zakaz':'Заказчик','ispoln':'Исполнитель','both':'Заказчик и исполнитель'};
   var line = ROLE ? ('Роль: ' + roles[ROLE] + ' · ') : '';
-  document.getElementById('whoShown').textContent = line + who;
+  document.getElementById('whoShown').textContent = legal + line + who;
+
+  var main = document.getElementById('goMain');
+  var second = document.getElementById('goSecond');
+  if (ROLE === 'ispoln'){
+    main.textContent = 'Смотреть заявки';
+    main.href = 'zayavki.html';
+    second.textContent = 'Мои машины';
+    second.href = 'vladelec.html';
+  } else {
+    main.textContent = 'Найти технику';
+    main.href = 'index.html#services';
+    second.textContent = 'Мои заявки';
+    second.href = 'moizayavki.html';
+  }
 }
 
 function saveNick(){
@@ -7952,6 +8024,7 @@ document.addEventListener('keydown', function(e){
         <div style="font-size:12px;color:var(--muted);margin-top:8px">Платите напрямую исполнителю. Платформа денег не берёт.</div>
       </div>
 
+      <div id="err" hidden style="background:#fdecec;color:#b3261e;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:14px"></div>
       <button class="btn btn-primary" onclick="send()">Оставить заявку</button>
 
       <div class="legal">Перезвоним в течение 15 минут в рабочее время. Номер не передаём третьим лицам.</div>
@@ -7994,8 +8067,21 @@ function send(){
   var addr = document.getElementById('addr').value.trim();
   var tel  = document.getElementById('tel').value.trim();
 
-  if (!what){ document.getElementById('what').focus(); return; }
-  if (!tel){ document.getElementById('tel').focus(); return; }
+  var err = document.getElementById('err');
+  function fail(msg, id){
+    err.textContent = msg;
+    err.hidden = false;
+    var el = document.getElementById(id);
+    if (el){ el.focus(); el.style.borderColor = '#e05555'; }
+    return false;
+  }
+
+  if (!what) return fail('Укажите вид техники — что нужно на объект.', 'what');
+
+  var digits = (tel || '').replace(/\D/g, '');
+  if (digits.length < 11) return fail('Укажите телефон полностью — по нему исполнитель свяжется с вами.', 'tel');
+
+  err.hidden = true;
 
   var parts = [];
   parts.push('Техника: ' + what);
@@ -8765,6 +8851,21 @@ function filterReq(){
     document.addEventListener('DOMContentLoaded', bind);
   } else {
     bind();
+  }
+
+  function fillPhone(){
+    var ph = '';
+    try { ph = localStorage.getItem('ts_phone') || ''; } catch(e){}
+    if (!ph) return;
+    document.querySelectorAll('input[type="tel"]').forEach(function(el){
+      if (!el.value.trim()) el.value = ph;
+    });
+  }
+
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', fillPhone);
+  } else {
+    fillPhone();
   }
 
   window.tsLogin = function(){ try { localStorage.setItem(KEY,'1'); } catch(e){} };
