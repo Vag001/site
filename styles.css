@@ -42,7 +42,7 @@
   .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
   .eyebrow{
     display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:650;
-    color:#1f7a3d;background:#e8f6ec;border-radius:999px;padding:6px 12px;margin-bottom:20px;
+    color:#4a4540;background:#f2efec;border-radius:999px;padding:6px 12px;margin-bottom:20px;
   }
   .dot{width:7px;height:7px;border-radius:50%;background:#22a04a;display:inline-block}
   .lead{font-size:clamp(16px,1.6vw,19px);color:var(--muted);margin-top:18px;max-width:34em}
@@ -849,3 +849,59 @@ footer .logo-img{height:40px;margin-top:0}
 .quick{display:flex;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);
   border-radius:14px;padding:14px;margin:0 0 24px}
 .quick .btn{flex:1;min-width:160px;text-align:center}
+
+/* ---------- выбор роли на главной ---------- */
+.role-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 22px;max-width:460px}
+.rp{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;transition:border-color .15s, box-shadow .15s}
+.rp b{display:block;font-size:15px;color:var(--ink)}
+.rp span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.rp:hover{border-color:#FF6B00}
+.rp.on{border-color:#141414;box-shadow:0 12px 28px -20px rgba(0,0,0,.5)}
+@media(max-width:520px){.role-pick{grid-template-columns:1fr}}
+
+/* ---------- группы в подсказках ---------- */
+.sg-group{font-size:11px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--muted);padding:9px 14px 5px;background:#faf8f6}
+
+/* ---------- группы услуг ---------- */
+.svc-cap{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);margin:6px 0 10px}
+.svc-group + .svc-group{margin-top:26px}
+
+/* четыре карточки роли */
+.role-pick{grid-template-columns:1fr 1fr}
+@media(max-width:520px){.role-pick{grid-template-columns:1fr}}
+
+/* ---------- поиск оборудования ---------- */
+.eq-search{margin:18px 0 14px}
+.eq-search .inp2{font-size:17px;padding:14px 16px}
+.eq-cap{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.eq-hints .chip{margin:0 6px 6px 0}
+.eq-empty{background:#faf8f6;border-radius:12px;padding:18px;font-size:14px;color:var(--muted);text-align:center}
+.eq-empty a{color:#B35400;font-weight:700}
+
+/* радиус и метаданные поиска оборудования */
+.eq-radius{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin:0 0 16px}
+.eq-radius select{font-size:14px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.m-meta{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* ---------- местоположение ---------- */
+.loc-btn{display:inline-flex;align-items:center;gap:7px;background:none;border:1px solid var(--line);
+  border-radius:999px;padding:8px 13px;font:inherit;font-size:13px;font-weight:650;color:var(--ink);
+  cursor:pointer;max-width:260px;white-space:nowrap;overflow:hidden}
+.loc-btn span{overflow:hidden;text-overflow:ellipsis}
+.loc-btn:hover{border-color:#FF6B00;color:#B35400}
+.loc-btn.has-point{border-color:#141414}
+.modal-loc{max-width:520px}
+.loc-map{position:relative;height:220px;border-radius:14px;background:#eef1ec;overflow:hidden;
+  margin:14px 0;cursor:crosshair;border:1px solid var(--line)}
+.loc-grid{position:absolute;inset:0;
+  background-image:linear-gradient(#dfe4dc 1px,transparent 1px),linear-gradient(90deg,#dfe4dc 1px,transparent 1px);
+  background-size:34px 34px}
+.loc-pin{position:absolute;width:34px;height:34px;border-radius:50%;background:#FF6B00;
+  display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);
+  box-shadow:0 6px 18px -6px rgba(255,107,0,.8)}
+.loc-hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:#5a544e;background:rgba(255,255,255,.9);
+  border-radius:8px;padding:5px 9px}
+@media(max-width:760px){.loc-btn{font-size:0;padding:8px 10px}.loc-btn svg{width:16px;height:16px}}

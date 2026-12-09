@@ -55,15 +55,15 @@ DATA = [
  ("Компрессор","10 бар · 5 м³/мин","4 000 ₽","смена","6,7 км · дизельный",["oborudovanie"]),
  ("Сварочный агрегат","300 А","3 000 ₽","смена","3,9 км · дизельный",["oborudovanie"]),
  ("Мотопомпа","1000 л/мин","2 500 ₽","смена","4,1 км · для водоотлива",["oborudovanie"]),
- ("Заправка топливом","до 5000 л","3 000 ₽","выезд","в пределах города · на объект",["oborudovanie"]),
- ("Бытовка","6 × 2,4 м","1 500 ₽","сутки","с доставкой · утеплённая",["oborudovanie"]),
+ ("Заправка топливом","до 5000 л","3 000 ₽","выезд","8,1 км · в пределах города · на объект",["oborudovanie"]),
+ ("Бытовка","6 × 2,4 м","1 500 ₽","сутки","3,3 км · с доставкой · утеплённая",["oborudovanie"]),
  ("Морской контейнер 40 футов","40 футов · склад","21 000 ₽","месяц","5,2 км · под склад",["oborudovanie"]),
  ("Ёмкость для воды 5 м³","5 м³ · пластик","12 000 ₽","месяц","4,1 км · под воду",["oborudovanie"]),
  ("Ёмкость для топлива 3 м³","3 м³ · сталь","18 000 ₽","месяц","7,6 км · под дизель",["oborudovanie"]),
- ("Морской контейнер 20 футов","6 × 2,4 м","2 000 ₽","сутки","с доставкой · склад",["oborudovanie"]),
- ("Биотуалет","на 200 посещений","1 200 ₽","сутки","с обслуживанием",["oborudovanie"]),
- ("Строительные леса","высота до 20 м","12 000 ₽","месяц","с монтажом",["oborudovanie"]),
- ("Опалубка","комплект на 100 м²","15 000 ₽","месяц","с доставкой",["oborudovanie"]),
+ ("Морской контейнер 20 футов","6 × 2,4 м","2 000 ₽","сутки","4,8 км · с доставкой · склад",["oborudovanie"]),
+ ("Биотуалет","на 200 посещений","1 200 ₽","сутки","5,9 км · с обслуживанием",["oborudovanie"]),
+ ("Строительные леса","высота до 20 м","12 000 ₽","месяц","6,2 км · с монтажом",["oborudovanie"]),
+ ("Опалубка","комплект на 100 м²","15 000 ₽","месяц","9,4 км · с доставкой",["oborudovanie"]),
  ("Чистка колодцев","глубина до 8 м","6 000 ₽","выезд","10,2 км · с видеоинспекцией",["spetraboty"]),
  ("Бурение скважин","глубина до 60 м","по запросу","выезд","22,0 км · с обсадкой",["spetraboty"]),
  ("Спил деревьев","высота до 25 м","12 000 ₽","смена","8,8 км · с автовышкой",["spetraboty"]),
@@ -99,7 +99,7 @@ SERVICES = [
  ("gruzoperevozki","Грузоперевозки","От грузовика до фуры. Тент, борт, рефрижератор, манипулятор.","truck","от 6 500 ₽"),
  ("perevozka","Перевозка техники","Трал и низкорамник. Доставить технику на объект и увезти.","truck","от 25 000 ₽"),
  ("kommunal","Коммунальные работы","Ассенизатор, уборка, полив, эвакуатор.","tank","от 5 000 ₽"),
- ("oborudovanie","Оборудование и быт","Генераторы, компрессоры, бытовки, леса, опалубка.","bolt","от 1 200 ₽"),
+ ("oborudovanie","Оборудование","Генераторы, компрессоры, бытовки, контейнеры, леса, опалубка.","bolt","от 1 200 ₽"),
  ("spetraboty","Специальные работы","Колодцы, бурение, спил деревьев, ремонт техники.","hammer","от 6 000 ₽"),
  ("avtopark","Автопарк","Комплект техники под задачу: экскаватор и самосвалы, асфальтовая бригада.","truck","по запросу"),
 ]
@@ -258,8 +258,14 @@ services_block = '''  <!-- MACHINES -->
         <div class="suggest" id="suggest"></div>
       </div>
       <script>window.TS_SUGGEST = __SUGGEST__;</script>
-      <div class="svc-list" id="svcList">
-''' + "\n".join(svc_row(s) for s in SERVICES) + '''
+      <div id="svcList">
+''' + "".join(
+        '<div class="svc-group"><div class="svc-cap">' + cap + '</div><div class="svc-list">'
+        + "".join(svc_row(x) for x in grp) + '</div></div>'
+        for cap, grp in [
+            ("Техника с экипажем", [x for x in SERVICES if x[0] != 'oborudovanie']),
+            ("Оборудование", [x for x in SERVICES if x[0] == 'oborudovanie']),
+        ]) + '''
       </div>
       <div class="svc-empty" id="svcEmpty">Ничего не нашли. Оставьте заявку — подберём вручную и скажем, есть ли такая техника.<br><a class="btn btn-primary" href="zapros.html" style="display:inline-block;margin-top:14px">Оставить заявку</a></div>
     </div>
@@ -272,6 +278,134 @@ MAP = '''      <div class="ymap-wrap">
         <div class="map-hint">Точное место машины — после подтверждения заказа</div>
       </div>'''
 
+# ---------------------------------------------------------------- поиск оборудования
+eq_items = [i for i in items if 'oborudovanie' in i['svc']]
+def _dist(m):
+    import re as _re
+    m = _re.match(r"\s*([0-9]+(?:[,.][0-9]+)?)", m or "")
+    return float(m.group(1).replace(",", ".")) if m else 50
+
+eq_json = json.dumps([
+    {"n": i["name"], "s": i["spec"], "p": i["price"], "u": i["unit"],
+     "d": _dist(i["meta"]), "m": i["meta"]}
+    for i in eq_items], ensure_ascii=False)
+
+eq_page = """<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оборудование — Машрут</title>
+<link rel="stylesheet" href="styles.css?v=60">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="logo"><img src="logo-full.png" alt="Машрут" class="logo-img"></div>
+    <div class="spacer"></div>
+    <a class="btn btn-ghost" href="index.html">На главную</a>
+    <a class="btn btn-primary order-btn" href="zapros.html">Оставить заявку</a>
+  </div>
+</header>
+
+<main class="auth-wrap">
+  <div class="auth" style="max-width:720px">
+    <h1>Что нужно из оборудования?</h1>
+    <p class="sub">Начните вводить — покажем только подходящее. Если не нашли, оставьте заявку: подберём вручную.</p>
+
+    <div class="eq-search">
+      <input class="inp2" id="eqInput" type="search" placeholder="Генератор, бытовка, компрессор…" autocomplete="off">
+    </div>
+
+    <div class="eq-radius">
+      <span>Показывать в радиусе</span>
+      <select class="inp2" id="eqRadius" style="margin:0;width:auto">
+        <option value="10">10 км</option>
+        <option value="30">30 км</option>
+        <option value="50">50 км</option>
+        <option value="100" selected>100 км</option>
+        <option value="200">200 км</option>
+        <option value="300">300 км</option>
+        <option value="500">500 км</option>
+        <option value="99999">По всей РФ</option>
+      </select>
+    </div>
+
+    <div class="eq-hints" id="eqHints"></div>
+    <div id="eqResults" class="machines" style="margin-top:18px"></div>
+    <div class="eq-empty" id="eqEmpty" hidden>Ничего не нашли. <a href="zapros.html">Оставьте заявку</a> — подберём и скажем цену.</div>
+  </div>
+</main>
+
+<script>
+var EQ = __EQ__;
+var POP = ['Генератор', 'Бытовка', 'Контейнер', 'Компрессор', 'Биотуалет', 'Леса'];
+
+var RADIUS = 100;
+
+var inp = document.getElementById('eqInput');
+var res = document.getElementById('eqResults');
+var hints = document.getElementById('eqHints');
+var empty = document.getElementById('eqEmpty');
+
+function card(it){
+  var url = 'ispolnitel.html?m=' + encodeURIComponent(it.n) + '&p=' + encodeURIComponent(it.p);
+  return '<article class="card machine" data-url="' + url + '">'
+    + '<div class="thumb"><span class="spec">' + it.s + '</span></div>'
+    + '<div class="m-body"><h3>' + it.n + '</h3>'
+    + '<div class="m-row"><span class="price">' + it.p + '</span><span class="m-unit">' + it.u + '</span></div>'
+    + '<div class="m-meta">' + it.m + '</div>'
+    + '</div></article>';
+}
+
+function render(){
+  var q = (inp.value || '').trim().toLowerCase().replace(/ё/g, 'е');
+  if (!q){
+    res.innerHTML = '';
+    empty.hidden = true;
+    hints.innerHTML = '<div class="eq-cap">Часто берут</div>' + POP.map(function(p){
+      return '<button type="button" class="chip" data-pop="' + p + '">' + p + '</button>';
+    }).join('');
+    return;
+  }
+  hints.innerHTML = '';
+  var hit = EQ.filter(function(it){
+    return (it.n + ' ' + it.s).toLowerCase().replace(/ё/g, 'е').indexOf(q) !== -1;
+  });
+  hit = hit.filter(function(it){ return it.d <= RADIUS; });
+  hit.sort(function(a, b){ return a.d - b.d; });
+  res.innerHTML = hit.length
+    ? '<div class="eq-cap">' + (RADIUS > 1000 ? 'По всей РФ · ближе к вам сверху' : 'Ближе всего · до ' + RADIUS + ' км') + '</div>' + hit.map(card).join('')
+    : '';
+  empty.hidden = hit.length > 0;
+}
+
+inp.addEventListener('input', render);
+document.getElementById('eqRadius').addEventListener('change', function(){
+  RADIUS = Number(this.value); render();
+});
+
+hints.addEventListener('click', function(e){
+  var b = e.target.closest('[data-pop]');
+  if (b){ inp.value = b.getAttribute('data-pop'); render(); }
+});
+
+res.addEventListener('click', function(e){
+  var c = e.target.closest('[data-url]');
+  if (c) location.href = c.getAttribute('data-url');
+});
+
+render();
+</script>
+<script src="phone.js"></script>
+<script src="location.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>
+"""
+eq_page = eq_page.replace('__EQ__', eq_json)
+open('oborudovanie.html', 'w', encoding='utf-8').write(eq_page)
+
 # ---------------------------------------------------------------- страницы услуг
 HEAD = '''<!DOCTYPE html>
 <html lang="ru">
@@ -280,7 +414,7 @@ HEAD = '''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} — свободные машины и цены | Машрут</title>
 <meta name="description" content="{desc} Свободные машины с оператором по России, цены и даты.">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=60">
 </head>
 <body>
 
@@ -318,6 +452,7 @@ FOOT = '''
 </footer>
 </body>
 <script src="phone.js"></script>
+<script src="location.js"></script>
 </html>
 '''
 
@@ -474,6 +609,10 @@ SEARCH_JS = """
       var hit = !ql || (r.dataset.words || '').indexOf(ql) !== -1;
       r.hidden = !hit; if (hit) shown++;
     });
+    document.querySelectorAll('.svc-group').forEach(function(g){
+      var any = Array.prototype.slice.call(g.querySelectorAll('.svc')).some(function(r){ return !r.hidden; });
+      g.hidden = !any;
+    });
     if (empty) empty.classList.toggle('show', shown === 0 && !!ql);
   }
 
@@ -500,6 +639,8 @@ if 'svcSearch' in html:
 
 services_block = services_block.replace('__SUGGEST__', json.dumps(SUGGEST, ensure_ascii=False))
 html = html.replace('__SUGGEST__', json.dumps(SUGGEST, ensure_ascii=False))
+html = html.replace('__MACHINES_COUNT__', str(len(items)))
+html = html.replace('__SERVICES_COUNT__', str(len(SERVICES)))
 open('index.html','w',encoding='utf-8').write(html)
 json.dump({"services":[{"id":s[0],"title":s[1],"desc":s[2]} for s in SERVICES],
            "machines":items}, open('services.json','w',encoding='utf-8'), ensure_ascii=False, indent=1)

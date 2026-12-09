@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Люди: бригады, инженеры, ПТО — Машрут</title>
+<link rel="stylesheet" href="styles.css?v=60">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">
+      <img src="logo-full.png" alt="Машрут" class="logo-img">
+    </div>
+    <div class="spacer"></div>
+    <a class="btn btn-ghost" href="index.html">На главную</a>
+  </div>
+</header>
+
+<main class="auth-wrap">
+  <div class="auth" style="max-width:560px">
+
+    <div id="ishu-lyudey">
+      <h1>Ищу людей</h1>
+      <p class="sub">Бригада на объект, сварщик, машинист, инженер, специалист ПТО. Раздел готовим — собираем заявки вручную.</p>
+
+      <div class="field">
+        <label for="who">Кто нужен</label>
+        <input class="inp2" id="who" type="text" style="margin-top:0" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="when">Когда</label>
+        <input class="inp2" id="when" type="text" style="margin-top:0" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="tel1">Телефон</label>
+        <input class="inp2" id="tel1" type="tel" style="margin-top:0">
+      </div>
+
+      <button class="btn btn-primary" onclick="send('Ищу людей')">Оставить заявку</button>
+    </div>
+
+    <div id="ishu-rabotu" style="margin-top:48px">
+      <h1>Ищу работу</h1>
+      <p class="sub">Машинист, сварщик, монтажник, инженер, ПТО. Раздел готовим — собираем заявки вручную.</p>
+
+      <div class="field">
+        <label for="role">Кто вы и что умеете</label>
+        <input class="inp2" id="role" type="text" style="margin-top:0" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="docs">Допуски и разряды</label>
+        <input class="inp2" id="docs" type="text" style="margin-top:0" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="tel2">Телефон</label>
+        <input class="inp2" id="tel2" type="tel" style="margin-top:0">
+      </div>
+
+      <button class="btn btn-primary" onclick="send('Ищу работу')">Оставить заявку</button>
+    </div>
+
+  </div>
+</main>
+
+<script>
+function send(what){
+  alert(what + ' — заявка принята. Перезвоним.');
+}
+</script>
+<script src="phone.js"></script>
+<script src="auth.js"></script>
+<script src="location.js"></script>
+</body>
+</html>

@@ -6,7 +6,7 @@
 <title>Техника с оператором на объект — Машрут</title>
 <meta name="description" content="Заказ коммерческой техники с оператором по России: экскаваторы, самосвалы, автовышки, краны, вывоз грунта и мусора, доставка сыпучих. Свободные машины, цены, оплата напрямую исполнителю.">
 <link rel="icon" href="logo-h-armenian.png">
-<link rel="stylesheet" href="styles.css?v=54">
+<link rel="stylesheet" href="styles.css?v=60">
 </head>
 <body>
 
@@ -30,7 +30,26 @@
   <div class="wrap hero">
     <div class="hero-grid">
       <div>
-        <div class="eyebrow"><span class="dot"></span> Есть свободные машины на завтра</div>
+        <div class="eyebrow"><span class="dot"></span> 62 машин · 12 услуг · Москва и область · подача от 2 часов</div>
+        <div class="role-pick">
+          <a class="rp on" href="#services" onclick="pickRole('zakaz')">
+            <b>Ищу технику</b>
+            <span>Заказать машину на объект</span>
+          </a>
+          <a class="rp" href="dobavit.html?scope=tech" onclick="pickRole('ispoln')">
+            <b>Сдаю технику</b>
+            <span>Разместить свою машину</span>
+          </a>
+          <a class="rp" href="oborudovanie.html" onclick="pickRole('equip')">
+            <b>Ищу оборудование</b>
+            <span>Генератор, бытовка, компрессор, леса</span>
+          </a>
+          <a class="rp" href="dobavit.html?scope=equip" onclick="pickRole('equip-out')">
+            <b>Предлагаю оборудование</b>
+            <span>Сдать в аренду или продать</span>
+          </a>
+        </div>
+
         <h1>Любая техника с оператором — на ваш объект</h1>
         <p class="lead">Экскаваторы, самосвалы, вышки, краны, вывоз грунта и мусора, доставка сыпучих. Оператор, топливо и подача — в цене. Цену фиксируем до выезда.</p>
         <div class="price-line">
@@ -74,80 +93,69 @@
         <input class="svc-search" id="svcSearch" type="search" placeholder="Найти: песок, автовышка, бетон…" autocomplete="off">
         <div class="suggest" id="suggest"></div>
       </div>
-      <script>window.TS_SUGGEST = [{"t": "Земляные работы", "k": "Услуга", "u": "usluga-zemlyanye.html"}, {"t": "Погрузка и разгрузка", "k": "Услуга", "u": "usluga-pogruzka.html"}, {"t": "Дорожные и бетонные работы", "k": "Услуга", "u": "usluga-dorozhnye.html"}, {"t": "Подъём и монтаж", "k": "Услуга", "u": "usluga-podem.html"}, {"t": "Вывоз грунта и мусора", "k": "Услуга", "u": "usluga-vyvoz.html"}, {"t": "Доставка сыпучих", "k": "Услуга", "u": "usluga-syphuchie.html"}, {"t": "Грузоперевозки", "k": "Услуга", "u": "usluga-gruzoperevozki.html"}, {"t": "Перевозка техники", "k": "Услуга", "u": "usluga-perevozka.html"}, {"t": "Коммунальные работы", "k": "Услуга", "u": "usluga-kommunal.html"}, {"t": "Оборудование и быт", "k": "Услуга", "u": "usluga-oborudovanie.html"}, {"t": "Специальные работы", "k": "Услуга", "u": "usluga-spetraboty.html"}, {"t": "Автопарк", "k": "Услуга", "u": "usluga-avtopark.html"}, {"t": "Экскаватор-погрузчик 1 м³", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Экскаватор полноповоротный", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Экскаватор гусеничный", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Фронтальный погрузчик 2,5 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Фронтальный погрузчик 3 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Мини-погрузчик 0,5 м³", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Вибропогружатель", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Сваебой", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Буровая установка", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Мульчер", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Самосвал 15 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Самосвал 25 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Самосвал 30 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Самосвал 35 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Автовышка 22 м", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Автовышка 28 м", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Трал 60 т", "k": "Машина", "u": "usluga-perevozka.html"}, {"t": "Низкорамник 30 т", "k": "Машина", "u": "usluga-perevozka.html"}, {"t": "Бункеровоз 20 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Мини-погрузчик 0,4 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Экскаватор-погрузчик 1,3 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Каток", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Асфальтоукладчик", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Грейдер", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Бетононасос", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Автовышка 18 м", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Автокран 25 т", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Самосвал 20 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Бункеровоз 8 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Грузовик 1,5 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Грузовик 5 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Грузовик 10 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Фура 20 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Автоманипулятор 10 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Трал 40 т", "k": "Машина", "u": "usluga-perevozka.html"}, {"t": "Рефрижератор 20 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Бетономиксер 8 м³", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Бетономиксер 6 м³", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Негабарит", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Такелаж", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Ассенизатор 4 м³", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Подметально-уборочная", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Поливомоечная", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Эвакуатор", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Дизель-генератор", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Световая башня", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Компрессор", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Сварочный агрегат", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Мотопомпа", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Заправка топливом", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Бытовка", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Морской контейнер 40 футов", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Ёмкость для воды 5 м³", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Ёмкость для топлива 3 м³", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Морской контейнер 20 футов", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Биотуалет", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Строительные леса", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Опалубка", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Чистка колодцев", "k": "Машина", "u": "usluga-spetraboty.html"}, {"t": "Бурение скважин", "k": "Машина", "u": "usluga-spetraboty.html"}, {"t": "Спил деревьев", "k": "Машина", "u": "usluga-spetraboty.html"}, {"t": "Ремонт техники на выезде", "k": "Машина", "u": "usluga-spetraboty.html"}];</script>
-      <div class="svc-list" id="svcList">
-      <a class="svc" href="usluga-zemlyanye.html" data-words="земляные работы экскаваторы, погрузчики, сваебой, буровая. копка, планировка, снос. экскаватор-погрузчик 1 м³ экскаватор полноповоротный экскаватор гусеничный фронтальный погрузчик 2,5 м³ фронтальный погрузчик 3 м³ мини-погрузчик 0,5 м³ вибропогружатель сваебой буровая установка мульчер мини-погрузчик 0,4 м³ экскаватор-погрузчик 1,3 м³">
+      <script>window.TS_SUGGEST = [{"t": "Земляные работы", "k": "Услуга", "u": "usluga-zemlyanye.html"}, {"t": "Погрузка и разгрузка", "k": "Услуга", "u": "usluga-pogruzka.html"}, {"t": "Дорожные и бетонные работы", "k": "Услуга", "u": "usluga-dorozhnye.html"}, {"t": "Подъём и монтаж", "k": "Услуга", "u": "usluga-podem.html"}, {"t": "Вывоз грунта и мусора", "k": "Услуга", "u": "usluga-vyvoz.html"}, {"t": "Доставка сыпучих", "k": "Услуга", "u": "usluga-syphuchie.html"}, {"t": "Грузоперевозки", "k": "Услуга", "u": "usluga-gruzoperevozki.html"}, {"t": "Перевозка техники", "k": "Услуга", "u": "usluga-perevozka.html"}, {"t": "Коммунальные работы", "k": "Услуга", "u": "usluga-kommunal.html"}, {"t": "Оборудование", "k": "Услуга", "u": "usluga-oborudovanie.html"}, {"t": "Специальные работы", "k": "Услуга", "u": "usluga-spetraboty.html"}, {"t": "Автопарк", "k": "Услуга", "u": "usluga-avtopark.html"}, {"t": "Экскаватор-погрузчик 1 м³", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Экскаватор полноповоротный", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Экскаватор гусеничный", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Фронтальный погрузчик 2,5 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Фронтальный погрузчик 3 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Мини-погрузчик 0,5 м³", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Вибропогружатель", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Сваебой", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Буровая установка", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Мульчер", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Самосвал 15 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Самосвал 25 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Самосвал 30 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Самосвал 35 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Автовышка 22 м", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Автовышка 28 м", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Трал 60 т", "k": "Машина", "u": "usluga-perevozka.html"}, {"t": "Низкорамник 30 т", "k": "Машина", "u": "usluga-perevozka.html"}, {"t": "Бункеровоз 20 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Мини-погрузчик 0,4 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Экскаватор-погрузчик 1,3 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Каток", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Асфальтоукладчик", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Грейдер", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Бетононасос", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Автовышка 18 м", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Автокран 25 т", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Самосвал 20 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Бункеровоз 8 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Грузовик 1,5 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Грузовик 5 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Грузовик 10 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Фура 20 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Автоманипулятор 10 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Трал 40 т", "k": "Машина", "u": "usluga-perevozka.html"}, {"t": "Рефрижератор 20 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Бетономиксер 8 м³", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Бетономиксер 6 м³", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Негабарит", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Такелаж", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Ассенизатор 4 м³", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Подметально-уборочная", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Поливомоечная", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Эвакуатор", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Дизель-генератор", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Световая башня", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Компрессор", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Сварочный агрегат", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Мотопомпа", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Заправка топливом", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Бытовка", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Морской контейнер 40 футов", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Ёмкость для воды 5 м³", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Ёмкость для топлива 3 м³", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Морской контейнер 20 футов", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Биотуалет", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Строительные леса", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Опалубка", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Чистка колодцев", "k": "Машина", "u": "usluga-spetraboty.html"}, {"t": "Бурение скважин", "k": "Машина", "u": "usluga-spetraboty.html"}, {"t": "Спил деревьев", "k": "Машина", "u": "usluga-spetraboty.html"}, {"t": "Ремонт техники на выезде", "k": "Машина", "u": "usluga-spetraboty.html"}];</script>
+      <div id="svcList">
+<div class="svc-group"><div class="svc-cap">Техника с экипажем</div><div class="svc-list">      <a class="svc" href="usluga-zemlyanye.html" data-words="земляные работы экскаваторы, погрузчики, сваебой, буровая. копка, планировка, снос. экскаватор-погрузчик 1 м³ экскаватор полноповоротный экскаватор гусеничный фронтальный погрузчик 2,5 м³ фронтальный погрузчик 3 м³ мини-погрузчик 0,5 м³ вибропогружатель сваебой буровая установка мульчер мини-погрузчик 0,4 м³ экскаватор-погрузчик 1,3 м³">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="8" height="5" rx="1.5"/><path d="M11 12l6-5"/><path d="M17 7l-2 6"/><path d="M15 13h4v3h-4z"/><circle cx="5" cy="17.5" r="1.6"/><circle cx="9" cy="17.5" r="1.6"/></svg></span>
         <span class="txt"><h3>Земляные работы</h3><p>Экскаваторы, погрузчики, сваебой, буровая. Копка, планировка, снос.</p></span>
         <span class="right"><span class="from">от 16 500 ₽</span><span class="cnt">12 машин</span></span>
         <span class="arr">→</span>
-      </a>
-      <a class="svc" href="usluga-pogruzka.html" data-words="погрузка и разгрузка загрузить самосвал, поднять груз, отодвинуть. работа на час, без полной смены. экскаватор-погрузчик 1 м³ фронтальный погрузчик 2,5 м³ фронтальный погрузчик 3 м³ мини-погрузчик 0,5 м³ мини-погрузчик 0,4 м³ экскаватор-погрузчик 1,3 м³ автоманипулятор 10 т">
+      </a>      <a class="svc" href="usluga-pogruzka.html" data-words="погрузка и разгрузка загрузить самосвал, поднять груз, отодвинуть. работа на час, без полной смены. экскаватор-погрузчик 1 м³ фронтальный погрузчик 2,5 м³ фронтальный погрузчик 3 м³ мини-погрузчик 0,5 м³ мини-погрузчик 0,4 м³ экскаватор-погрузчик 1,3 м³ автоманипулятор 10 т">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="8" height="5" rx="1.5"/><path d="M11 12l6-5"/><path d="M17 7l-2 6"/><path d="M15 13h4v3h-4z"/><circle cx="5" cy="17.5" r="1.6"/><circle cx="9" cy="17.5" r="1.6"/></svg></span>
         <span class="txt"><h3>Погрузка и разгрузка</h3><p>Загрузить самосвал, поднять груз, отодвинуть. Работа на час, без полной смены.</p></span>
         <span class="right"><span class="from">от 5 000 ₽</span><span class="cnt">7 машин</span></span>
         <span class="arr">→</span>
-      </a>
-      <a class="svc" href="usluga-dorozhnye.html" data-words="дорожные и бетонные работы каток, асфальтоукладчик, грейдер, бетононасос. каток асфальтоукладчик грейдер бетононасос">
+      </a>      <a class="svc" href="usluga-dorozhnye.html" data-words="дорожные и бетонные работы каток, асфальтоукладчик, грейдер, бетононасос. каток асфальтоукладчик грейдер бетононасос">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="10" width="9" height="4" rx="1.5"/><circle cx="15" cy="15" r="4"/><circle cx="5" cy="16" r="1.6"/></svg></span>
         <span class="txt"><h3>Дорожные и бетонные работы</h3><p>Каток, асфальтоукладчик, грейдер, бетононасос.</p></span>
         <span class="right"><span class="from">от 14 000 ₽</span><span class="cnt">4 машины</span></span>
         <span class="arr">→</span>
-      </a>
-      <a class="svc" href="usluga-podem.html" data-words="подъём и монтаж автовышки и автокраны с оператором. монтаж, фасады, освещение. автовышка 22 м автовышка 28 м автовышка 18 м автокран 25 т">
+      </a>      <a class="svc" href="usluga-podem.html" data-words="подъём и монтаж автовышки и автокраны с оператором. монтаж, фасады, освещение. автовышка 22 м автовышка 28 м автовышка 18 м автокран 25 т">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h9"/><path d="M7 19V7l10-4"/><path d="M17 3v5"/><rect x="15" y="8" width="4" height="3" rx="1"/></svg></span>
         <span class="txt"><h3>Подъём и монтаж</h3><p>Автовышки и автокраны с оператором. Монтаж, фасады, освещение.</p></span>
         <span class="right"><span class="from">от 17 000 ₽</span><span class="cnt">4 машины</span></span>
         <span class="arr">→</span>
-      </a>
-      <a class="svc" href="usluga-vyvoz.html" data-words="вывоз грунта и мусора самосвалы и бункеровозы. вывоз по оссиг, талоны, полигоны. самосвал 15 м³ самосвал 25 м³ самосвал 30 м³ самосвал 35 м³ бункеровоз 20 м³ самосвал 20 м³ бункеровоз 8 м³">
+      </a>      <a class="svc" href="usluga-vyvoz.html" data-words="вывоз грунта и мусора самосвалы и бункеровозы. вывоз по оссиг, талоны, полигоны. самосвал 15 м³ самосвал 25 м³ самосвал 30 м³ самосвал 35 м³ бункеровоз 20 м³ самосвал 20 м³ бункеровоз 8 м³">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="12" height="7" rx="1.5"/><path d="M14 16v-5h4l3 4v1h-7"/><circle cx="6" cy="18" r="1.7"/><circle cx="11" cy="18" r="1.7"/><circle cx="18" cy="18" r="1.7"/></svg></span>
         <span class="txt"><h3>Вывоз грунта и мусора</h3><p>Самосвалы и бункеровозы. Вывоз по ОССиГ, талоны, полигоны.</p></span>
         <span class="right"><span class="from">от 9 500 ₽</span><span class="cnt">7 машин</span></span>
         <span class="arr">→</span>
-      </a>
-      <a class="svc" href="usluga-syphuchie.html" data-words="доставка сыпучих песок, щебень, пгс, чернозём, керамзит. самосвалом, на объект. самосвал 15 м³ самосвал 25 м³ самосвал 30 м³ самосвал 35 м³ самосвал 20 м³">
+      </a>      <a class="svc" href="usluga-syphuchie.html" data-words="доставка сыпучих песок, щебень, пгс, чернозём, керамзит. самосвалом, на объект. самосвал 15 м³ самосвал 25 м³ самосвал 30 м³ самосвал 35 м³ самосвал 20 м³">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg></span>
         <span class="txt"><h3>Доставка сыпучих</h3><p>Песок, щебень, ПГС, чернозём, керамзит. Самосвалом, на объект.</p></span>
         <span class="right"><span class="from">от 4 500 ₽</span><span class="cnt">5 машин</span></span>
         <span class="arr">→</span>
-      </a>
-      <a class="svc" href="usluga-gruzoperevozki.html" data-words="грузоперевозки от грузовика до фуры. тент, борт, рефрижератор, манипулятор. грузовик 1,5 т грузовик 5 т грузовик 10 т фура 20 т автоманипулятор 10 т рефрижератор 20 т бетономиксер 8 м³ бетономиксер 6 м³ негабарит такелаж">
+      </a>      <a class="svc" href="usluga-gruzoperevozki.html" data-words="грузоперевозки от грузовика до фуры. тент, борт, рефрижератор, манипулятор. грузовик 1,5 т грузовик 5 т грузовик 10 т фура 20 т автоманипулятор 10 т рефрижератор 20 т бетономиксер 8 м³ бетономиксер 6 м³ негабарит такелаж">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="12" height="7" rx="1.5"/><path d="M14 16v-5h4l3 4v1h-7"/><circle cx="6" cy="18" r="1.7"/><circle cx="11" cy="18" r="1.7"/><circle cx="18" cy="18" r="1.7"/></svg></span>
         <span class="txt"><h3>Грузоперевозки</h3><p>От грузовика до фуры. Тент, борт, рефрижератор, манипулятор.</p></span>
         <span class="right"><span class="from">от 6 500 ₽</span><span class="cnt">10 машин</span></span>
         <span class="arr">→</span>
-      </a>
-      <a class="svc" href="usluga-perevozka.html" data-words="перевозка техники трал и низкорамник. доставить технику на объект и увезти. трал 60 т низкорамник 30 т трал 40 т">
+      </a>      <a class="svc" href="usluga-perevozka.html" data-words="перевозка техники трал и низкорамник. доставить технику на объект и увезти. трал 60 т низкорамник 30 т трал 40 т">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="12" height="7" rx="1.5"/><path d="M14 16v-5h4l3 4v1h-7"/><circle cx="6" cy="18" r="1.7"/><circle cx="11" cy="18" r="1.7"/><circle cx="18" cy="18" r="1.7"/></svg></span>
         <span class="txt"><h3>Перевозка техники</h3><p>Трал и низкорамник. Доставить технику на объект и увезти.</p></span>
         <span class="right"><span class="from">от 25 000 ₽</span><span class="cnt">3 машины</span></span>
         <span class="arr">→</span>
-      </a>
-      <a class="svc" href="usluga-kommunal.html" data-words="коммунальные работы ассенизатор, уборка, полив, эвакуатор. ассенизатор 4 м³ подметально-уборочная поливомоечная эвакуатор">
+      </a>      <a class="svc" href="usluga-kommunal.html" data-words="коммунальные работы ассенизатор, уборка, полив, эвакуатор. ассенизатор 4 м³ подметально-уборочная поливомоечная эвакуатор">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="12" height="6" rx="3"/><path d="M14 14v-4h4l3 4"/><circle cx="6" cy="16" r="1.6"/><circle cx="12" cy="16" r="1.6"/><circle cx="18" cy="16" r="1.6"/></svg></span>
         <span class="txt"><h3>Коммунальные работы</h3><p>Ассенизатор, уборка, полив, эвакуатор.</p></span>
         <span class="right"><span class="from">от 5 000 ₽</span><span class="cnt">4 машины</span></span>
         <span class="arr">→</span>
-      </a>
-      <a class="svc" href="usluga-oborudovanie.html" data-words="оборудование и быт генераторы, компрессоры, бытовки, леса, опалубка. дизель-генератор световая башня компрессор сварочный агрегат мотопомпа заправка топливом бытовка морской контейнер 40 футов ёмкость для воды 5 м³ ёмкость для топлива 3 м³ морской контейнер 20 футов биотуалет строительные леса опалубка">
-        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L6 13h5l-1 9 7-11h-5z"/></svg></span>
-        <span class="txt"><h3>Оборудование и быт</h3><p>Генераторы, компрессоры, бытовки, леса, опалубка.</p></span>
-        <span class="right"><span class="from">от 1 200 ₽</span><span class="cnt">14 машин</span></span>
-        <span class="arr">→</span>
-      </a>
-      <a class="svc" href="usluga-spetraboty.html" data-words="специальные работы колодцы, бурение, спил деревьев, ремонт техники. чистка колодцев бурение скважин спил деревьев ремонт техники на выезде">
+      </a>      <a class="svc" href="usluga-spetraboty.html" data-words="специальные работы колодцы, бурение, спил деревьев, ремонт техники. чистка колодцев бурение скважин спил деревьев ремонт техники на выезде">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="7" height="5" rx="1.5"/><path d="M12.5 7v13"/></svg></span>
         <span class="txt"><h3>Специальные работы</h3><p>Колодцы, бурение, спил деревьев, ремонт техники.</p></span>
         <span class="right"><span class="from">от 6 000 ₽</span><span class="cnt">4 машины</span></span>
         <span class="arr">→</span>
-      </a>
-      <a class="svc" href="usluga-avtopark.html" data-words="автопарк комплект техники под задачу: экскаватор и самосвалы, асфальтовая бригада. ">
+      </a>      <a class="svc" href="usluga-avtopark.html" data-words="автопарк комплект техники под задачу: экскаватор и самосвалы, асфальтовая бригада. ">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="12" height="7" rx="1.5"/><path d="M14 16v-5h4l3 4v1h-7"/><circle cx="6" cy="18" r="1.7"/><circle cx="11" cy="18" r="1.7"/><circle cx="18" cy="18" r="1.7"/></svg></span>
         <span class="txt"><h3>Автопарк</h3><p>Комплект техники под задачу: экскаватор и самосвалы, асфальтовая бригада.</p></span>
         <span class="right"><span class="from">по запросу</span><span class="cnt">0 машин</span></span>
         <span class="arr">→</span>
-      </a>
+      </a></div></div><div class="svc-group"><div class="svc-cap">Оборудование</div><div class="svc-list">      <a class="svc" href="usluga-oborudovanie.html" data-words="оборудование генераторы, компрессоры, бытовки, контейнеры, леса, опалубка. дизель-генератор световая башня компрессор сварочный агрегат мотопомпа заправка топливом бытовка морской контейнер 40 футов ёмкость для воды 5 м³ ёмкость для топлива 3 м³ морской контейнер 20 футов биотуалет строительные леса опалубка">
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L6 13h5l-1 9 7-11h-5z"/></svg></span>
+        <span class="txt"><h3>Оборудование</h3><p>Генераторы, компрессоры, бытовки, контейнеры, леса, опалубка.</p></span>
+        <span class="right"><span class="from">от 1 200 ₽</span><span class="cnt">14 машин</span></span>
+        <span class="arr">→</span>
+      </a></div></div>
       </div>
       <div class="svc-empty" id="svcEmpty">Ничего не нашли. Оставьте заявку — подберём вручную и скажем, есть ли такая техника.<br><a class="btn btn-primary" href="zapros.html" style="display:inline-block;margin-top:14px">Оставить заявку</a></div>
     </div>
@@ -530,6 +538,7 @@ document.querySelectorAll('.region-chip').forEach(function(c){
 </script>
 <script src="phone.js"></script>
 <script src="auth.js"></script>
+<script src="location.js"></script>
 
 
 <script src="cities.js"></script>
@@ -552,6 +561,30 @@ document.querySelectorAll('.region-chip').forEach(function(c){
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+function pickRole(r){
+  try { localStorage.setItem('ts_role', r); } catch(e){}
+}
+</script>
 
 
 
@@ -602,6 +635,10 @@ document.querySelectorAll('.region-chip').forEach(function(c){
     rows.forEach(function(r){
       var hit = !ql || (r.dataset.words || '').indexOf(ql) !== -1;
       r.hidden = !hit; if (hit) shown++;
+    });
+    document.querySelectorAll('.svc-group').forEach(function(g){
+      var any = Array.prototype.slice.call(g.querySelectorAll('.svc')).some(function(r){ return !r.hidden; });
+      g.hidden = !any;
     });
     if (empty) empty.classList.toggle('show', shown === 0 && !!ql);
   }

@@ -49,7 +49,7 @@
   .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
   .eyebrow{
     display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:650;
-    color:#1f7a3d;background:#e8f6ec;border-radius:999px;padding:6px 12px;margin-bottom:20px;
+    color:#4a4540;background:#f2efec;border-radius:999px;padding:6px 12px;margin-bottom:20px;
   }
   .dot{width:7px;height:7px;border-radius:50%;background:#22a04a;display:inline-block}
   .lead{font-size:clamp(16px,1.6vw,19px);color:var(--muted);margin-top:18px;max-width:34em}
@@ -857,6 +857,62 @@ footer .logo-img{height:40px;margin-top:0}
   border-radius:14px;padding:14px;margin:0 0 24px}
 .quick .btn{flex:1;min-width:160px;text-align:center}
 
+/* ---------- выбор роли на главной ---------- */
+.role-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 22px;max-width:460px}
+.rp{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;transition:border-color .15s, box-shadow .15s}
+.rp b{display:block;font-size:15px;color:var(--ink)}
+.rp span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.rp:hover{border-color:#FF6B00}
+.rp.on{border-color:#141414;box-shadow:0 12px 28px -20px rgba(0,0,0,.5)}
+@media(max-width:520px){.role-pick{grid-template-columns:1fr}}
+
+/* ---------- группы в подсказках ---------- */
+.sg-group{font-size:11px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--muted);padding:9px 14px 5px;background:#faf8f6}
+
+/* ---------- группы услуг ---------- */
+.svc-cap{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);margin:6px 0 10px}
+.svc-group + .svc-group{margin-top:26px}
+
+/* четыре карточки роли */
+.role-pick{grid-template-columns:1fr 1fr}
+@media(max-width:520px){.role-pick{grid-template-columns:1fr}}
+
+/* ---------- поиск оборудования ---------- */
+.eq-search{margin:18px 0 14px}
+.eq-search .inp2{font-size:17px;padding:14px 16px}
+.eq-cap{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.eq-hints .chip{margin:0 6px 6px 0}
+.eq-empty{background:#faf8f6;border-radius:12px;padding:18px;font-size:14px;color:var(--muted);text-align:center}
+.eq-empty a{color:#B35400;font-weight:700}
+
+/* радиус и метаданные поиска оборудования */
+.eq-radius{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin:0 0 16px}
+.eq-radius select{font-size:14px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.m-meta{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* ---------- местоположение ---------- */
+.loc-btn{display:inline-flex;align-items:center;gap:7px;background:none;border:1px solid var(--line);
+  border-radius:999px;padding:8px 13px;font:inherit;font-size:13px;font-weight:650;color:var(--ink);
+  cursor:pointer;max-width:260px;white-space:nowrap;overflow:hidden}
+.loc-btn span{overflow:hidden;text-overflow:ellipsis}
+.loc-btn:hover{border-color:#FF6B00;color:#B35400}
+.loc-btn.has-point{border-color:#141414}
+.modal-loc{max-width:520px}
+.loc-map{position:relative;height:220px;border-radius:14px;background:#eef1ec;overflow:hidden;
+  margin:14px 0;cursor:crosshair;border:1px solid var(--line)}
+.loc-grid{position:absolute;inset:0;
+  background-image:linear-gradient(#dfe4dc 1px,transparent 1px),linear-gradient(90deg,#dfe4dc 1px,transparent 1px);
+  background-size:34px 34px}
+.loc-pin{position:absolute;width:34px;height:34px;border-radius:50%;background:#FF6B00;
+  display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);
+  box-shadow:0 6px 18px -6px rgba(255,107,0,.8)}
+.loc-hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:#5a544e;background:rgba(255,255,255,.9);
+  border-radius:8px;padding:5px 9px}
+@media(max-width:760px){.loc-btn{font-size:0;padding:8px 10px}.loc-btn svg{width:16px;height:16px}}
+
 /* SPA-обёртка */
 .ts-page[hidden]{display:none}
 </style>
@@ -1246,6 +1302,7 @@ function preview(){
 
 </script>
 <script src="auth.js"></script>
+<script src="location.js"></script>
 
 </div>
 <div class="ts-page" id="p-chat" hidden>
@@ -1389,6 +1446,7 @@ document.getElementById('msg').addEventListener('keydown', function(e){
 });
 </script>
 <script src="auth.js"></script>
+<script src="location.js"></script>
 
 </div>
 <div class="ts-page" id="p-dobavit" hidden>
@@ -2323,11 +2381,18 @@ function updateSpec(){
 var typeInput = document.getElementById('typeQ');
 var box = document.getElementById('sugg');
 
+var EQUIPMENT = ['Бытовка','Морской контейнер (под склад)','Биотуалет','Ёмкость для воды/топливо',
+  'Строительные леса','Опалубка','Дизель-генератор','Световая башня','Компрессор',
+  'Сварочный агрегат','Мотопомпа','Заправка топливом'];
+
 function poolNames(){
   return ['Автопарк'].concat(Object.keys(TYPE_MAP));
 }
 
 function hideSugg(){ box.style.display = 'none'; }
+
+var SCOPE = '';
+try { SCOPE = (new URLSearchParams(location.search).get('scope') || ''); } catch(e){}
 
 function renderSugg(){
   var norm = function(s){ return (s || '').toLowerCase().replace(/ё/g, 'е'); };
@@ -2339,7 +2404,10 @@ function renderSugg(){
     if (lx.indexOf(q) === 0) starts.push(x);
     else if (lx.indexOf(q) > 0) has.push(x);
   });
-  var found = starts.concat(has).slice(0, 10);
+  var found = starts.concat(has);
+  if (SCOPE === 'tech') found = found.filter(function(x){ return EQUIPMENT.indexOf(x) === -1; });
+  if (SCOPE === 'equip') found = found.filter(function(x){ return EQUIPMENT.indexOf(x) > -1 || x === 'Автопарк'; });
+  found = found.slice(0, 12);
   if (!found.length){
     var qq = norm(typeInput.value).trim();
     if (qq.indexOf('автопарк') > -1){
@@ -2348,9 +2416,17 @@ function renderSugg(){
       box.innerHTML = '<div class="sg-empty">Не нашли — так и напишите, добавим вручную</div>';
     }
   } else {
-    box.innerHTML = found.map(function(x){
-      return '<button type="button" class="sg-item" data-v="' + x.replace(/"/g,'&quot;') + '">' + x + '</button>';
-    }).join('');
+    var tech = found.filter(function(x){ return EQUIPMENT.indexOf(x) === -1; });
+    var eq   = found.filter(function(x){ return EQUIPMENT.indexOf(x) > -1; });
+    function items(list){
+      return list.map(function(x){
+        return '<button type="button" class="sg-item" data-v="' + x.replace(/"/g,'&quot;') + '">' + x + '</button>';
+      }).join('');
+    }
+    var html = '';
+    if (tech.length) html += '<div class="sg-group">Техника с экипажем</div>' + items(tech);
+    if (eq.length)   html += '<div class="sg-group">Оборудование</div>' + items(eq);
+    box.innerHTML = html;
   }
   box.style.display = 'block';
 }
@@ -2534,6 +2610,7 @@ function go(n){
 }
 </script>
 <script src="auth.js"></script>
+<script src="location.js"></script>
 
 </div>
 <div class="ts-page" id="p-gorod-ekb" hidden>
@@ -2673,6 +2750,7 @@ function go(n){
 
 <script src="phone.js"></script>
 <script src="auth.js"></script>
+<script src="location.js"></script>
 <script src="cities.js"></script>
 
 </div>
@@ -2813,6 +2891,7 @@ function go(n){
 
 <script src="phone.js"></script>
 <script src="auth.js"></script>
+<script src="location.js"></script>
 <script src="cities.js"></script>
 
 </div>
@@ -2953,6 +3032,7 @@ function go(n){
 
 <script src="phone.js"></script>
 <script src="auth.js"></script>
+<script src="location.js"></script>
 <script src="cities.js"></script>
 
 </div>
@@ -3093,6 +3173,7 @@ function go(n){
 
 <script src="phone.js"></script>
 <script src="auth.js"></script>
+<script src="location.js"></script>
 <script src="cities.js"></script>
 
 </div>
@@ -3233,6 +3314,7 @@ function go(n){
 
 <script src="phone.js"></script>
 <script src="auth.js"></script>
+<script src="location.js"></script>
 <script src="cities.js"></script>
 
 <script>
@@ -3270,7 +3352,26 @@ function go(n){
   <div class="wrap hero">
     <div class="hero-grid">
       <div>
-        <div class="eyebrow"><span class="dot"></span> Есть свободные машины на завтра</div>
+        <div class="eyebrow"><span class="dot"></span> 62 машин · 12 услуг · Москва и область · подача от 2 часов</div>
+        <div class="role-pick">
+          <a class="rp on" href="#services" onclick="pickRole('zakaz')">
+            <b>Ищу технику</b>
+            <span>Заказать машину на объект</span>
+          </a>
+          <a class="rp" href="dobavit.html?scope=tech" onclick="pickRole('ispoln')">
+            <b>Сдаю технику</b>
+            <span>Разместить свою машину</span>
+          </a>
+          <a class="rp" href="#oborudovanie" onclick="pickRole('equip')">
+            <b>Ищу оборудование</b>
+            <span>Генератор, бытовка, компрессор, леса</span>
+          </a>
+          <a class="rp" href="dobavit.html?scope=equip" onclick="pickRole('equip-out')">
+            <b>Предлагаю оборудование</b>
+            <span>Сдать в аренду или продать</span>
+          </a>
+        </div>
+
         <h1>Любая техника с оператором — на ваш объект</h1>
         <p class="lead">Экскаваторы, самосвалы, вышки, краны, вывоз грунта и мусора, доставка сыпучих. Оператор, топливо и подача — в цене. Цену фиксируем до выезда.</p>
         <div class="price-line">
@@ -3314,80 +3415,69 @@ function go(n){
         <input class="svc-search" id="svcSearch" type="search" placeholder="Найти: песок, автовышка, бетон…" autocomplete="off">
         <div class="suggest" id="suggest"></div>
       </div>
-      <script>window.TS_SUGGEST = [{"t": "Земляные работы", "k": "Услуга", "u": "usluga-zemlyanye.html"}, {"t": "Погрузка и разгрузка", "k": "Услуга", "u": "usluga-pogruzka.html"}, {"t": "Дорожные и бетонные работы", "k": "Услуга", "u": "usluga-dorozhnye.html"}, {"t": "Подъём и монтаж", "k": "Услуга", "u": "usluga-podem.html"}, {"t": "Вывоз грунта и мусора", "k": "Услуга", "u": "usluga-vyvoz.html"}, {"t": "Доставка сыпучих", "k": "Услуга", "u": "usluga-syphuchie.html"}, {"t": "Грузоперевозки", "k": "Услуга", "u": "usluga-gruzoperevozki.html"}, {"t": "Перевозка техники", "k": "Услуга", "u": "usluga-perevozka.html"}, {"t": "Коммунальные работы", "k": "Услуга", "u": "usluga-kommunal.html"}, {"t": "Оборудование и быт", "k": "Услуга", "u": "usluga-oborudovanie.html"}, {"t": "Специальные работы", "k": "Услуга", "u": "usluga-spetraboty.html"}, {"t": "Автопарк", "k": "Услуга", "u": "usluga-avtopark.html"}, {"t": "Экскаватор-погрузчик 1 м³", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Экскаватор полноповоротный", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Экскаватор гусеничный", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Фронтальный погрузчик 2,5 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Фронтальный погрузчик 3 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Мини-погрузчик 0,5 м³", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Вибропогружатель", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Сваебой", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Буровая установка", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Мульчер", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Самосвал 15 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Самосвал 25 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Самосвал 30 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Самосвал 35 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Автовышка 22 м", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Автовышка 28 м", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Трал 60 т", "k": "Машина", "u": "usluga-perevozka.html"}, {"t": "Низкорамник 30 т", "k": "Машина", "u": "usluga-perevozka.html"}, {"t": "Бункеровоз 20 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Мини-погрузчик 0,4 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Экскаватор-погрузчик 1,3 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Каток", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Асфальтоукладчик", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Грейдер", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Бетононасос", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Автовышка 18 м", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Автокран 25 т", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Самосвал 20 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Бункеровоз 8 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Грузовик 1,5 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Грузовик 5 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Грузовик 10 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Фура 20 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Автоманипулятор 10 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Трал 40 т", "k": "Машина", "u": "usluga-perevozka.html"}, {"t": "Рефрижератор 20 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Бетономиксер 8 м³", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Бетономиксер 6 м³", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Негабарит", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Такелаж", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Ассенизатор 4 м³", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Подметально-уборочная", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Поливомоечная", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Эвакуатор", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Дизель-генератор", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Световая башня", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Компрессор", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Сварочный агрегат", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Мотопомпа", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Заправка топливом", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Бытовка", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Морской контейнер 40 футов", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Ёмкость для воды 5 м³", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Ёмкость для топлива 3 м³", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Морской контейнер 20 футов", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Биотуалет", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Строительные леса", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Опалубка", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Чистка колодцев", "k": "Машина", "u": "usluga-spetraboty.html"}, {"t": "Бурение скважин", "k": "Машина", "u": "usluga-spetraboty.html"}, {"t": "Спил деревьев", "k": "Машина", "u": "usluga-spetraboty.html"}, {"t": "Ремонт техники на выезде", "k": "Машина", "u": "usluga-spetraboty.html"}];</script>
-      <div class="svc-list" id="svcList">
-      <a class="svc" href="#usluga-zemlyanye" data-words="земляные работы экскаваторы, погрузчики, сваебой, буровая. копка, планировка, снос. экскаватор-погрузчик 1 м³ экскаватор полноповоротный экскаватор гусеничный фронтальный погрузчик 2,5 м³ фронтальный погрузчик 3 м³ мини-погрузчик 0,5 м³ вибропогружатель сваебой буровая установка мульчер мини-погрузчик 0,4 м³ экскаватор-погрузчик 1,3 м³">
+      <script>window.TS_SUGGEST = [{"t": "Земляные работы", "k": "Услуга", "u": "usluga-zemlyanye.html"}, {"t": "Погрузка и разгрузка", "k": "Услуга", "u": "usluga-pogruzka.html"}, {"t": "Дорожные и бетонные работы", "k": "Услуга", "u": "usluga-dorozhnye.html"}, {"t": "Подъём и монтаж", "k": "Услуга", "u": "usluga-podem.html"}, {"t": "Вывоз грунта и мусора", "k": "Услуга", "u": "usluga-vyvoz.html"}, {"t": "Доставка сыпучих", "k": "Услуга", "u": "usluga-syphuchie.html"}, {"t": "Грузоперевозки", "k": "Услуга", "u": "usluga-gruzoperevozki.html"}, {"t": "Перевозка техники", "k": "Услуга", "u": "usluga-perevozka.html"}, {"t": "Коммунальные работы", "k": "Услуга", "u": "usluga-kommunal.html"}, {"t": "Оборудование", "k": "Услуга", "u": "usluga-oborudovanie.html"}, {"t": "Специальные работы", "k": "Услуга", "u": "usluga-spetraboty.html"}, {"t": "Автопарк", "k": "Услуга", "u": "usluga-avtopark.html"}, {"t": "Экскаватор-погрузчик 1 м³", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Экскаватор полноповоротный", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Экскаватор гусеничный", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Фронтальный погрузчик 2,5 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Фронтальный погрузчик 3 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Мини-погрузчик 0,5 м³", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Вибропогружатель", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Сваебой", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Буровая установка", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Мульчер", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Самосвал 15 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Самосвал 25 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Самосвал 30 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Самосвал 35 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Автовышка 22 м", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Автовышка 28 м", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Трал 60 т", "k": "Машина", "u": "usluga-perevozka.html"}, {"t": "Низкорамник 30 т", "k": "Машина", "u": "usluga-perevozka.html"}, {"t": "Бункеровоз 20 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Мини-погрузчик 0,4 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Экскаватор-погрузчик 1,3 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Каток", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Асфальтоукладчик", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Грейдер", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Бетононасос", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Автовышка 18 м", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Автокран 25 т", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Самосвал 20 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Бункеровоз 8 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Грузовик 1,5 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Грузовик 5 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Грузовик 10 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Фура 20 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Автоманипулятор 10 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Трал 40 т", "k": "Машина", "u": "usluga-perevozka.html"}, {"t": "Рефрижератор 20 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Бетономиксер 8 м³", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Бетономиксер 6 м³", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Негабарит", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Такелаж", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Ассенизатор 4 м³", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Подметально-уборочная", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Поливомоечная", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Эвакуатор", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Дизель-генератор", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Световая башня", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Компрессор", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Сварочный агрегат", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Мотопомпа", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Заправка топливом", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Бытовка", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Морской контейнер 40 футов", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Ёмкость для воды 5 м³", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Ёмкость для топлива 3 м³", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Морской контейнер 20 футов", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Биотуалет", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Строительные леса", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Опалубка", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Чистка колодцев", "k": "Машина", "u": "usluga-spetraboty.html"}, {"t": "Бурение скважин", "k": "Машина", "u": "usluga-spetraboty.html"}, {"t": "Спил деревьев", "k": "Машина", "u": "usluga-spetraboty.html"}, {"t": "Ремонт техники на выезде", "k": "Машина", "u": "usluga-spetraboty.html"}];</script>
+      <div id="svcList">
+<div class="svc-group"><div class="svc-cap">Техника с экипажем</div><div class="svc-list">      <a class="svc" href="#usluga-zemlyanye" data-words="земляные работы экскаваторы, погрузчики, сваебой, буровая. копка, планировка, снос. экскаватор-погрузчик 1 м³ экскаватор полноповоротный экскаватор гусеничный фронтальный погрузчик 2,5 м³ фронтальный погрузчик 3 м³ мини-погрузчик 0,5 м³ вибропогружатель сваебой буровая установка мульчер мини-погрузчик 0,4 м³ экскаватор-погрузчик 1,3 м³">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="8" height="5" rx="1.5"/><path d="M11 12l6-5"/><path d="M17 7l-2 6"/><path d="M15 13h4v3h-4z"/><circle cx="5" cy="17.5" r="1.6"/><circle cx="9" cy="17.5" r="1.6"/></svg></span>
         <span class="txt"><h3>Земляные работы</h3><p>Экскаваторы, погрузчики, сваебой, буровая. Копка, планировка, снос.</p></span>
         <span class="right"><span class="from">от 16 500 ₽</span><span class="cnt">12 машин</span></span>
         <span class="arr">→</span>
-      </a>
-      <a class="svc" href="#usluga-pogruzka" data-words="погрузка и разгрузка загрузить самосвал, поднять груз, отодвинуть. работа на час, без полной смены. экскаватор-погрузчик 1 м³ фронтальный погрузчик 2,5 м³ фронтальный погрузчик 3 м³ мини-погрузчик 0,5 м³ мини-погрузчик 0,4 м³ экскаватор-погрузчик 1,3 м³ автоманипулятор 10 т">
+      </a>      <a class="svc" href="#usluga-pogruzka" data-words="погрузка и разгрузка загрузить самосвал, поднять груз, отодвинуть. работа на час, без полной смены. экскаватор-погрузчик 1 м³ фронтальный погрузчик 2,5 м³ фронтальный погрузчик 3 м³ мини-погрузчик 0,5 м³ мини-погрузчик 0,4 м³ экскаватор-погрузчик 1,3 м³ автоманипулятор 10 т">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="8" height="5" rx="1.5"/><path d="M11 12l6-5"/><path d="M17 7l-2 6"/><path d="M15 13h4v3h-4z"/><circle cx="5" cy="17.5" r="1.6"/><circle cx="9" cy="17.5" r="1.6"/></svg></span>
         <span class="txt"><h3>Погрузка и разгрузка</h3><p>Загрузить самосвал, поднять груз, отодвинуть. Работа на час, без полной смены.</p></span>
         <span class="right"><span class="from">от 5 000 ₽</span><span class="cnt">7 машин</span></span>
         <span class="arr">→</span>
-      </a>
-      <a class="svc" href="#usluga-dorozhnye" data-words="дорожные и бетонные работы каток, асфальтоукладчик, грейдер, бетононасос. каток асфальтоукладчик грейдер бетононасос">
+      </a>      <a class="svc" href="#usluga-dorozhnye" data-words="дорожные и бетонные работы каток, асфальтоукладчик, грейдер, бетононасос. каток асфальтоукладчик грейдер бетононасос">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="10" width="9" height="4" rx="1.5"/><circle cx="15" cy="15" r="4"/><circle cx="5" cy="16" r="1.6"/></svg></span>
         <span class="txt"><h3>Дорожные и бетонные работы</h3><p>Каток, асфальтоукладчик, грейдер, бетононасос.</p></span>
         <span class="right"><span class="from">от 14 000 ₽</span><span class="cnt">4 машины</span></span>
         <span class="arr">→</span>
-      </a>
-      <a class="svc" href="#usluga-podem" data-words="подъём и монтаж автовышки и автокраны с оператором. монтаж, фасады, освещение. автовышка 22 м автовышка 28 м автовышка 18 м автокран 25 т">
+      </a>      <a class="svc" href="#usluga-podem" data-words="подъём и монтаж автовышки и автокраны с оператором. монтаж, фасады, освещение. автовышка 22 м автовышка 28 м автовышка 18 м автокран 25 т">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h9"/><path d="M7 19V7l10-4"/><path d="M17 3v5"/><rect x="15" y="8" width="4" height="3" rx="1"/></svg></span>
         <span class="txt"><h3>Подъём и монтаж</h3><p>Автовышки и автокраны с оператором. Монтаж, фасады, освещение.</p></span>
         <span class="right"><span class="from">от 17 000 ₽</span><span class="cnt">4 машины</span></span>
         <span class="arr">→</span>
-      </a>
-      <a class="svc" href="#usluga-vyvoz" data-words="вывоз грунта и мусора самосвалы и бункеровозы. вывоз по оссиг, талоны, полигоны. самосвал 15 м³ самосвал 25 м³ самосвал 30 м³ самосвал 35 м³ бункеровоз 20 м³ самосвал 20 м³ бункеровоз 8 м³">
+      </a>      <a class="svc" href="#usluga-vyvoz" data-words="вывоз грунта и мусора самосвалы и бункеровозы. вывоз по оссиг, талоны, полигоны. самосвал 15 м³ самосвал 25 м³ самосвал 30 м³ самосвал 35 м³ бункеровоз 20 м³ самосвал 20 м³ бункеровоз 8 м³">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="12" height="7" rx="1.5"/><path d="M14 16v-5h4l3 4v1h-7"/><circle cx="6" cy="18" r="1.7"/><circle cx="11" cy="18" r="1.7"/><circle cx="18" cy="18" r="1.7"/></svg></span>
         <span class="txt"><h3>Вывоз грунта и мусора</h3><p>Самосвалы и бункеровозы. Вывоз по ОССиГ, талоны, полигоны.</p></span>
         <span class="right"><span class="from">от 9 500 ₽</span><span class="cnt">7 машин</span></span>
         <span class="arr">→</span>
-      </a>
-      <a class="svc" href="#usluga-syphuchie" data-words="доставка сыпучих песок, щебень, пгс, чернозём, керамзит. самосвалом, на объект. самосвал 15 м³ самосвал 25 м³ самосвал 30 м³ самосвал 35 м³ самосвал 20 м³">
+      </a>      <a class="svc" href="#usluga-syphuchie" data-words="доставка сыпучих песок, щебень, пгс, чернозём, керамзит. самосвалом, на объект. самосвал 15 м³ самосвал 25 м³ самосвал 30 м³ самосвал 35 м³ самосвал 20 м³">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg></span>
         <span class="txt"><h3>Доставка сыпучих</h3><p>Песок, щебень, ПГС, чернозём, керамзит. Самосвалом, на объект.</p></span>
         <span class="right"><span class="from">от 4 500 ₽</span><span class="cnt">5 машин</span></span>
         <span class="arr">→</span>
-      </a>
-      <a class="svc" href="#usluga-gruzoperevozki" data-words="грузоперевозки от грузовика до фуры. тент, борт, рефрижератор, манипулятор. грузовик 1,5 т грузовик 5 т грузовик 10 т фура 20 т автоманипулятор 10 т рефрижератор 20 т бетономиксер 8 м³ бетономиксер 6 м³ негабарит такелаж">
+      </a>      <a class="svc" href="#usluga-gruzoperevozki" data-words="грузоперевозки от грузовика до фуры. тент, борт, рефрижератор, манипулятор. грузовик 1,5 т грузовик 5 т грузовик 10 т фура 20 т автоманипулятор 10 т рефрижератор 20 т бетономиксер 8 м³ бетономиксер 6 м³ негабарит такелаж">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="12" height="7" rx="1.5"/><path d="M14 16v-5h4l3 4v1h-7"/><circle cx="6" cy="18" r="1.7"/><circle cx="11" cy="18" r="1.7"/><circle cx="18" cy="18" r="1.7"/></svg></span>
         <span class="txt"><h3>Грузоперевозки</h3><p>От грузовика до фуры. Тент, борт, рефрижератор, манипулятор.</p></span>
         <span class="right"><span class="from">от 6 500 ₽</span><span class="cnt">10 машин</span></span>
         <span class="arr">→</span>
-      </a>
-      <a class="svc" href="#usluga-perevozka" data-words="перевозка техники трал и низкорамник. доставить технику на объект и увезти. трал 60 т низкорамник 30 т трал 40 т">
+      </a>      <a class="svc" href="#usluga-perevozka" data-words="перевозка техники трал и низкорамник. доставить технику на объект и увезти. трал 60 т низкорамник 30 т трал 40 т">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="12" height="7" rx="1.5"/><path d="M14 16v-5h4l3 4v1h-7"/><circle cx="6" cy="18" r="1.7"/><circle cx="11" cy="18" r="1.7"/><circle cx="18" cy="18" r="1.7"/></svg></span>
         <span class="txt"><h3>Перевозка техники</h3><p>Трал и низкорамник. Доставить технику на объект и увезти.</p></span>
         <span class="right"><span class="from">от 25 000 ₽</span><span class="cnt">3 машины</span></span>
         <span class="arr">→</span>
-      </a>
-      <a class="svc" href="#usluga-kommunal" data-words="коммунальные работы ассенизатор, уборка, полив, эвакуатор. ассенизатор 4 м³ подметально-уборочная поливомоечная эвакуатор">
+      </a>      <a class="svc" href="#usluga-kommunal" data-words="коммунальные работы ассенизатор, уборка, полив, эвакуатор. ассенизатор 4 м³ подметально-уборочная поливомоечная эвакуатор">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="12" height="6" rx="3"/><path d="M14 14v-4h4l3 4"/><circle cx="6" cy="16" r="1.6"/><circle cx="12" cy="16" r="1.6"/><circle cx="18" cy="16" r="1.6"/></svg></span>
         <span class="txt"><h3>Коммунальные работы</h3><p>Ассенизатор, уборка, полив, эвакуатор.</p></span>
         <span class="right"><span class="from">от 5 000 ₽</span><span class="cnt">4 машины</span></span>
         <span class="arr">→</span>
-      </a>
-      <a class="svc" href="#usluga-oborudovanie" data-words="оборудование и быт генераторы, компрессоры, бытовки, леса, опалубка. дизель-генератор световая башня компрессор сварочный агрегат мотопомпа заправка топливом бытовка морской контейнер 40 футов ёмкость для воды 5 м³ ёмкость для топлива 3 м³ морской контейнер 20 футов биотуалет строительные леса опалубка">
-        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L6 13h5l-1 9 7-11h-5z"/></svg></span>
-        <span class="txt"><h3>Оборудование и быт</h3><p>Генераторы, компрессоры, бытовки, леса, опалубка.</p></span>
-        <span class="right"><span class="from">от 1 200 ₽</span><span class="cnt">14 машин</span></span>
-        <span class="arr">→</span>
-      </a>
-      <a class="svc" href="#usluga-spetraboty" data-words="специальные работы колодцы, бурение, спил деревьев, ремонт техники. чистка колодцев бурение скважин спил деревьев ремонт техники на выезде">
+      </a>      <a class="svc" href="#usluga-spetraboty" data-words="специальные работы колодцы, бурение, спил деревьев, ремонт техники. чистка колодцев бурение скважин спил деревьев ремонт техники на выезде">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="7" height="5" rx="1.5"/><path d="M12.5 7v13"/></svg></span>
         <span class="txt"><h3>Специальные работы</h3><p>Колодцы, бурение, спил деревьев, ремонт техники.</p></span>
         <span class="right"><span class="from">от 6 000 ₽</span><span class="cnt">4 машины</span></span>
         <span class="arr">→</span>
-      </a>
-      <a class="svc" href="#usluga-avtopark" data-words="автопарк комплект техники под задачу: экскаватор и самосвалы, асфальтовая бригада. ">
+      </a>      <a class="svc" href="#usluga-avtopark" data-words="автопарк комплект техники под задачу: экскаватор и самосвалы, асфальтовая бригада. ">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="12" height="7" rx="1.5"/><path d="M14 16v-5h4l3 4v1h-7"/><circle cx="6" cy="18" r="1.7"/><circle cx="11" cy="18" r="1.7"/><circle cx="18" cy="18" r="1.7"/></svg></span>
         <span class="txt"><h3>Автопарк</h3><p>Комплект техники под задачу: экскаватор и самосвалы, асфальтовая бригада.</p></span>
         <span class="right"><span class="from">по запросу</span><span class="cnt">0 машин</span></span>
         <span class="arr">→</span>
-      </a>
+      </a></div></div><div class="svc-group"><div class="svc-cap">Оборудование</div><div class="svc-list">      <a class="svc" href="#usluga-oborudovanie" data-words="оборудование генераторы, компрессоры, бытовки, контейнеры, леса, опалубка. дизель-генератор световая башня компрессор сварочный агрегат мотопомпа заправка топливом бытовка морской контейнер 40 футов ёмкость для воды 5 м³ ёмкость для топлива 3 м³ морской контейнер 20 футов биотуалет строительные леса опалубка">
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L6 13h5l-1 9 7-11h-5z"/></svg></span>
+        <span class="txt"><h3>Оборудование</h3><p>Генераторы, компрессоры, бытовки, контейнеры, леса, опалубка.</p></span>
+        <span class="right"><span class="from">от 1 200 ₽</span><span class="cnt">14 машин</span></span>
+        <span class="arr">→</span>
+      </a></div></div>
       </div>
       <div class="svc-empty" id="svcEmpty">Ничего не нашли. Оставьте заявку — подберём вручную и скажем, есть ли такая техника.<br><a class="btn btn-primary" href="#zapros" style="display:inline-block;margin-top:14px">Оставить заявку</a></div>
     </div>
@@ -3770,6 +3860,7 @@ document.querySelectorAll('.region-chip').forEach(function(c){
 </script>
 <script src="phone.js"></script>
 <script src="auth.js"></script>
+<script src="location.js"></script>
 
 
 <script src="cities.js"></script>
@@ -3792,6 +3883,30 @@ document.querySelectorAll('.region-chip').forEach(function(c){
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+function pickRole(r){
+  try { localStorage.setItem('ts_role', r); } catch(e){}
+}
+</script>
 
 
 
@@ -3842,6 +3957,10 @@ document.querySelectorAll('.region-chip').forEach(function(c){
     rows.forEach(function(r){
       var hit = !ql || (r.dataset.words || '').indexOf(ql) !== -1;
       r.hidden = !hit; if (hit) shown++;
+    });
+    document.querySelectorAll('.svc-group').forEach(function(g){
+      var any = Array.prototype.slice.call(g.querySelectorAll('.svc')).some(function(r){ return !r.hidden; });
+      g.hidden = !any;
     });
     if (empty) empty.classList.toggle('show', shown === 0 && !!ql);
   }
@@ -4147,6 +4266,7 @@ function extras(n){
 
 <script src="phone.js"></script>
 <script src="auth.js"></script>
+<script src="location.js"></script>
 <script src="cities.js"></script>
 
 </div>
@@ -4354,6 +4474,7 @@ function setState(btn, mode){
 }
 </script>
 <script src="auth.js"></script>
+<script src="location.js"></script>
 <script src="cities.js"></script>
 
 </div>
@@ -4494,7 +4615,81 @@ function setState(btn, mode){
 
 <script src="phone.js"></script>
 <script src="auth.js"></script>
+<script src="location.js"></script>
 <script src="cities.js"></script>
+
+</div>
+<div class="ts-page" id="p-lyudi" hidden>
+
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">
+      <img src="logo-full.png" alt="Машрут" class="logo-img">
+    </div>
+    <div class="spacer"></div>
+    <a class="btn btn-ghost" href="#index">На главную</a>
+  </div>
+</header>
+
+<main class="auth-wrap">
+  <div class="auth" style="max-width:560px">
+
+    <div id="ishu-lyudey">
+      <h1>Ищу людей</h1>
+      <p class="sub">Бригада на объект, сварщик, машинист, инженер, специалист ПТО. Раздел готовим — собираем заявки вручную.</p>
+
+      <div class="field">
+        <label for="who">Кто нужен</label>
+        <input class="inp2" id="who" type="text" style="margin-top:0" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="when">Когда</label>
+        <input class="inp2" id="when" type="text" style="margin-top:0" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="tel1">Телефон</label>
+        <input class="inp2" id="tel1" type="tel" style="margin-top:0">
+      </div>
+
+      <button class="btn btn-primary" onclick="send('Ищу людей')">Оставить заявку</button>
+    </div>
+
+    <div id="ishu-rabotu" style="margin-top:48px">
+      <h1>Ищу работу</h1>
+      <p class="sub">Машинист, сварщик, монтажник, инженер, ПТО. Раздел готовим — собираем заявки вручную.</p>
+
+      <div class="field">
+        <label for="role">Кто вы и что умеете</label>
+        <input class="inp2" id="role" type="text" style="margin-top:0" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="docs">Допуски и разряды</label>
+        <input class="inp2" id="docs" type="text" style="margin-top:0" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="tel2">Телефон</label>
+        <input class="inp2" id="tel2" type="tel" style="margin-top:0">
+      </div>
+
+      <button class="btn btn-primary" onclick="send('Ищу работу')">Оставить заявку</button>
+    </div>
+
+  </div>
+</main>
+
+<script>
+function send(what){
+  alert(what + ' — заявка принята. Перезвоним.');
+}
+</script>
+<script src="phone.js"></script>
+<script src="auth.js"></script>
+<script src="location.js"></script>
 
 </div>
 <div class="ts-page" id="p-max" hidden>
@@ -4707,7 +4902,113 @@ function setState(btn, mode){
 </footer>
 
 <script src="auth.js"></script>
+<script src="location.js"></script>
 <script src="cities.js"></script>
+
+</div>
+<div class="ts-page" id="p-oborudovanie" hidden>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo"><img src="logo-full.png" alt="Машрут" class="logo-img"></div>
+    <div class="spacer"></div>
+    <a class="btn btn-ghost" href="#index">На главную</a>
+    <a class="btn btn-primary order-btn" href="#zapros">Оставить заявку</a>
+  </div>
+</header>
+
+<main class="auth-wrap">
+  <div class="auth" style="max-width:720px">
+    <h1>Что нужно из оборудования?</h1>
+    <p class="sub">Начните вводить — покажем только подходящее. Если не нашли, оставьте заявку: подберём вручную.</p>
+
+    <div class="eq-search">
+      <input class="inp2" id="eqInput" type="search" placeholder="Генератор, бытовка, компрессор…" autocomplete="off">
+    </div>
+
+    <div class="eq-radius">
+      <span>Показывать в радиусе</span>
+      <select class="inp2" id="eqRadius" style="margin:0;width:auto">
+        <option value="10">10 км</option>
+        <option value="30">30 км</option>
+        <option value="50">50 км</option>
+        <option value="100" selected>100 км</option>
+        <option value="200">200 км</option>
+        <option value="300">300 км</option>
+        <option value="500">500 км</option>
+        <option value="99999">По всей РФ</option>
+      </select>
+    </div>
+
+    <div class="eq-hints" id="eqHints"></div>
+    <div id="eqResults" class="machines" style="margin-top:18px"></div>
+    <div class="eq-empty" id="eqEmpty" hidden>Ничего не нашли. <a href="#zapros">Оставьте заявку</a> — подберём и скажем цену.</div>
+  </div>
+</main>
+
+<script>
+var EQ = [{"n": "Дизель-генератор", "s": "30 кВт", "p": "4 500 ₽", "u": "смена", "d": 2.6, "m": "2,6 км · с заправкой"}, {"n": "Световая башня", "s": "освещение 2000 м²", "p": "3 500 ₽", "u": "смена", "d": 5.4, "m": "5,4 км · дизельная"}, {"n": "Компрессор", "s": "10 бар · 5 м³/мин", "p": "4 000 ₽", "u": "смена", "d": 6.7, "m": "6,7 км · дизельный"}, {"n": "Сварочный агрегат", "s": "300 А", "p": "3 000 ₽", "u": "смена", "d": 3.9, "m": "3,9 км · дизельный"}, {"n": "Мотопомпа", "s": "1000 л/мин", "p": "2 500 ₽", "u": "смена", "d": 4.1, "m": "4,1 км · для водоотлива"}, {"n": "Заправка топливом", "s": "до 5000 л", "p": "3 000 ₽", "u": "выезд", "d": 8.1, "m": "8,1 км · в пределах города · на объект"}, {"n": "Бытовка", "s": "6 × 2,4 м", "p": "1 500 ₽", "u": "сутки", "d": 3.3, "m": "3,3 км · с доставкой · утеплённая"}, {"n": "Морской контейнер 40 футов", "s": "40 футов · склад", "p": "21 000 ₽", "u": "месяц", "d": 5.2, "m": "5,2 км · под склад"}, {"n": "Ёмкость для воды 5 м³", "s": "5 м³ · пластик", "p": "12 000 ₽", "u": "месяц", "d": 4.1, "m": "4,1 км · под воду"}, {"n": "Ёмкость для топлива 3 м³", "s": "3 м³ · сталь", "p": "18 000 ₽", "u": "месяц", "d": 7.6, "m": "7,6 км · под дизель"}, {"n": "Морской контейнер 20 футов", "s": "6 × 2,4 м", "p": "2 000 ₽", "u": "сутки", "d": 4.8, "m": "4,8 км · с доставкой · склад"}, {"n": "Биотуалет", "s": "на 200 посещений", "p": "1 200 ₽", "u": "сутки", "d": 5.9, "m": "5,9 км · с обслуживанием"}, {"n": "Строительные леса", "s": "высота до 20 м", "p": "12 000 ₽", "u": "месяц", "d": 6.2, "m": "6,2 км · с монтажом"}, {"n": "Опалубка", "s": "комплект на 100 м²", "p": "15 000 ₽", "u": "месяц", "d": 9.4, "m": "9,4 км · с доставкой"}];
+var POP = ['Генератор', 'Бытовка', 'Контейнер', 'Компрессор', 'Биотуалет', 'Леса'];
+
+var RADIUS = 100;
+
+var inp = document.getElementById('eqInput');
+var res = document.getElementById('eqResults');
+var hints = document.getElementById('eqHints');
+var empty = document.getElementById('eqEmpty');
+
+function card(it){
+  var url = 'ispolnitel.html?m=' + encodeURIComponent(it.n) + '&p=' + encodeURIComponent(it.p);
+  return '<article class="card machine" data-url="' + url + '">'
+    + '<div class="thumb"><span class="spec">' + it.s + '</span></div>'
+    + '<div class="m-body"><h3>' + it.n + '</h3>'
+    + '<div class="m-row"><span class="price">' + it.p + '</span><span class="m-unit">' + it.u + '</span></div>'
+    + '<div class="m-meta">' + it.m + '</div>'
+    + '</div></article>';
+}
+
+function render(){
+  var q = (inp.value || '').trim().toLowerCase().replace(/ё/g, 'е');
+  if (!q){
+    res.innerHTML = '';
+    empty.hidden = true;
+    hints.innerHTML = '<div class="eq-cap">Часто берут</div>' + POP.map(function(p){
+      return '<button type="button" class="chip" data-pop="' + p + '">' + p + '</button>';
+    }).join('');
+    return;
+  }
+  hints.innerHTML = '';
+  var hit = EQ.filter(function(it){
+    return (it.n + ' ' + it.s).toLowerCase().replace(/ё/g, 'е').indexOf(q) !== -1;
+  });
+  hit = hit.filter(function(it){ return it.d <= RADIUS; });
+  hit.sort(function(a, b){ return a.d - b.d; });
+  res.innerHTML = hit.length
+    ? '<div class="eq-cap">' + (RADIUS > 1000 ? 'По всей РФ · ближе к вам сверху' : 'Ближе всего · до ' + RADIUS + ' км') + '</div>' + hit.map(card).join('')
+    : '';
+  empty.hidden = hit.length > 0;
+}
+
+inp.addEventListener('input', render);
+document.getElementById('eqRadius').addEventListener('change', function(){
+  RADIUS = Number(this.value); render();
+});
+
+hints.addEventListener('click', function(e){
+  var b = e.target.closest('[data-pop]');
+  if (b){ inp.value = b.getAttribute('data-pop'); render(); }
+});
+
+res.addEventListener('click', function(e){
+  var c = e.target.closest('[data-url]');
+  if (c) location.href = c.getAttribute('data-url');
+});
+
+render();
+</script>
+<script src="phone.js"></script>
+<script src="location.js"></script>
+<script src="auth.js"></script>
 
 </div>
 <div class="ts-page" id="p-otkliki" hidden>
@@ -4810,6 +5111,7 @@ function pick(name){
 }
 </script>
 <script src="auth.js"></script>
+<script src="location.js"></script>
 <script src="cities.js"></script>
 
 </div>
@@ -5548,8 +5850,8 @@ function pick(name){
 <main>
   <div class="wrap" style="padding-top:26px">
     <a href="#index" style="font-size:13.5px;color:var(--muted);text-decoration:none">← Все услуги</a>
-    <h1 style="margin-top:14px;font-size:clamp(26px,4vw,42px)">Оборудование и быт</h1>
-    <p class="lead" style="margin:12px 0 0">Генераторы, компрессоры, бытовки, леса, опалубка.</p>
+    <h1 style="margin-top:14px;font-size:clamp(26px,4vw,42px)">Оборудование</h1>
+    <p class="lead" style="margin:12px 0 0">Генераторы, компрессоры, бытовки, контейнеры, леса, опалубка.</p>
     <p class="note" style="margin-top:10px">Свободных машин: 14 · с оператором · документы включены</p>
   </div>
 
@@ -5626,7 +5928,7 @@ function pick(name){
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M52 8L28 38h15l-6 22 25-32H47z"/></svg>
           </div>
           <h3>Заправка топливом</h3>
-          <div class="meta">в пределах города · на объект</div>
+          <div class="meta">8,1 км · в пределах города · на объект</div>
           <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 17 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
@@ -5638,7 +5940,7 @@ function pick(name){
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M52 8L28 38h15l-6 22 25-32H47z"/></svg>
           </div>
           <h3>Бытовка</h3>
-          <div class="meta">с доставкой · утеплённая</div>
+          <div class="meta">3,3 км · с доставкой · утеплённая</div>
           <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 37 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободна</span>
@@ -5686,7 +5988,7 @@ function pick(name){
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M52 8L28 38h15l-6 22 25-32H47z"/></svg>
           </div>
           <h3>Морской контейнер 20 футов</h3>
-          <div class="meta">с доставкой · склад</div>
+          <div class="meta">4,8 км · с доставкой · склад</div>
           <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 23 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
@@ -5698,7 +6000,7 @@ function pick(name){
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M52 8L28 38h15l-6 22 25-32H47z"/></svg>
           </div>
           <h3>Биотуалет</h3>
-          <div class="meta">с обслуживанием</div>
+          <div class="meta">5,9 км · с обслуживанием</div>
           <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 29 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
@@ -5710,7 +6012,7 @@ function pick(name){
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M52 8L28 38h15l-6 22 25-32H47z"/></svg>
           </div>
           <h3>Строительные леса</h3>
-          <div class="meta">с монтажом</div>
+          <div class="meta">6,2 км · с монтажом</div>
           <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 45 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободна</span>
@@ -5722,7 +6024,7 @@ function pick(name){
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M52 8L28 38h15l-6 22 25-32H47z"/></svg>
           </div>
           <h3>Опалубка</h3>
-          <div class="meta">с доставкой</div>
+          <div class="meta">9,4 км · с доставкой</div>
           <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 37 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободна</span>
@@ -5792,7 +6094,7 @@ function pick(name){
         </div>
         <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Заявка отправлена ✓';">
           <div><label for="tel">Телефон</label><input id="tel" type="tel" placeholder="+7 999 000-00-00" required></div>
-          <div><label for="need">Что нужно</label><input id="need" type="text" placeholder="Оборудование и быт"></div>
+          <div><label for="need">Что нужно</label><input id="need" type="text" placeholder="Оборудование"></div>
           <div><label for="addr">Адрес объекта</label><input id="addr" type="text" placeholder="Город, улица, дом"></div>
           <button class="btn btn-primary" type="submit">Узнать стоимость</button>
           <div class="fine">Оформить заказ можно без регистрации.<br>Нажимая, вы соглашаетесь с политикой обработки данных</div>
@@ -7399,6 +7701,7 @@ document.getElementById('last').addEventListener('keydown', function(e){ if (e.k
 </script>
 <script src="phone.js"></script>
 <script src="auth.js"></script>
+<script src="location.js"></script>
 <script src="cities.js"></script>
 
 </div>
@@ -7595,6 +7898,7 @@ function decline(id){
 }
 </script>
 <script src="auth.js"></script>
+<script src="location.js"></script>
 <script src="cities.js"></script>
 
 </div>
@@ -7918,6 +8222,7 @@ document.addEventListener('keydown', function(e){
 
 <script src="phone.js"></script>
 <script src="auth.js"></script>
+<script src="location.js"></script>
 <script src="cities.js"></script>
 
 </div>
@@ -8190,6 +8495,7 @@ document.addEventListener('keydown', function(e){
 
 <script src="phone.js"></script>
 <script src="auth.js"></script>
+<script src="location.js"></script>
 <script src="cities.js"></script>
 
 </div>
@@ -8352,6 +8658,7 @@ document.querySelectorAll('#pick span').forEach(function(s, i){
 setState(2, null);
 </script>
 <script src="auth.js"></script>
+<script src="location.js"></script>
 <script src="cities.js"></script>
 
 </div>
@@ -8740,6 +9047,7 @@ function filterReq(){
 
 <script src="phone.js"></script>
 <script src="auth.js"></script>
+<script src="location.js"></script>
 <script src="cities.js"></script>
 <script>try{ filterReq(); }catch(e){}</script>
 
