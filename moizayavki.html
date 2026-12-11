@@ -23,7 +23,14 @@
     <h1 style="font-size:26px">Мои заявки</h1>
     <p class="lead" style="margin-top:8px">Активные и завершённые. Заявка снимается сама, если срок прошёл и никто не взял.</p>
 
-    <div class="myreq">
+    <div class="empty-state" id="emptyReq" hidden>
+      <div class="es-ico">📋</div>
+      <div class="es-t">Здесь будут отображаться ваши заявки</div>
+      <div class="es-s">Опишете задачу — исполнители пришлют цены, вы выберете. Обычно первые отклики приходят за 15 минут.</div>
+      <a class="btn btn-primary" href="zapros.html">Оставить заявку</a>
+    </div>
+
+    <div class="myreq" id="reqList">
 
       <div class="mr">
         <div class="mr-top">
@@ -112,5 +119,15 @@
 <script src="auth.js"></script>
 <script src="location.js"></script>
 <script src="cities.js"></script>
+<script>
+(function(){
+  var empty = new URLSearchParams(location.search).get('empty') === '1';
+  if (!empty) return;
+  var list = document.getElementById('reqList');
+  if (list) list.hidden = true;
+  var es = document.getElementById('emptyReq');
+  if (es) es.hidden = false;
+})();
+</script>
 </body>
 </html>

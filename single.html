@@ -1032,6 +1032,13 @@ footer .logo-img{height:40px;margin-top:0}
 
 .pill.muted{background:#f2efec;color:var(--muted)}
 
+/* ---------- пустые состояния ---------- */
+.empty-state{background:#faf8f6;border:1px dashed #e2dbd3;border-radius:16px;padding:32px 22px;
+  text-align:center;max-width:520px;margin:24px auto}
+.es-ico{font-size:28px;margin-bottom:10px;opacity:.8}
+.es-t{font-size:16px;font-weight:800;color:var(--ink);margin-bottom:8px}
+.es-s{font-size:13.5px;color:var(--muted);line-height:1.55;margin-bottom:16px}
+
 /* SPA-обёртка */
 .ts-page[hidden]{display:none}
 </style>
@@ -6386,6 +6393,135 @@ function heroGo(){
 }
 </script>
 
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
 <script>
 (function(){
   var inp = document.getElementById('svcSearch');
@@ -7367,7 +7503,14 @@ function send(what){
     <h1 style="font-size:26px">Мои заявки</h1>
     <p class="lead" style="margin-top:8px">Активные и завершённые. Заявка снимается сама, если срок прошёл и никто не взял.</p>
 
-    <div class="myreq">
+    <div class="empty-state" id="emptyReq" hidden>
+      <div class="es-ico">📋</div>
+      <div class="es-t">Здесь будут отображаться ваши заявки</div>
+      <div class="es-s">Опишете задачу — исполнители пришлют цены, вы выберете. Обычно первые отклики приходят за 15 минут.</div>
+      <a class="btn btn-primary" href="#zapros">Оставить заявку</a>
+    </div>
+
+    <div class="myreq" id="reqList">
 
       <div class="mr">
         <div class="mr-top">
@@ -7456,6 +7599,16 @@ function send(what){
 <script src="auth.js"></script>
 <script src="location.js"></script>
 <script src="cities.js"></script>
+<script>
+(function(){
+  var empty = new URLSearchParams(location.search).get('empty') === '1';
+  if (!empty) return;
+  var list = document.getElementById('reqList');
+  if (list) list.hidden = true;
+  var es = document.getElementById('emptyReq');
+  if (es) es.hidden = false;
+})();
+</script>
 
 </div>
 <div class="ts-page" id="p-oborudovanie" hidden>
@@ -10643,7 +10796,14 @@ document.getElementById('last').addEventListener('keydown', function(e){ if (e.k
   <section>
     <div class="wrap">
       <div class="sec-head" style="margin-bottom:22px">
-        <h2>Мои машины</h2>
+        <h2>
+        <div class="empty-state" id="emptyMach" hidden>
+          <div class="es-ico">🚜</div>
+          <div class="es-t">Здесь будет отображаться ваша техника</div>
+          <div class="es-s">Добавьте машину — клиенты увидят её в радиусе выезда и смогут оставить заявку.</div>
+          <a class="btn btn-primary" href="#dobavit">Добавить машину</a>
+        </div>
+Мои машины</h2>
         <p>Отметьте «занят», когда машина на объекте. По умолчанию она считается свободной — так не нужно каждый день подтверждать норму.</p>
       </div>
 
@@ -10803,6 +10963,14 @@ function decline(id){
 <script src="auth.js"></script>
 <script src="location.js"></script>
 <script src="cities.js"></script>
+<script>
+(function(){
+  if (new URLSearchParams(location.search).get('empty') !== '1') return;
+  document.querySelectorAll('.machine-card, .mach-row, .card.machine').forEach(function(el){ el.hidden = true; });
+  var es = document.getElementById('emptyMach');
+  if (es) es.hidden = false;
+})();
+</script>
 
 </div>
 <div class="ts-page" id="p-zakaz" hidden>
@@ -11686,6 +11854,16 @@ setState(2, null);
           <div class="f-note" id="fNote">Показываем заявки в радиусе 30 км от вашей базы.</div>
         </div>
 
+        <div class="empty-state" id="emptyFeed" hidden>
+          <div class="es-ico">📡</div>
+          <div class="es-t">Здесь будут отображаться заявки рядом с вами</div>
+          <div class="es-s">Пока в радиусе 30 км заявок нет. Расширьте радиус или включите уведомления — пришлём, как появится.</div>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+            <a class="btn btn-ghost" href="#vladelec">Изменить радиус</a>
+            <a class="btn btn-primary" href="#vladelec">Включить уведомления</a>
+          </div>
+        </div>
+
         <div class="req" data-cat="vyvoz" data-dist="3">
           <div>
             <h3>Самосвал 20 м³ · вывоз грунта</h3>
@@ -12010,6 +12188,14 @@ function filterReq(){
 <script src="location.js"></script>
 <script src="cities.js"></script>
 <script>try{ filterReq(); }catch(e){}</script>
+<script>
+(function(){
+  if (new URLSearchParams(location.search).get('empty') !== '1') return;
+  document.querySelectorAll('.req').forEach(function(el){ el.hidden = true; });
+  var es = document.getElementById('emptyFeed');
+  if (es) es.hidden = false;
+})();
+</script>
 
 </div>
 <script>

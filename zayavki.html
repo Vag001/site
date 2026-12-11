@@ -71,6 +71,16 @@
           <div class="f-note" id="fNote">Показываем заявки в радиусе 30 км от вашей базы.</div>
         </div>
 
+        <div class="empty-state" id="emptyFeed" hidden>
+          <div class="es-ico">📡</div>
+          <div class="es-t">Здесь будут отображаться заявки рядом с вами</div>
+          <div class="es-s">Пока в радиусе 30 км заявок нет. Расширьте радиус или включите уведомления — пришлём, как появится.</div>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+            <a class="btn btn-ghost" href="vladelec.html">Изменить радиус</a>
+            <a class="btn btn-primary" href="vladelec.html">Включить уведомления</a>
+          </div>
+        </div>
+
         <div class="req" data-cat="vyvoz" data-dist="3">
           <div>
             <h3>Самосвал 20 м³ · вывоз грунта</h3>
@@ -395,5 +405,13 @@ function filterReq(){
 <script src="location.js"></script>
 <script src="cities.js"></script>
 <script>try{ filterReq(); }catch(e){}</script>
+<script>
+(function(){
+  if (new URLSearchParams(location.search).get('empty') !== '1') return;
+  document.querySelectorAll('.req').forEach(function(el){ el.hidden = true; });
+  var es = document.getElementById('emptyFeed');
+  if (es) es.hidden = false;
+})();
+</script>
 </body>
 </html>

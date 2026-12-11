@@ -42,7 +42,14 @@
   <section>
     <div class="wrap">
       <div class="sec-head" style="margin-bottom:22px">
-        <h2>Мои машины</h2>
+        <h2>
+        <div class="empty-state" id="emptyMach" hidden>
+          <div class="es-ico">🚜</div>
+          <div class="es-t">Здесь будет отображаться ваша техника</div>
+          <div class="es-s">Добавьте машину — клиенты увидят её в радиусе выезда и смогут оставить заявку.</div>
+          <a class="btn btn-primary" href="dobavit.html">Добавить машину</a>
+        </div>
+Мои машины</h2>
         <p>Отметьте «занят», когда машина на объекте. По умолчанию она считается свободной — так не нужно каждый день подтверждать норму.</p>
       </div>
 
@@ -202,5 +209,13 @@ function decline(id){
 <script src="auth.js"></script>
 <script src="location.js"></script>
 <script src="cities.js"></script>
+<script>
+(function(){
+  if (new URLSearchParams(location.search).get('empty') !== '1') return;
+  document.querySelectorAll('.machine-card, .mach-row, .card.machine').forEach(function(el){ el.hidden = true; });
+  var es = document.getElementById('emptyMach');
+  if (es) es.hidden = false;
+})();
+</script>
 </body>
 </html>
