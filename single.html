@@ -1995,6 +1995,21 @@ document.getElementById('msg').addEventListener('keydown', function(e){
         </div>
       </div>
 
+      <div class="field" id="hddBox" hidden>
+        <label>Что прокладываете</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px" id="hddChips">
+          <button type="button" class="chip" data-h="Трубу" onclick="setHdd('Трубу')">Трубу</button>
+          <button type="button" class="chip" data-h="Футляр" onclick="setHdd('Футляр')">Футляр</button>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-top:8px">Прокол под дорогой, забором или зданием — без вскрытия покрытия.</div>
+
+        <label style="display:block;margin-top:16px;font-size:13px;font-weight:650;color:var(--muted)">Диаметр трубы, мм</label>
+        <div class="row2" style="margin-top:8px">
+          <div><input class="inp2" id="hddFrom" type="text" inputmode="numeric" placeholder="от" style="margin-top:0" oninput="setDia()"></div>
+          <div><input class="inp2" id="hddTo" type="text" inputmode="numeric" placeholder="до" style="margin-top:0" oninput="setDia()"></div>
+        </div>
+      </div>
+
       <div class="field" id="genBox" hidden>
         <label>Напряжение</label>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px" id="genChips">
@@ -2025,14 +2040,7 @@ document.getElementById('msg').addEventListener('keydown', function(e){
       </div>
 
       <div class="field" id="drillBox" hidden>
-        <label>Что бурите</label>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px" id="drillChips">
-          <button type="button" class="chip" data-d="Скважину на воду" onclick="setDrill('Скважину на воду')">Скважину на воду</button>
-          <button type="button" class="chip" data-d="Сваи" onclick="setDrill('Сваи')">Сваи</button>
-          <button type="button" class="chip" data-d="Геологию" onclick="setDrill('Геологию')">Геологию</button>
-        </div>
-
-        <label style="display:block;margin-top:16px;font-size:13px;font-weight:650;color:var(--muted)">Обсадная труба</label>
+        <label style="display:block;margin:0 0 10px;font-size:13px;font-weight:650;color:var(--muted)">Обсадная труба</label>
         <div style="margin-top:8px">
           <label class="consent" style="margin:0">
             <input type="checkbox" id="drillCasing"><span>Есть в комплекте</span>
@@ -2258,7 +2266,7 @@ var MOVE = 'self';
 
 
 var TYPE_MAP = {"Самосвал": ["vyvoz", "syphuchie"], "Экскаватор": ["zemlyanye"], "Экскаватор-погрузчик": ["zemlyanye", "pogruzka"],
- "Фронтальный погрузчик": ["pogruzka", "zemlyanye"], "Мини-погрузчик": ["zemlyanye", "pogruzka"], "Сваебой": ["zemlyanye"], "Вибропогружатель": ["zemlyanye"], "Буровая установка": ["zemlyanye"], "Мульчер": ["zemlyanye"], "Каток": ["dorozhnye"], "Асфальтоукладчик": ["dorozhnye"], "Грейдер": ["dorozhnye"], "Бетононасос": ["dorozhnye"], "Бетономиксер": ["gruzoperevozki"], "Автовышка": ["podem"], "Автокран": ["podem"], "Автоманипулятор": ["gruzoperevozki", "pogruzka"], "Бункеровоз": ["vyvoz"], "Грузовик": ["gruzoperevozki"], "Фура": ["gruzoperevozki"], "Рефрижератор": ["gruzoperevozki"], "Негабарит": ["gruzoperevozki"], "Такелаж": ["gruzoperevozki"], "Трал": ["perevozka"], "Низкорамник": ["perevozka"], "Ассенизатор": ["kommunal"], "Подметально-уборочная": ["kommunal"], "Поливомоечная": ["kommunal"], "Эвакуатор": ["kommunal"], "Дизель-генератор": ["oborudovanie"], "Световая башня": ["oborudovanie"], "Компрессор": ["oborudovanie"], "Сварочный агрегат": ["oborudovanie"], "Мотопомпа": ["oborudovanie"], "Заправка топливом": ["oborudovanie"], "Бытовка": ["oborudovanie"], "Морской контейнер (под склад)": ["oborudovanie"], "Биотуалет": ["oborudovanie"], "Ёмкость для воды/топливо": ["oborudovanie"], "Строительные леса": ["oborudovanie"], "Опалубка": ["oborudovanie"], "Чистка колодцев": ["spetraboty"], "Бурение скважин": ["spetraboty"], "Спил деревьев": ["spetraboty"], "Ремонт техники": ["spetraboty"]};
+ "Фронтальный погрузчик": ["pogruzka", "zemlyanye"], "Мини-погрузчик": ["zemlyanye", "pogruzka"], "Сваебой": ["zemlyanye"], "Вибропогружатель": ["zemlyanye"], "Буровая установка": ["zemlyanye"], "Мульчер": ["zemlyanye"], "Каток": ["dorozhnye"], "Асфальтоукладчик": ["dorozhnye"], "Грейдер": ["dorozhnye"], "Бетононасос": ["dorozhnye"], "Бетономиксер": ["gruzoperevozki"], "Автовышка": ["podem"], "Автокран": ["podem"], "Автоманипулятор": ["gruzoperevozki", "pogruzka"], "Бункеровоз": ["vyvoz"], "Грузовик": ["gruzoperevozki"], "Фура": ["gruzoperevozki"], "Рефрижератор": ["gruzoperevozki"], "Негабарит": ["gruzoperevozki"], "Такелаж": ["gruzoperevozki"], "Трал": ["perevozka"], "Низкорамник": ["perevozka"], "Ассенизатор": ["kommunal"], "Подметально-уборочная": ["kommunal"], "Поливомоечная": ["kommunal"], "Эвакуатор": ["kommunal"], "Дизель-генератор": ["oborudovanie"], "Световая башня": ["oborudovanie"], "Компрессор": ["oborudovanie"], "Сварочный агрегат": ["oborudovanie"], "Мотопомпа": ["oborudovanie"], "Заправка топливом": ["oborudovanie"], "Бытовка": ["oborudovanie"], "Морской контейнер (под склад)": ["oborudovanie"], "Биотуалет": ["oborudovanie"], "Ёмкость для воды/топливо": ["oborudovanie"], "Строительные леса": ["oborudovanie"], "Опалубка": ["oborudovanie"], "Чистка колодцев": ["spetraboty"], "Бурение скважин": ["spetraboty"], "Горизонтальное бурение (ГНБ)": ["zemlyanye"], "Спил деревьев": ["spetraboty"], "Ремонт техники": ["spetraboty"]};
 
 var SPEC = [
   ['мини-погрузчик','Объём ковша',       '0,5 м³'],
@@ -2282,6 +2290,7 @@ var SPEC = [
   ['опалубк',     'Площадь',             '50 м²'],
   ['колодц',      'Глубина',             '10 м'],
   ['скважин',     'Глубина',             '30 м'],
+  ['горизонтальн','Длина прокола',       '30 м'],
   ['спил',        'Высота дерева',       '15 м'],
   ['экскаватор',  'Объём ковша',         '1 м³'],
   ['фронтальн',   'Объём ковша',         '2,5 м³'],
@@ -2360,7 +2369,7 @@ var MIN_RULES = [
   [['эвакуатор'], ['Рейс','Смена'], 'Рейс'],
   [['бетононасос'], ['Смена','Сутки'], 'Смена'],
   [['автовышка','кран'], ['Час','Смена','Несколько смен'], 'Смена'],
-  [['скважин'], ['Смена','Погонный метр'], 'Смена'],
+  [['скважин','горизонтальн'], ['Смена','Погонный метр'], 'Смена'],
   [['колодц','спил'], ['Час','Смена'], 'Смена'],
   [['генератор','световая','сварочн','мотопомпа','заправка','компрессор'], ['Сутки','Неделя','Месяц'], 'Сутки'],
   [['бытовк','контейнер','биотуалет','мкость','леса','опалубк'], ['Сутки','Неделя','Месяц'], 'Месяц']
@@ -2478,11 +2487,11 @@ function refreshDelivery(){
 
 var SELF = ['бетономиксер','бетононасос','экскаватор-погрузчик','самосвал','автокран','автовышка','автоманипулятор','бункеровоз','ассенизатор',
   'грузовик','фура','рефрижератор','эвакуатор','трал','низкорамник','негабарит',
-  'такелаж','поливомоечная','подметально-уборочная'];
+  'такелаж','поливомоечная','подметально-уборочная','скважин'];
 
 // оборудование привозят и увозят в цене — отдельно спрашивать нечего
 var INCLUDED = ['ремонт','компрессор','генератор','мотопомпа','бытовка','контейнер','леса','опалубк',
-  'биотуалет','световая','сварочный','заправка','дизель','скважин','колодц','спил'];
+  'биотуалет','световая','сварочный','заправка','дизель','колодц','спил'];
 
 function needsDelivery(t){
   t = (t || '').toLowerCase();
@@ -2557,7 +2566,7 @@ function setGab(g){
 function isHeavy(t){
   t = (t || '').toLowerCase();
   if (t.indexOf('погрузчик') > -1) return false;
-  var k = ['экскаватор','сваебой','вибропогружатель','каток','грейдер','асфальтоукладчик','бетононасос','буров','мульчер','дробилк'];
+  var k = ['экскаватор','сваебой','вибропогружатель','каток','грейдер','асфальтоукладчик','бетононасос','мульчер','дробилк'];
   for (var i = 0; i < k.length; i++){ if (t.indexOf(k[i]) > -1) return true; }
   return false;
 }
@@ -2596,6 +2605,27 @@ function setGen(v){
 }
 
 function setComp(v){ COMP = (v || '').trim(); }
+
+var HDD = '';
+var DIA = '';
+
+function setDia(){
+  var a = (document.getElementById('hddFrom').value || '').replace(/[^0-9]/g,'');
+  var b = (document.getElementById('hddTo').value || '').replace(/[^0-9]/g,'');
+  if (a && b) DIA = 'Ø ' + a + '–' + b + ' мм';
+  else if (a) DIA = 'Ø от ' + a + ' мм';
+  else if (b) DIA = 'Ø до ' + b + ' мм';
+  else DIA = '';
+}
+
+function setHdd(v){
+  HDD = v;
+  document.querySelectorAll('#hddChips .chip').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-h') === v);
+  });
+}
+
+function isHdd(t){ return (t || '').toLowerCase().indexOf('горизонтальн') > -1; }
 
 var TOILET = '';
 
@@ -2637,13 +2667,6 @@ function isFell(t){ return (t || '').toLowerCase().indexOf('спил') > -1; }
 
 var DRILL = '';
 
-function setDrill(v){
-  DRILL = v;
-  document.querySelectorAll('#drillChips .chip').forEach(function(b){
-    b.classList.toggle('on', b.getAttribute('data-d') === v);
-  });
-}
-
 function isDrill(t){ return (t || '').toLowerCase().indexOf('бурен') > -1 || (t || '').toLowerCase().indexOf('скважин') > -1; }
 
 var CONT_SIZE = '';
@@ -2677,6 +2700,11 @@ function isSmallEquip(t){
   var k = ['генератор','световая','сварочн','мотопомпа','компрессор','заправка'];
   for (var i = 0; i < k.length; i++){ if (t.indexOf(k[i]) > -1) return true; }
   return false;
+}
+
+function isDrillWork(t){
+  t = (t || '').toLowerCase();
+  return t.indexOf('скважин') > -1 || t.indexOf('горизонтальн') > -1;
 }
 
 function isContLike(t){ return isCont(t) || isToilet(t) || isTank(t) || isLumber(t) || isSweeper(t) || isSmallEquip(t); }
@@ -2825,6 +2853,7 @@ function updateSpec(){
   show('wellBox', isWell(v));
   show('toiletBox', isToiletOnly(v));
   show('genBox', (v || '').toLowerCase().indexOf('генератор') > -1);
+  show('hddBox', isHdd(v));
   show('fuelBox', isSelfPropelled(v));
   show('compBox2', (v || '').toLowerCase().indexOf('компрессор') > -1);
   show('fellBox', isFell(v));
@@ -3079,14 +3108,15 @@ function go(n){
     }
     var contStr = contParts.join(', ');
     var drillParts = [];
-    if (isDrill(t)){
-      if (DRILL) drillParts.push(DRILL.toLowerCase());
+    if (isDrillWork(t)){
       var cas = document.getElementById('drillCasing');
       if (cas && cas.checked) drillParts.push('с обсадной трубой');
     }
     var drillStr = drillParts.join(', ');
     var wellStr = (isWell(t) && WELL.length) ? WELL.join(', ').toLowerCase() : '';
     var genStr = GEN && (t || '').toLowerCase().indexOf('генератор') > -1 ? GEN : '';
+    var hddStr = (isHdd(t) && HDD) ? HDD.toLowerCase() : '';
+    var diaStr = (isHdd(t) && DIA) ? DIA : '';
     var fuelStr = isSelfPropelled(t) ? ('подача ' + RUN) : '';
     var compStr = COMP && (t || '').toLowerCase().indexOf('компрессор') > -1 ? (COMP + ' бар') : '';
     var toiletStr = '';
@@ -3111,7 +3141,7 @@ function go(n){
     var dealStr = dls.length ? dls.join(' и ') : '';
     var dl = dumpList();
     var dumpStr = dl.length ? ('разгрузка ' + dl.join(' и ')) : '';
-    document.getElementById('pvTitle').textContent = [t, dealStr, und, spec, pumpStr, craneStr, trailStr, bodyStr, liftStr, hopStr, manipStr, workStr, miniStr, contStr, drillStr, wellStr, fellStr, toiletStr, genStr, compStr, fuelStr, evacStr, dumpStr, attStr, comp, model].filter(Boolean).join(' · ');
+    document.getElementById('pvTitle').textContent = [t, dealStr, und, spec, pumpStr, craneStr, trailStr, bodyStr, liftStr, hopStr, manipStr, workStr, miniStr, contStr, drillStr, wellStr, fellStr, toiletStr, genStr, compStr, hddStr, diaStr, fuelStr, evacStr, dumpStr, attStr, comp, model].filter(Boolean).join(' · ');
     document.getElementById('pvMeta').textContent = minVal + ' · радиус ' + document.getElementById('radius').value + ' км · оператор, топливо, ' +
       (MOVE === 'trawl' ? ('перевозка, ' + dir) : 'подача') ;
     document.getElementById('pvPrice').textContent = (price === '0' ? 'цена не указана' : Number(price).toLocaleString('ru-RU') + ' ₽');
@@ -3943,12 +3973,12 @@ function go(n){
         <input class="svc-search" id="svcSearch" type="search" placeholder="Найти: песок, автовышка, бетон…" autocomplete="off">
         <div class="suggest" id="suggest"></div>
       </div>
-      <script>window.TS_SUGGEST = [{"t": "Земляные работы", "k": "Услуга", "u": "usluga-zemlyanye.html"}, {"t": "Погрузка и разгрузка", "k": "Услуга", "u": "usluga-pogruzka.html"}, {"t": "Дорожные и бетонные работы", "k": "Услуга", "u": "usluga-dorozhnye.html"}, {"t": "Подъём и монтаж", "k": "Услуга", "u": "usluga-podem.html"}, {"t": "Вывоз грунта и мусора", "k": "Услуга", "u": "usluga-vyvoz.html"}, {"t": "Доставка сыпучих", "k": "Услуга", "u": "usluga-syphuchie.html"}, {"t": "Грузоперевозки", "k": "Услуга", "u": "usluga-gruzoperevozki.html"}, {"t": "Перевозка техники", "k": "Услуга", "u": "usluga-perevozka.html"}, {"t": "Коммунальные работы", "k": "Услуга", "u": "usluga-kommunal.html"}, {"t": "Оборудование", "k": "Услуга", "u": "usluga-oborudovanie.html"}, {"t": "Специальные работы", "k": "Услуга", "u": "usluga-spetraboty.html"}, {"t": "Автопарк", "k": "Услуга", "u": "usluga-avtopark.html"}, {"t": "Экскаватор-погрузчик 1 м³", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Экскаватор полноповоротный", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Экскаватор гусеничный", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Фронтальный погрузчик 2,5 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Фронтальный погрузчик 3 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Мини-погрузчик 0,5 м³", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Вибропогружатель", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Сваебой", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Буровая установка", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Мульчер", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Самосвал 15 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Самосвал 25 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Самосвал 30 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Самосвал 35 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Автовышка 22 м", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Автовышка 28 м", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Трал 60 т", "k": "Машина", "u": "usluga-perevozka.html"}, {"t": "Низкорамник 30 т", "k": "Машина", "u": "usluga-perevozka.html"}, {"t": "Бункеровоз 20 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Мини-погрузчик 0,4 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Экскаватор-погрузчик 1,3 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Каток", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Асфальтоукладчик", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Грейдер", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Бетононасос", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Автовышка 18 м", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Автокран 25 т", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Самосвал 20 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Бункеровоз 8 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Грузовик 1,5 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Грузовик 5 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Грузовик 10 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Фура 20 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Автоманипулятор 10 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Трал 40 т", "k": "Машина", "u": "usluga-perevozka.html"}, {"t": "Рефрижератор 20 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Бетономиксер 8 м³", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Бетономиксер 6 м³", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Негабарит", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Такелаж", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Ассенизатор 4 м³", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Подметально-уборочная", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Поливомоечная", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Эвакуатор", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Дизель-генератор", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Световая башня", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Компрессор", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Сварочный агрегат", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Мотопомпа", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Заправка топливом", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Бытовка", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Морской контейнер 40 футов", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Ёмкость для воды 5 м³", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Ёмкость для топлива 3 м³", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Морской контейнер 20 футов", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Биотуалет", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Строительные леса", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Опалубка", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Чистка колодцев", "k": "Машина", "u": "usluga-spetraboty.html"}, {"t": "Бурение скважин", "k": "Машина", "u": "usluga-spetraboty.html"}, {"t": "Спил деревьев", "k": "Машина", "u": "usluga-spetraboty.html"}, {"t": "Ремонт техники на выезде", "k": "Машина", "u": "usluga-spetraboty.html"}];</script>
+      <script>window.TS_SUGGEST = [{"t": "Земляные работы", "k": "Услуга", "u": "usluga-zemlyanye.html"}, {"t": "Погрузка и разгрузка", "k": "Услуга", "u": "usluga-pogruzka.html"}, {"t": "Дорожные и бетонные работы", "k": "Услуга", "u": "usluga-dorozhnye.html"}, {"t": "Подъём и монтаж", "k": "Услуга", "u": "usluga-podem.html"}, {"t": "Вывоз грунта и мусора", "k": "Услуга", "u": "usluga-vyvoz.html"}, {"t": "Доставка сыпучих", "k": "Услуга", "u": "usluga-syphuchie.html"}, {"t": "Грузоперевозки", "k": "Услуга", "u": "usluga-gruzoperevozki.html"}, {"t": "Перевозка техники", "k": "Услуга", "u": "usluga-perevozka.html"}, {"t": "Коммунальные работы", "k": "Услуга", "u": "usluga-kommunal.html"}, {"t": "Оборудование", "k": "Услуга", "u": "usluga-oborudovanie.html"}, {"t": "Специальные работы", "k": "Услуга", "u": "usluga-spetraboty.html"}, {"t": "Автопарк", "k": "Услуга", "u": "usluga-avtopark.html"}, {"t": "Экскаватор-погрузчик 1 м³", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Экскаватор полноповоротный", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Экскаватор гусеничный", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Фронтальный погрузчик 2,5 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Фронтальный погрузчик 3 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Мини-погрузчик 0,5 м³", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Горизонтальное бурение (ГНБ)", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Вибропогружатель", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Сваебой", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Буровая установка", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Мульчер", "k": "Машина", "u": "usluga-zemlyanye.html"}, {"t": "Самосвал 15 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Самосвал 25 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Самосвал 30 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Самосвал 35 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Автовышка 22 м", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Автовышка 28 м", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Трал 60 т", "k": "Машина", "u": "usluga-perevozka.html"}, {"t": "Низкорамник 30 т", "k": "Машина", "u": "usluga-perevozka.html"}, {"t": "Бункеровоз 20 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Мини-погрузчик 0,4 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Экскаватор-погрузчик 1,3 м³", "k": "Машина", "u": "usluga-pogruzka.html"}, {"t": "Каток", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Асфальтоукладчик", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Грейдер", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Бетононасос", "k": "Машина", "u": "usluga-dorozhnye.html"}, {"t": "Автовышка 18 м", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Автокран 25 т", "k": "Машина", "u": "usluga-podem.html"}, {"t": "Самосвал 20 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Бункеровоз 8 м³", "k": "Машина", "u": "usluga-vyvoz.html"}, {"t": "Грузовик 1,5 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Грузовик 5 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Грузовик 10 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Фура 20 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Автоманипулятор 10 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Трал 40 т", "k": "Машина", "u": "usluga-perevozka.html"}, {"t": "Рефрижератор 20 т", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Бетономиксер 8 м³", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Бетономиксер 6 м³", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Негабарит", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Такелаж", "k": "Машина", "u": "usluga-gruzoperevozki.html"}, {"t": "Ассенизатор 4 м³", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Подметально-уборочная", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Поливомоечная", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Эвакуатор", "k": "Машина", "u": "usluga-kommunal.html"}, {"t": "Дизель-генератор", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Световая башня", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Компрессор", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Сварочный агрегат", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Мотопомпа", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Заправка топливом", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Бытовка", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Морской контейнер 40 футов", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Ёмкость для воды 5 м³", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Ёмкость для топлива 3 м³", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Морской контейнер 20 футов", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Биотуалет", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Строительные леса", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Опалубка", "k": "Машина", "u": "usluga-oborudovanie.html"}, {"t": "Чистка колодцев", "k": "Машина", "u": "usluga-spetraboty.html"}, {"t": "Бурение скважин", "k": "Машина", "u": "usluga-spetraboty.html"}, {"t": "Спил деревьев", "k": "Машина", "u": "usluga-spetraboty.html"}, {"t": "Ремонт техники на выезде", "k": "Машина", "u": "usluga-spetraboty.html"}];</script>
       <div id="svcList">
-<div class="svc-group"><div class="svc-cap">Техника с экипажем</div><div class="svc-list">      <a class="svc" href="#usluga-zemlyanye" data-words="земляные работы экскаваторы, погрузчики, сваебой, буровая. копка, планировка, снос. экскаватор-погрузчик 1 м³ экскаватор полноповоротный экскаватор гусеничный фронтальный погрузчик 2,5 м³ фронтальный погрузчик 3 м³ мини-погрузчик 0,5 м³ вибропогружатель сваебой буровая установка мульчер мини-погрузчик 0,4 м³ экскаватор-погрузчик 1,3 м³">
+<div class="svc-group"><div class="svc-cap">Техника с экипажем</div><div class="svc-list">      <a class="svc" href="#usluga-zemlyanye" data-words="земляные работы экскаваторы, погрузчики, сваебой, буровая. копка, планировка, снос. экскаватор-погрузчик 1 м³ экскаватор полноповоротный экскаватор гусеничный фронтальный погрузчик 2,5 м³ фронтальный погрузчик 3 м³ мини-погрузчик 0,5 м³ горизонтальное бурение (гнб) вибропогружатель сваебой буровая установка мульчер мини-погрузчик 0,4 м³ экскаватор-погрузчик 1,3 м³">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="8" height="5" rx="1.5"/><path d="M11 12l6-5"/><path d="M17 7l-2 6"/><path d="M15 13h4v3h-4z"/><circle cx="5" cy="17.5" r="1.6"/><circle cx="9" cy="17.5" r="1.6"/></svg></span>
         <span class="txt"><h3>Земляные работы</h3><p>Экскаваторы, погрузчики, сваебой, буровая. Копка, планировка, снос.</p></span>
-        <span class="right"><span class="from">от 16 500 ₽</span><span class="cnt">12 машин</span></span>
+        <span class="right"><span class="from">от 16 500 ₽</span><span class="cnt">13 машин</span></span>
         <span class="arr">→</span>
       </a>      <a class="svc" href="#usluga-pogruzka" data-words="погрузка и разгрузка загрузить самосвал, поднять груз, отодвинуть. работа на час, без полной смены. экскаватор-погрузчик 1 м³ фронтальный погрузчик 2,5 м³ фронтальный погрузчик 3 м³ мини-погрузчик 0,5 м³ мини-погрузчик 0,4 м³ экскаватор-погрузчик 1,3 м³ автоманипулятор 10 т">
         <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="8" height="5" rx="1.5"/><path d="M11 12l6-5"/><path d="M17 7l-2 6"/><path d="M15 13h4v3h-4z"/><circle cx="5" cy="17.5" r="1.6"/><circle cx="9" cy="17.5" r="1.6"/></svg></span>
@@ -4471,6 +4501,436 @@ function pickRole(r){
     if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
     var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
     if (!hits.length){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
     box.innerHTML = hits.map(function(d){
       var t = d.t, i = t.toLowerCase().indexOf(q);
       var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
@@ -8335,7 +8795,7 @@ render();
 
 <script>
 var FAST = [{"n": "Мини-погрузчик 0,5 м³", "s": "г/п 1 т", "p": "17 500 ₽", "u": "смена", "m": "1,9 км · ковш и гидромолот"}, {"n": "Экскаватор-погрузчик 1 м³", "s": "ковш 1 м³", "p": "18 500 ₽", "u": "смена", "m": "2,4 км · оператор с допусками"}, {"n": "Дизель-генератор", "s": "30 кВт", "p": "4 500 ₽", "u": "сутки", "m": "2,6 км · с заправкой"}, {"n": "Грузовик 1,5 т", "s": "1,5 т · 12 м³", "p": "6 500 ₽", "u": "смена", "m": "3,1 км · 3,0 × 2,0 × 2,0 м · тент"}, {"n": "Бытовка", "s": "6 × 2,4 м", "p": "28 000 ₽", "u": "месяц", "m": "3,3 км · с доставкой · утеплённая"}, {"n": "Автовышка 18 м", "s": "высота 18 м", "p": "17 000 ₽", "u": "смена", "m": "3,8 км · оператор в люльке"}, {"n": "Сварочный агрегат", "s": "300 А", "p": "3 000 ₽", "u": "сутки", "m": "3,9 км · дизельный"}, {"n": "Мотопомпа", "s": "1000 л/мин", "p": "2 500 ₽", "u": "сутки", "m": "4,1 км · для водоотлива"}, {"n": "Ёмкость для воды 5 м³", "s": "5 м³ · пластик", "p": "12 000 ₽", "u": "месяц", "m": "4,1 км · под воду"}, {"n": "Бункеровоз 8 м³", "s": "бункер 8 м³", "p": "9 500 ₽", "u": "рейс", "m": "4,2 км · вывоз мусора"}, {"n": "Самосвал 15 м³", "s": "кузов 15 м³", "p": "16 500 ₽", "u": "смена", "m": "4,6 км · маневренный"}, {"n": "Грузовик 5 т", "s": "5 т · 32 м³", "p": "12 500 ₽", "u": "смена", "m": "4,7 км · 6,2 × 2,3 × 2,3 м · тент"}, {"n": "Морской контейнер 20 футов", "s": "6 × 2,4 м", "p": "12 000 ₽", "u": "месяц", "m": "4,8 км · с доставкой · склад"}];
-var NAMES = ["Ёмкость для воды 5 м³", "Ёмкость для топлива 3 м³", "Автовышка 18 м", "Автовышка 22 м", "Автовышка 28 м", "Автокран 25 т", "Автоманипулятор 10 т", "Ассенизатор 4 м³", "Асфальтоукладчик", "Бетономиксер 6 м³", "Бетономиксер 8 м³", "Бетононасос", "Биотуалет", "Бункеровоз 20 м³", "Бункеровоз 8 м³", "Бурение скважин", "Буровая установка", "Бытовка", "Вибропогружатель", "Грейдер", "Грузовик 1,5 т", "Грузовик 10 т", "Грузовик 5 т", "Дизель-генератор", "Заправка топливом", "Каток", "Компрессор", "Мини-погрузчик 0,4 м³", "Мини-погрузчик 0,5 м³", "Морской контейнер 20 футов", "Морской контейнер 40 футов", "Мотопомпа", "Мульчер", "Негабарит", "Низкорамник 30 т", "Опалубка", "Подметально-уборочная", "Поливомоечная", "Ремонт техники на выезде", "Рефрижератор 20 т", "Самосвал 15 м³", "Самосвал 20 м³", "Самосвал 25 м³", "Самосвал 30 м³", "Самосвал 35 м³", "Сваебой", "Сварочный агрегат", "Световая башня", "Спил деревьев", "Строительные леса", "Такелаж", "Трал 40 т", "Трал 60 т", "Фронтальный погрузчик 2,5 м³", "Фронтальный погрузчик 3 м³", "Фура 20 т", "Чистка колодцев", "Эвакуатор", "Экскаватор гусеничный", "Экскаватор полноповоротный", "Экскаватор-погрузчик 1 м³", "Экскаватор-погрузчик 1,3 м³"];
+var NAMES = ["Ёмкость для воды 5 м³", "Ёмкость для топлива 3 м³", "Автовышка 18 м", "Автовышка 22 м", "Автовышка 28 м", "Автокран 25 т", "Автоманипулятор 10 т", "Ассенизатор 4 м³", "Асфальтоукладчик", "Бетономиксер 6 м³", "Бетономиксер 8 м³", "Бетононасос", "Биотуалет", "Бункеровоз 20 м³", "Бункеровоз 8 м³", "Бурение скважин", "Буровая установка", "Бытовка", "Вибропогружатель", "Горизонтальное бурение (ГНБ)", "Грейдер", "Грузовик 1,5 т", "Грузовик 10 т", "Грузовик 5 т", "Дизель-генератор", "Заправка топливом", "Каток", "Компрессор", "Мини-погрузчик 0,4 м³", "Мини-погрузчик 0,5 м³", "Морской контейнер 20 футов", "Морской контейнер 40 футов", "Мотопомпа", "Мульчер", "Негабарит", "Низкорамник 30 т", "Опалубка", "Подметально-уборочная", "Поливомоечная", "Ремонт техники на выезде", "Рефрижератор 20 т", "Самосвал 15 м³", "Самосвал 20 м³", "Самосвал 25 м³", "Самосвал 30 м³", "Самосвал 35 м³", "Сваебой", "Сварочный агрегат", "Световая башня", "Спил деревьев", "Строительные леса", "Такелаж", "Трал 40 т", "Трал 60 т", "Фронтальный погрузчик 2,5 м³", "Фронтальный погрузчик 3 м³", "Фура 20 т", "Чистка колодцев", "Эвакуатор", "Экскаватор гусеничный", "Экскаватор полноповоротный", "Экскаватор-погрузчик 1 м³", "Экскаватор-погрузчик 1,3 м³"];
 var picked = null;
 
 document.querySelectorAll('#srDur button').forEach(function(b){
@@ -8670,7 +9130,7 @@ function startClock(){
           </div>
           <h3>Каток</h3>
           <div class="meta">7,2 км · грунтовый</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 19 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 43 заказов</div>
           <div class="deliv">На трале · доставка <b>10 000 ₽</b> в обе стороны</div>
           <div class="mint">⏱ заказывают от суток</div>
           <div class="line">
@@ -8684,7 +9144,7 @@ function startClock(){
           </div>
           <h3>Асфальтоукладчик</h3>
           <div class="meta">18,4 км · гусеничный</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 43 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 8 заказов</div>
           <div class="deliv">На трале · доставка <b>15 000 ₽</b> в обе стороны</div>
           <div class="mint">⏱ заказывают от 2 дней</div>
           <div class="line">
@@ -8698,7 +9158,7 @@ function startClock(){
           </div>
           <h3>Грейдер</h3>
           <div class="meta">21,0 км · самоходный</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 8 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 6 заказов</div>
           <div class="deliv">На трале · доставка <b>13 000 ₽</b> в обе стороны</div>
           <div class="mint">⏱ заказывают от 3 дней</div>
           <div class="line">
@@ -8712,7 +9172,7 @@ function startClock(){
           </div>
           <h3>Бетононасос</h3>
           <div class="meta">15,7 км · стационарный</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 6 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 12 заказов</div>
           <div class="deliv">На трале · доставка <b>18 000 ₽</b> в обе стороны</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
@@ -8845,7 +9305,7 @@ function startClock(){
           <h3>Грузовик 1,5 т</h3>
           <div class="fast-badge">● Быстрая подача</div>
           <div class="meta">3,1 км · 3,0 × 2,0 × 2,0 м · тент</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 45 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 58 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">6 500 ₽<span class="per">/ смена</span></span>
@@ -8858,7 +9318,7 @@ function startClock(){
           <h3>Грузовик 5 т</h3>
           <div class="fast-badge">● Быстрая подача</div>
           <div class="meta">4,7 км · 6,2 × 2,3 × 2,3 м · тент</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 58 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 21 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">12 500 ₽<span class="per">/ смена</span></span>
@@ -8870,7 +9330,7 @@ function startClock(){
           </div>
           <h3>Грузовик 10 т</h3>
           <div class="meta">7,8 км · 8,0 × 2,4 × 2,5 м · тент</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 21 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 18 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">17 000 ₽<span class="per">/ смена</span></span>
@@ -8882,7 +9342,7 @@ function startClock(){
           </div>
           <h3>Фура 20 т</h3>
           <div class="meta">12,6 км · 13,6 × 2,45 × 2,7 м · тент</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 18 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 65 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">28 000 ₽<span class="per">/ смена</span></span>
@@ -8895,7 +9355,7 @@ function startClock(){
           <h3>Автоманипулятор 10 т</h3>
           <div class="meta">6,1 км · борт 6,2 м</div>
           <div class="att"><span>борт</span><span>люлька</span></div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 65 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 28 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">21 000 ₽<span class="per">/ смена</span></span>
@@ -8907,7 +9367,7 @@ function startClock(){
           </div>
           <h3>Рефрижератор 20 т</h3>
           <div class="meta">13,9 км · 82 м³</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 30 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 30 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">30 000 ₽<span class="per">/ смена</span></span>
@@ -8919,7 +9379,7 @@ function startClock(){
           </div>
           <h3>Бетономиксер 8 м³</h3>
           <div class="meta">12,3 км · доставка бетона</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 30 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 22 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">от 45 000 ₽<span class="per">/ рейс</span></span>
@@ -8931,7 +9391,7 @@ function startClock(){
           </div>
           <h3>Бетономиксер 6 м³</h3>
           <div class="meta">8,7 км · доставка бетона</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 22 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 55 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">от 36 000 ₽<span class="per">/ рейс</span></span>
@@ -8943,7 +9403,7 @@ function startClock(){
           </div>
           <h3>Негабарит</h3>
           <div class="meta">17,0 км · с разрешениями</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 55 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 59 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">по запросу<span class="per">/ рейс</span></span>
@@ -8955,7 +9415,7 @@ function startClock(){
           </div>
           <h3>Такелаж</h3>
           <div class="meta">9,8 км · бригада с оснасткой</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 59 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 6 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">по запросу<span class="per">/ смена</span></span>
@@ -9088,7 +9548,7 @@ function startClock(){
           <h3>Ассенизатор 4 м³</h3>
           <div class="meta">9,4 км · септик и биотуалет</div>
           <div class="att"><span>шланг 30 м</span></div>
-          <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 6 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 44 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">7 000 ₽<span class="per">/ выезд</span></span>
@@ -9100,7 +9560,7 @@ function startClock(){
           </div>
           <h3>Подметально-уборочная</h3>
           <div class="meta">6,9 км · с водителем</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 44 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 8 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободна</span>
             <span class="price-sm">12 000 ₽<span class="per">/ смена</span></span>
@@ -9112,7 +9572,7 @@ function startClock(){
           </div>
           <h3>Поливомоечная</h3>
           <div class="meta">8,1 км · с водителем</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 8 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 56 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободна</span>
             <span class="price-sm">10 000 ₽<span class="per">/ смена</span></span>
@@ -9124,7 +9584,7 @@ function startClock(){
           </div>
           <h3>Эвакуатор</h3>
           <div class="meta">5,5 км · круглосуточно</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 56 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 18 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">5 000 ₽<span class="per">/ выезд</span></span>
@@ -9251,7 +9711,7 @@ function startClock(){
           <h3>Дизель-генератор</h3>
           <div class="fast-badge">● Быстрая подача</div>
           <div class="meta">2,6 км · с заправкой</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 18 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 24 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">4 500 ₽<span class="per">/ сутки</span></span>
@@ -9263,7 +9723,7 @@ function startClock(){
           </div>
           <h3>Световая башня</h3>
           <div class="meta">5,4 км · дизельная</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 24 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 39 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободна</span>
             <span class="price-sm">3 500 ₽<span class="per">/ сутки</span></span>
@@ -9275,7 +9735,7 @@ function startClock(){
           </div>
           <h3>Компрессор</h3>
           <div class="meta">6,7 км · дизельный</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 39 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 48 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">4 000 ₽<span class="per">/ сутки</span></span>
@@ -9288,7 +9748,7 @@ function startClock(){
           <h3>Сварочный агрегат</h3>
           <div class="fast-badge">● Быстрая подача</div>
           <div class="meta">3,9 км · дизельный</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 48 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 55 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">3 000 ₽<span class="per">/ сутки</span></span>
@@ -9301,7 +9761,7 @@ function startClock(){
           <h3>Мотопомпа</h3>
           <div class="fast-badge">● Быстрая подача</div>
           <div class="meta">4,1 км · для водоотлива</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 55 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 17 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободна</span>
             <span class="price-sm">2 500 ₽<span class="per">/ сутки</span></span>
@@ -9313,7 +9773,7 @@ function startClock(){
           </div>
           <h3>Заправка топливом</h3>
           <div class="meta">8,1 км · в пределах города · на объект</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 17 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 37 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">3 000 ₽<span class="per">/ выезд</span></span>
@@ -9326,7 +9786,7 @@ function startClock(){
           <h3>Бытовка</h3>
           <div class="fast-badge">● Быстрая подача</div>
           <div class="meta">3,3 км · с доставкой · утеплённая</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 37 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 53 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободна</span>
             <span class="price-sm">28 000 ₽<span class="per">/ месяц</span></span>
@@ -9338,7 +9798,7 @@ function startClock(){
           </div>
           <h3>Морской контейнер 40 футов</h3>
           <div class="meta">5,2 км · под склад</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 53 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 64 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">21 000 ₽<span class="per">/ месяц</span></span>
@@ -9351,7 +9811,7 @@ function startClock(){
           <h3>Ёмкость для воды 5 м³</h3>
           <div class="fast-badge">● Быстрая подача</div>
           <div class="meta">4,1 км · под воду</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 64 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 67 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">12 000 ₽<span class="per">/ месяц</span></span>
@@ -9363,7 +9823,7 @@ function startClock(){
           </div>
           <h3>Ёмкость для топлива 3 м³</h3>
           <div class="meta">7,6 км · под дизель</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 67 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 23 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">18 000 ₽<span class="per">/ месяц</span></span>
@@ -9376,7 +9836,7 @@ function startClock(){
           <h3>Морской контейнер 20 футов</h3>
           <div class="fast-badge">● Быстрая подача</div>
           <div class="meta">4,8 км · с доставкой · склад</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 23 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 29 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">12 000 ₽<span class="per">/ месяц</span></span>
@@ -9388,7 +9848,7 @@ function startClock(){
           </div>
           <h3>Биотуалет</h3>
           <div class="meta">5,9 км · с обслуживанием</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 29 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 45 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">9 000 ₽<span class="per">/ месяц</span></span>
@@ -9400,7 +9860,7 @@ function startClock(){
           </div>
           <h3>Строительные леса</h3>
           <div class="meta">6,2 км · с монтажом</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 45 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 37 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободна</span>
             <span class="price-sm">12 000 ₽<span class="per">/ месяц</span></span>
@@ -9412,7 +9872,7 @@ function startClock(){
           </div>
           <h3>Опалубка</h3>
           <div class="meta">9,4 км · с доставкой</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 37 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 26 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободна</span>
             <span class="price-sm">15 000 ₽<span class="per">/ месяц</span></span>
@@ -9548,7 +10008,7 @@ function startClock(){
           </div>
           <h3>Трал 60 т</h3>
           <div class="meta">24,0 км · низкорамный</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 41 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 16 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">32 000 ₽<span class="per">/ смена</span></span>
@@ -9560,7 +10020,7 @@ function startClock(){
           </div>
           <h3>Низкорамник 30 т</h3>
           <div class="meta">16,3 км · для мини-техники</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 16 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 46 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">21 000 ₽<span class="per">/ смена</span></span>
@@ -9572,7 +10032,7 @@ function startClock(){
           </div>
           <h3>Трал 40 т</h3>
           <div class="meta">19,5 км · низкорамный</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 28 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 30 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">25 000 ₽<span class="per">/ смена</span></span>
@@ -9697,7 +10157,7 @@ function startClock(){
           </div>
           <h3>Автовышка 22 м</h3>
           <div class="meta">6,2 км · оператор в люльке</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 43 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 16 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">21 000 ₽<span class="per">/ смена</span></span>
@@ -9709,7 +10169,7 @@ function startClock(){
           </div>
           <h3>Автовышка 28 м</h3>
           <div class="meta">11,4 км · для высотных работ</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 16 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 41 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">26 000 ₽<span class="per">/ смена</span></span>
@@ -9722,7 +10182,7 @@ function startClock(){
           <h3>Автовышка 18 м</h3>
           <div class="fast-badge">● Быстрая подача</div>
           <div class="meta">3,8 км · оператор в люльке</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 12 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 56 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">17 000 ₽<span class="per">/ смена</span></span>
@@ -9735,7 +10195,7 @@ function startClock(){
           <h3>Автокран 25 т</h3>
           <div class="meta">7,5 км · с оператором</div>
           <div class="att"><span>крюк</span><span>грейфер</span></div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 56 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 31 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">24 000 ₽<span class="per">/ смена</span></span>
@@ -9913,7 +10373,7 @@ function startClock(){
           </div>
           <h3>Мини-погрузчик 0,4 м³</h3>
           <div class="meta">5,3 км · ковш и щётка</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 71 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 14 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">16 000 ₽<span class="per">/ смена</span></span>
@@ -9925,7 +10385,7 @@ function startClock(){
           </div>
           <h3>Экскаватор-погрузчик 1,3 м³</h3>
           <div class="meta">12,8 км · с гидромолотом</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 14 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 19 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">21 000 ₽<span class="per">/ смена</span></span>
@@ -9938,7 +10398,7 @@ function startClock(){
           <h3>Автоманипулятор 10 т</h3>
           <div class="meta">6,1 км · борт 6,2 м</div>
           <div class="att"><span>борт</span><span>люлька</span></div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 65 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 28 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">21 000 ₽<span class="per">/ смена</span></span>
@@ -10067,7 +10527,7 @@ function startClock(){
           </div>
           <h3>Чистка колодцев</h3>
           <div class="meta">10,2 км · с видеоинспекцией</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 26 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 31 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">6 000 ₽<span class="per">/ выезд</span></span>
@@ -10079,7 +10539,7 @@ function startClock(){
           </div>
           <h3>Бурение скважин</h3>
           <div class="meta">22,0 км · с обсадкой</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 31 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 55 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">по запросу<span class="per">/ выезд</span></span>
@@ -10091,7 +10551,7 @@ function startClock(){
           </div>
           <h3>Спил деревьев</h3>
           <div class="meta">8,8 км · с автовышкой</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 55 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 16 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">12 000 ₽<span class="per">/ смена</span></span>
@@ -10103,7 +10563,7 @@ function startClock(){
           </div>
           <h3>Ремонт техники на выезде</h3>
           <div class="meta">в пределах города · выездной мастер</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 16 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 19 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">по запросу<span class="per">/ выезд</span></span>
@@ -10230,7 +10690,7 @@ function startClock(){
           <h3>Самосвал 15 м³</h3>
           <div class="fast-badge">● Быстрая подача</div>
           <div class="meta">4,6 км · маневренный</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 10 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 36 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">16 500 ₽<span class="per">/ смена</span></span>
@@ -10242,7 +10702,7 @@ function startClock(){
           </div>
           <h3>Самосвал 25 м³</h3>
           <div class="meta">9,1 км · для больших объёмов</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 36 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 65 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">22 000 ₽<span class="per">/ смена</span></span>
@@ -10254,7 +10714,7 @@ function startClock(){
           </div>
           <h3>Самосвал 30 м³</h3>
           <div class="meta">11,2 км · для больших объёмов</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 65 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 31 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">26 000 ₽<span class="per">/ смена</span></span>
@@ -10266,7 +10726,7 @@ function startClock(){
           </div>
           <h3>Самосвал 35 м³</h3>
           <div class="meta">14,7 км · максимальный кузов</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 31 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 43 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">29 000 ₽<span class="per">/ смена</span></span>
@@ -10279,7 +10739,7 @@ function startClock(){
           <h3>Самосвал 20 м³</h3>
           <div class="meta">5,1 км · вывоз по ОССиГ</div>
           <div class="att"><span>ОССиГ</span></div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 31 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 40 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">19 500 ₽<span class="per">/ смена</span></span>
@@ -10407,7 +10867,7 @@ function startClock(){
           <h3>Самосвал 15 м³</h3>
           <div class="fast-badge">● Быстрая подача</div>
           <div class="meta">4,6 км · маневренный</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 10 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 36 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">16 500 ₽<span class="per">/ смена</span></span>
@@ -10419,7 +10879,7 @@ function startClock(){
           </div>
           <h3>Самосвал 25 м³</h3>
           <div class="meta">9,1 км · для больших объёмов</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 36 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 65 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">22 000 ₽<span class="per">/ смена</span></span>
@@ -10431,7 +10891,7 @@ function startClock(){
           </div>
           <h3>Самосвал 30 м³</h3>
           <div class="meta">11,2 км · для больших объёмов</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 65 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 31 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">26 000 ₽<span class="per">/ смена</span></span>
@@ -10443,7 +10903,7 @@ function startClock(){
           </div>
           <h3>Самосвал 35 м³</h3>
           <div class="meta">14,7 км · максимальный кузов</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 31 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 43 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">29 000 ₽<span class="per">/ смена</span></span>
@@ -10455,7 +10915,7 @@ function startClock(){
           </div>
           <h3>Бункеровоз 20 м³</h3>
           <div class="meta">7,8 км · вывоз мусора</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 46 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 71 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">14 000 ₽<span class="per">/ рейс</span></span>
@@ -10468,7 +10928,7 @@ function startClock(){
           <h3>Самосвал 20 м³</h3>
           <div class="meta">5,1 км · вывоз по ОССиГ</div>
           <div class="att"><span>ОССиГ</span></div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 31 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 40 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">19 500 ₽<span class="per">/ смена</span></span>
@@ -10481,7 +10941,7 @@ function startClock(){
           <h3>Бункеровоз 8 м³</h3>
           <div class="fast-badge">● Быстрая подача</div>
           <div class="meta">4,2 км · вывоз мусора</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 40 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 45 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">9 500 ₽<span class="per">/ рейс</span></span>
@@ -10593,7 +11053,7 @@ function startClock(){
     <a href="#index" style="font-size:13.5px;color:var(--muted);text-decoration:none">← Все услуги</a>
     <h1 style="margin-top:14px;font-size:clamp(26px,4vw,42px)">Земляные работы</h1>
     <p class="lead" style="margin:12px 0 0">Экскаваторы, погрузчики, сваебой, буровая. Копка, планировка, снос.</p>
-    <p class="note" style="margin-top:10px">Свободных машин: 12 · с оператором · документы включены</p>
+    <p class="note" style="margin-top:10px">Свободных машин: 13 · с оператором · документы включены</p>
   </div>
 
   <section style="padding-top:30px">
@@ -10686,13 +11146,25 @@ function startClock(){
             <span class="price-sm">17 500 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%93%D0%BE%D1%80%D0%B8%D0%B7%D0%BE%D0%BD%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%B1%D1%83%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%28%D0%93%D0%9D%D0%91%29&p=18%20000%20%E2%82%BD'">
+          <div class="thumb"><span class="spec">прокол до 40 м</span>
+            <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="26" width="30" height="14" rx="3"/><path d="M48 30L68 18"/><path d="M68 18l-6 14"/><path d="M61 31h11v6H61z"/><circle cx="26" cy="44" r="4.4"/><circle cx="42" cy="44" r="4.4"/></svg>
+          </div>
+          <h3>Горизонтальное бурение (ГНБ)</h3>
+          <div class="meta">7,2 км · под дорогой</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 11 заказов</div>
+          <div class="line">
+            <span class="badge"><span class="dot"></span> свободен</span>
+            <span class="price-sm">18 000 ₽<span class="per">/ смена</span></span>
+          </div>
+        </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%92%D0%B8%D0%B1%D1%80%D0%BE%D0%BF%D0%BE%D0%B3%D1%80%D1%83%D0%B6%D0%B0%D1%82%D0%B5%D0%BB%D1%8C&p=28%20000%20%E2%82%BD'">
           <div class="thumb"><span class="spec">усилие 60 т</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="26" width="30" height="14" rx="3"/><path d="M48 30L68 18"/><path d="M68 18l-6 14"/><path d="M61 31h11v6H61z"/><circle cx="26" cy="44" r="4.4"/><circle cx="42" cy="44" r="4.4"/></svg>
           </div>
           <h3>Вибропогружатель</h3>
           <div class="meta">6,9 км · для шпунта</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 11 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 56 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">28 000 ₽<span class="per">/ смена</span></span>
@@ -10704,7 +11176,7 @@ function startClock(){
           </div>
           <h3>Сваебой</h3>
           <div class="meta">14,2 км · дизельный</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 56 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 26 заказов</div>
           <div class="deliv">На трале · доставка <b>22 000 ₽</b> в обе стороны</div>
           <div class="mint">⏱ заказывают от 3 дней</div>
           <div class="line">
@@ -10718,7 +11190,7 @@ function startClock(){
           </div>
           <h3>Буровая установка</h3>
           <div class="meta">11,5 км · шнековая</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 26 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 73 заказов</div>
           <div class="deliv">На трале · доставка <b>12 000 ₽</b> в обе стороны</div>
           <div class="mint">⏱ заказывают от 2 дней</div>
           <div class="line">
@@ -10732,7 +11204,7 @@ function startClock(){
           </div>
           <h3>Мульчер</h3>
           <div class="meta">16,8 км · на гусеницах</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 73 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 10 заказов</div>
           <div class="deliv">На трале · доставка <b>11 000 ₽</b> в обе стороны</div>
           <div class="mint">⏱ заказывают от 3 дней</div>
           <div class="line">
@@ -10746,7 +11218,7 @@ function startClock(){
           </div>
           <h3>Мини-погрузчик 0,4 м³</h3>
           <div class="meta">5,3 км · ковш и щётка</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 71 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 14 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">16 000 ₽<span class="per">/ смена</span></span>
@@ -10758,7 +11230,7 @@ function startClock(){
           </div>
           <h3>Экскаватор-погрузчик 1,3 м³</h3>
           <div class="meta">12,8 км · с гидромолотом</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 14 заказов</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 19 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">21 000 ₽<span class="per">/ смена</span></span>
@@ -10804,6 +11276,7 @@ function startClock(){
           <tr><td>Фронтальный погрузчик 2,5 м³</td><td class="spec-cell">ковш 2,5 м³</td><td class="num">23 500 ₽</td><td>смена</td></tr>
           <tr><td>Фронтальный погрузчик 3 м³</td><td class="spec-cell">ковш 3 м³</td><td class="num">27 000 ₽</td><td>смена</td></tr>
           <tr><td>Мини-погрузчик 0,5 м³</td><td class="spec-cell">г/п 1 т</td><td class="num">17 500 ₽</td><td>смена</td></tr>
+          <tr><td>Горизонтальное бурение (ГНБ)</td><td class="spec-cell">прокол до 40 м</td><td class="num">18 000 ₽</td><td>смена</td></tr>
           <tr><td>Вибропогружатель</td><td class="spec-cell">усилие 60 т</td><td class="num">28 000 ₽</td><td>смена</td></tr>
           <tr><td>Сваебой</td><td class="spec-cell">свая до 12 м</td><td class="num">35 000 ₽</td><td>смена</td></tr>
           <tr><td>Буровая установка</td><td class="spec-cell">глубина 30 м</td><td class="num">30 000 ₽</td><td>смена</td></tr>
