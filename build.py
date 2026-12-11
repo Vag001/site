@@ -50,18 +50,18 @@ DATA = [
  ("Подметально-уборочная","бункер 2 м³","12 000 ₽","смена","6,9 км · с водителем",["kommunal"]),
  ("Поливомоечная","цистерна 6 м³","10 000 ₽","смена","8,1 км · с водителем",["kommunal"]),
  ("Эвакуатор","до 3,5 т","5 000 ₽","выезд","5,5 км · круглосуточно",["kommunal"]),
- ("Дизель-генератор","30 кВт","4 500 ₽","смена","2,6 км · с заправкой",["oborudovanie"]),
- ("Световая башня","освещение 2000 м²","3 500 ₽","смена","5,4 км · дизельная",["oborudovanie"]),
- ("Компрессор","10 бар · 5 м³/мин","4 000 ₽","смена","6,7 км · дизельный",["oborudovanie"]),
- ("Сварочный агрегат","300 А","3 000 ₽","смена","3,9 км · дизельный",["oborudovanie"]),
- ("Мотопомпа","1000 л/мин","2 500 ₽","смена","4,1 км · для водоотлива",["oborudovanie"]),
+ ("Дизель-генератор","30 кВт","4 500 ₽","сутки","2,6 км · с заправкой",["oborudovanie"]),
+ ("Световая башня","освещение 2000 м²","3 500 ₽","сутки","5,4 км · дизельная",["oborudovanie"]),
+ ("Компрессор","10 бар · 5 м³/мин","4 000 ₽","сутки","6,7 км · дизельный",["oborudovanie"]),
+ ("Сварочный агрегат","300 А","3 000 ₽","сутки","3,9 км · дизельный",["oborudovanie"]),
+ ("Мотопомпа","1000 л/мин","2 500 ₽","сутки","4,1 км · для водоотлива",["oborudovanie"]),
  ("Заправка топливом","до 5000 л","3 000 ₽","выезд","8,1 км · в пределах города · на объект",["oborudovanie"]),
- ("Бытовка","6 × 2,4 м","1 500 ₽","сутки","3,3 км · с доставкой · утеплённая",["oborudovanie"]),
+ ("Бытовка","6 × 2,4 м","28 000 ₽","месяц","3,3 км · с доставкой · утеплённая",["oborudovanie"]),
  ("Морской контейнер 40 футов","40 футов · склад","21 000 ₽","месяц","5,2 км · под склад",["oborudovanie"]),
  ("Ёмкость для воды 5 м³","5 м³ · пластик","12 000 ₽","месяц","4,1 км · под воду",["oborudovanie"]),
  ("Ёмкость для топлива 3 м³","3 м³ · сталь","18 000 ₽","месяц","7,6 км · под дизель",["oborudovanie"]),
- ("Морской контейнер 20 футов","6 × 2,4 м","2 000 ₽","сутки","4,8 км · с доставкой · склад",["oborudovanie"]),
- ("Биотуалет","на 200 посещений","1 200 ₽","сутки","5,9 км · с обслуживанием",["oborudovanie"]),
+ ("Морской контейнер 20 футов","6 × 2,4 м","12 000 ₽","месяц","4,8 км · с доставкой · склад",["oborudovanie"]),
+ ("Биотуалет","1 кабина · с обслуживанием","9 000 ₽","месяц","5,9 км · с обслуживанием",["oborudovanie"]),
  ("Строительные леса","высота до 20 м","12 000 ₽","месяц","6,2 км · с монтажом",["oborudovanie"]),
  ("Опалубка","комплект на 100 м²","15 000 ₽","месяц","9,4 км · с доставкой",["oborudovanie"]),
  ("Чистка колодцев","глубина до 8 м","6 000 ₽","выезд","10,2 км · с видеоинспекцией",["spetraboty"]),
@@ -224,7 +224,7 @@ def card(it, svc_id):
           <div class="rate"><span class="star">★★★★★</span> <b>{r}</b> · {it["orders"]} заказов</div>{deliv}{mint}
           <div class="line">
             <span class="badge"><span class="dot"></span> {it["status"]}</span>
-            <span class="price-sm">{it["price"]}</span>
+            <span class="price-sm">{it["price"]}<span class="per">/ {it["unit"]}</span></span>
           </div>
         </article>'''
 
@@ -299,7 +299,7 @@ eq_page = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Оборудование — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=67">
+<link rel="stylesheet" href="styles.css?v=68">
 </head>
 <body>
 <header>
@@ -356,7 +356,7 @@ function card(it){
   return '<article class="card machine" data-url="' + url + '">'
     + '<div class="thumb"><span class="spec">' + it.s + '</span></div>'
     + '<div class="m-body"><h3>' + it.n + '</h3>'
-    + '<div class="m-row"><span class="price">' + it.p + '</span><span class="m-unit">' + it.u + '</span></div>'
+    + '<div class="m-row"><span class="price">' + it.p + '</span><span class="m-unit">/ ' + it.u + '</span></div>'
     + '<div class="m-meta">' + it.m + '</div>'
     + '</div></article>';
 }
@@ -423,7 +423,7 @@ srochno_page = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Нужно сейчас — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=67">
+<link rel="stylesheet" href="styles.css?v=68">
 </head>
 <body>
 <header>
@@ -644,7 +644,7 @@ function showPick(){
   document.getElementById('sr3').hidden = false;
   document.getElementById('srWho').textContent = picked.n + ' · ' + picked.s;
   var dur = document.querySelector('#srDur button.on');
-  document.getElementById('srWhen').textContent = 'Работа: ' + (dur ? dur.textContent : '2 часа') + ' · цена ' + picked.p + ' / ' + picked.u;
+  document.getElementById('srWhen').textContent = 'Работа: ' + (dur ? dur.textContent : '2 часа') + ' · цену скажет исполнитель';
   document.getElementById('srAddrShown').textContent = 'Адрес: ' + document.getElementById('srAddr').value.trim();
 }
 
@@ -683,7 +683,7 @@ HEAD = '''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} — свободные машины и цены | Машрут</title>
 <meta name="description" content="{desc} Свободные машины с оператором по России, цены и даты.">
-<link rel="stylesheet" href="styles.css?v=67">
+<link rel="stylesheet" href="styles.css?v=68">
 </head>
 <body>
 

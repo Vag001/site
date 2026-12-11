@@ -970,6 +970,9 @@ footer .logo-img{height:40px;margin-top:0}
 .zone-hint{font-size:12px;color:var(--muted)}
 .btn.on{border-color:#FF6B00;color:#B35400}
 
+/* единица рядом с ценой */
+.price-sm .per{font-size:11.5px;font-weight:600;color:var(--muted);margin-left:3px}
+
 /* SPA-обёртка */
 .ts-page[hidden]{display:none}
 </style>
@@ -1738,6 +1741,43 @@ document.getElementById('msg').addEventListener('keydown', function(e){
         </div>
       </div>
 
+      <div class="field" id="fuelBox" hidden>
+        <label>Подача своим ходом</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px" id="runChips">
+          <button type="button" class="chip on" data-r="включена в цену" onclick="setRun('включена в цену')">Включена</button>
+          <button type="button" class="chip" data-r="оплачивается отдельно" onclick="setRun('оплачивается отдельно')">Отдельно</button>
+        </div>
+      </div>
+
+      <div class="field" id="genBox" hidden>
+        <label>Напряжение</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px" id="genChips">
+          <button type="button" class="chip" data-g="220 В" onclick="setGen('220 В')">220 В</button>
+          <button type="button" class="chip" data-g="380 В" onclick="setGen('380 В')">380 В</button>
+          <button type="button" class="chip" data-g="220 и 380 В" onclick="setGen('220 и 380 В')">И то, и другое</button>
+        </div>
+      </div>
+
+      <div class="field" id="compBox2" hidden>
+        <label for="compPressure">Давление</label>
+        <input class="inp2" id="compPressure" type="text" style="margin-top:0" autocomplete="off" oninput="setComp(this.value)">
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">Сколько бар выдаёт компрессор — от этого зависит, каким инструментом можно работать.</div>
+      </div>
+
+      <div class="field" id="toiletBox" hidden>
+        <label>Обслуживание</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px" id="toiletChips">
+          <button type="button" class="chip" data-o="входит в цену" onclick="setToilet('входит в цену')">Входит в цену</button>
+          <button type="button" class="chip" data-o="за отдельную плату" onclick="setToilet('за отдельную плату')">За отдельную плату</button>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-top:8px">Откачка и мойка: включены в аренду или клиент платит за выезд отдельно.</div>
+
+        <div id="toiletPriceBox" hidden style="margin-top:14px">
+          <label for="toiletPrice">Цена обслуживания</label>
+          <input class="inp2" id="toiletPrice" type="text" inputmode="numeric" style="margin-top:0" autocomplete="off" oninput="setToiletPrice(this.value)">
+        </div>
+      </div>
+
       <div class="field" id="drillBox" hidden>
         <label>Что бурите</label>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px" id="drillChips">
@@ -2076,8 +2116,7 @@ var MIN_RULES = [
   [['автовышка','кран'], ['Час','Смена','Несколько смен'], 'Смена'],
   [['скважин'], ['Смена','Погонный метр'], 'Смена'],
   [['колодц','спил'], ['Час','Смена'], 'Смена'],
-  [['компрессор'], ['Час','Смена'], 'Час'],
-  [['генератор','световая','сварочн','мотопомпа','заправка'], ['Сутки','Неделя','Месяц'], 'Месяц'],
+  [['генератор','световая','сварочн','мотопомпа','заправка','компрессор'], ['Сутки','Неделя','Месяц'], 'Сутки'],
   [['бытовк','контейнер','биотуалет','мкость','леса','опалубк'], ['Сутки','Неделя','Месяц'], 'Месяц']
 ];
 
@@ -2277,6 +2316,58 @@ function isHeavy(t){
   return false;
 }
 
+var RUN = 'включена в цену';
+
+function setRun(v){
+  RUN = v;
+  document.querySelectorAll('#runChips .chip').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-r') === v);
+  });
+}
+
+// самоходная техника — та, что выезжает на объект сама
+function isSelfPropelled(t){
+  t = (t || '').toLowerCase();
+  if (isContLike(t)) return false;
+  // у самосвала топливо всегда в цене — спрашивать не о чем
+  if (t.indexOf('самосвал') > -1) return false;
+  var k = ['самосвал','автокран','автовышка','автоманипулятор','бункеровоз','ассенизатор',
+    'грузовик','фура','рефрижератор','эвакуатор','трал','низкорамник','негабарит','такелаж',
+    'поливомоечная','подметальн','бетономиксер','бетононасос'];
+  for (var i = 0; i < k.length; i++){ if (t.indexOf(k[i]) > -1) return true; }
+  if (t.indexOf('погрузчик') > -1 && t.indexOf('мини') === -1) return true;
+  return false;
+}
+
+var GEN = '';
+var COMP = '';
+
+function setGen(v){
+  GEN = v;
+  document.querySelectorAll('#genChips .chip').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-g') === v);
+  });
+}
+
+function setComp(v){ COMP = (v || '').trim(); }
+
+var TOILET = '';
+
+var TOILET_PRICE = '';
+
+function setToiletPrice(v){ TOILET_PRICE = (v || '').trim(); }
+
+function setToilet(v){
+  TOILET = v;
+  document.querySelectorAll('#toiletChips .chip').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-o') === v);
+  });
+  var box = document.getElementById('toiletPriceBox');
+  if (box) box.hidden = (v !== 'за отдельную плату');
+}
+
+function isToiletOnly(t){ return (t || '').toLowerCase().indexOf('биотуалет') > -1; }
+
 var WELL = [];
 var FELL = '';
 
@@ -2335,7 +2426,14 @@ function isLumber(t){
 
 function isSweeper(t){ return (t || '').toLowerCase().indexOf('подметальн') > -1; }
 
-function isContLike(t){ return isCont(t) || isToilet(t) || isTank(t) || isLumber(t) || isSweeper(t); }
+function isSmallEquip(t){
+  t = (t || '').toLowerCase();
+  var k = ['генератор','световая','сварочн','мотопомпа','компрессор','заправка'];
+  for (var i = 0; i < k.length; i++){ if (t.indexOf(k[i]) > -1) return true; }
+  return false;
+}
+
+function isContLike(t){ return isCont(t) || isToilet(t) || isTank(t) || isLumber(t) || isSweeper(t) || isSmallEquip(t); }
 
 function buildContChips(){
   var box = document.getElementById('contChips');
@@ -2479,6 +2577,10 @@ function updateSpec(){
   show('contBox', isContLike(v));
   show('drillBox', isDrill(v));
   show('wellBox', isWell(v));
+  show('toiletBox', isToiletOnly(v));
+  show('genBox', (v || '').toLowerCase().indexOf('генератор') > -1);
+  show('fuelBox', isSelfPropelled(v));
+  show('compBox2', (v || '').toLowerCase().indexOf('компрессор') > -1);
   show('fellBox', isFell(v));
   show('contSizeBox', isCont(v));
   show('condBox', isCont(v) || isTank(v));
@@ -2738,6 +2840,14 @@ function go(n){
     }
     var drillStr = drillParts.join(', ');
     var wellStr = (isWell(t) && WELL.length) ? WELL.join(', ').toLowerCase() : '';
+    var genStr = GEN && (t || '').toLowerCase().indexOf('генератор') > -1 ? GEN : '';
+    var fuelStr = isSelfPropelled(t) ? ('подача ' + RUN) : '';
+    var compStr = COMP && (t || '').toLowerCase().indexOf('компрессор') > -1 ? (COMP + ' бар') : '';
+    var toiletStr = '';
+    if (isToiletOnly(t) && TOILET){
+      toiletStr = 'обслуживание ' + TOILET;
+      if (TOILET === 'за отдельную плату' && TOILET_PRICE) toiletStr += ' — ' + TOILET_PRICE;
+    }
     var fellParts = [];
     if (isFell(t)){
       if (FELL) fellParts.push(FELL.toLowerCase() + ' спил');
@@ -2755,7 +2865,7 @@ function go(n){
     var dealStr = dls.length ? dls.join(' и ') : '';
     var dl = dumpList();
     var dumpStr = dl.length ? ('разгрузка ' + dl.join(' и ')) : '';
-    document.getElementById('pvTitle').textContent = [t, dealStr, und, spec, pumpStr, craneStr, trailStr, bodyStr, liftStr, hopStr, manipStr, workStr, miniStr, contStr, drillStr, wellStr, fellStr, evacStr, dumpStr, attStr, comp, model].filter(Boolean).join(' · ');
+    document.getElementById('pvTitle').textContent = [t, dealStr, und, spec, pumpStr, craneStr, trailStr, bodyStr, liftStr, hopStr, manipStr, workStr, miniStr, contStr, drillStr, wellStr, fellStr, toiletStr, genStr, compStr, fuelStr, evacStr, dumpStr, attStr, comp, model].filter(Boolean).join(' · ');
     document.getElementById('pvMeta').textContent = minVal + ' · радиус ' + document.getElementById('radius').value + ' км · оператор, топливо, ' +
       (MOVE === 'trawl' ? ('перевозка, ' + dir) : 'подача') ;
     document.getElementById('pvPrice').textContent = (price === '0' ? 'цена не указана' : Number(price).toLocaleString('ru-RU') + ' ₽');
@@ -2860,8 +2970,8 @@ function go(n){
         <div class="feat"><h3>Вывоз</h3><p>Самосвалы, бункеровозы · от 9 500 ₽ за рейс</p></div>
         <div class="feat"><h3>Грузоперевозки</h3><p>От Газели до фуры · от 6 500 ₽</p></div>
         <div class="feat"><h3>Подъём</h3><p>Автовышки, автокраны · от 17 000 ₽ за смену</p></div>
-        <div class="feat"><h3>Откачка</h3><p>Септик, выгребная яма, биотуалет · от 7 000 ₽</p></div>
-        <div class="feat"><h3>Манипулятор</h3><p>Доставка и разгрузка · от 21 000 ₽ за смену</p></div>
+        <div class="feat"><h3>Откачка</h3><p>Септик, выгребная яма, биотуалет · от 5 000 ₽</p></div>
+        <div class="feat"><h3>Манипулятор</h3><p>Доставка и разгрузка · от 8 000 ₽ за смену</p></div>
       </div>
     </div>
   </section>
@@ -3001,8 +3111,8 @@ function go(n){
         <div class="feat"><h3>Вывоз</h3><p>Самосвалы, бункеровозы · от 9 500 ₽ за рейс</p></div>
         <div class="feat"><h3>Грузоперевозки</h3><p>От Газели до фуры · от 6 500 ₽</p></div>
         <div class="feat"><h3>Подъём</h3><p>Автовышки, автокраны · от 17 000 ₽ за смену</p></div>
-        <div class="feat"><h3>Откачка</h3><p>Септик, выгребная яма, биотуалет · от 7 000 ₽</p></div>
-        <div class="feat"><h3>Манипулятор</h3><p>Доставка и разгрузка · от 21 000 ₽ за смену</p></div>
+        <div class="feat"><h3>Откачка</h3><p>Септик, выгребная яма, биотуалет · от 5 000 ₽</p></div>
+        <div class="feat"><h3>Манипулятор</h3><p>Доставка и разгрузка · от 8 000 ₽ за смену</p></div>
       </div>
     </div>
   </section>
@@ -3142,8 +3252,8 @@ function go(n){
         <div class="feat"><h3>Вывоз</h3><p>Самосвалы, бункеровозы · от 9 500 ₽ за рейс</p></div>
         <div class="feat"><h3>Грузоперевозки</h3><p>От Газели до фуры · от 6 500 ₽</p></div>
         <div class="feat"><h3>Подъём</h3><p>Автовышки, автокраны · от 17 000 ₽ за смену</p></div>
-        <div class="feat"><h3>Откачка</h3><p>Септик, выгребная яма, биотуалет · от 7 000 ₽</p></div>
-        <div class="feat"><h3>Манипулятор</h3><p>Доставка и разгрузка · от 21 000 ₽ за смену</p></div>
+        <div class="feat"><h3>Откачка</h3><p>Септик, выгребная яма, биотуалет · от 5 000 ₽</p></div>
+        <div class="feat"><h3>Манипулятор</h3><p>Доставка и разгрузка · от 8 000 ₽ за смену</p></div>
       </div>
     </div>
   </section>
@@ -3283,8 +3393,8 @@ function go(n){
         <div class="feat"><h3>Вывоз</h3><p>Самосвалы, бункеровозы · от 9 500 ₽ за рейс</p></div>
         <div class="feat"><h3>Грузоперевозки</h3><p>От Газели до фуры · от 6 500 ₽</p></div>
         <div class="feat"><h3>Подъём</h3><p>Автовышки, автокраны · от 17 000 ₽ за смену</p></div>
-        <div class="feat"><h3>Откачка</h3><p>Септик, выгребная яма, биотуалет · от 7 000 ₽</p></div>
-        <div class="feat"><h3>Манипулятор</h3><p>Доставка и разгрузка · от 21 000 ₽ за смену</p></div>
+        <div class="feat"><h3>Откачка</h3><p>Септик, выгребная яма, биотуалет · от 5 000 ₽</p></div>
+        <div class="feat"><h3>Манипулятор</h3><p>Доставка и разгрузка · от 8 000 ₽ за смену</p></div>
       </div>
     </div>
   </section>
@@ -3424,8 +3534,8 @@ function go(n){
         <div class="feat"><h3>Вывоз</h3><p>Самосвалы, бункеровозы · от 9 500 ₽ за рейс</p></div>
         <div class="feat"><h3>Грузоперевозки</h3><p>От Газели до фуры · от 6 500 ₽</p></div>
         <div class="feat"><h3>Подъём</h3><p>Автовышки, автокраны · от 17 000 ₽ за смену</p></div>
-        <div class="feat"><h3>Откачка</h3><p>Септик, выгребная яма, биотуалет · от 7 000 ₽</p></div>
-        <div class="feat"><h3>Манипулятор</h3><p>Доставка и разгрузка · от 21 000 ₽ за смену</p></div>
+        <div class="feat"><h3>Откачка</h3><p>Септик, выгребная яма, биотуалет · от 5 000 ₽</p></div>
+        <div class="feat"><h3>Манипулятор</h3><p>Доставка и разгрузка · от 8 000 ₽ за смену</p></div>
       </div>
     </div>
   </section>
@@ -3542,10 +3652,7 @@ function go(n){
 
         <h1>Любая техника с оператором — на ваш объект</h1>
         <p class="lead">Экскаваторы, самосвалы, вышки, краны, вывоз грунта и мусора, доставка сыпучих. Оператор, топливо и подача — в цене. Цену фиксируем до выезда.</p>
-        <div class="price-line">
-          <div class="price">от 1 200 ₽</div>
-          <small>сутки, смена или рейс</small>
-        </div>
+
         <div class="cta">
           <a class="btn btn-primary" href="#zapros">Оставить заявку</a>
           <a class="btn btn-ghost" href="#services">Смотреть технику</a>
@@ -3564,7 +3671,7 @@ function go(n){
         </div>
         <div class="row between mt14">
           <span class="badge"><span class="dot"></span> Свободен с 5 декабря</span>
-          <span class="price-sm">18 500 ₽</span>
+          <span class="price-sm">Цена по запросу</span>
         </div>
         <h3 class="mt10">Экскаватор-погрузчик</h3>
         <div class="meta muted mt8">2,4 км от объекта · рейтинг 4,9 · 34 заказа</div>
@@ -3867,7 +3974,7 @@ function go(n){
       <div class="sec-head"><h2>Вопросы и ответы</h2></div>
 
       <details open><summary>Сколько стоит техника с оператором?</summary>
-        <p>От 1 200 ₽ за сутки (бытовка) до 45 000 ₽ за смену (бетононасос). Цена зависит от машины и задачи — точная указана в карточке и в разделе услуги.</p></details>
+        <p>Цену называет владелец техники — она зависит от машины, задачи и расстояния. Площадка свои цены не придумывает: вы видите предложения исполнителей и выбираете.</p></details>
 
       <details><summary>Что входит в цену?</summary>
         <p>Оператор с допусками и медосмотром, топливо, подача на объект и обратно, документы для бухгалтерии. Доплат на месте нет.</p></details>
@@ -4738,6 +4845,565 @@ function heroGo(){
 }
 </script>
 
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
 <script>
 (function(){
   var inp = document.getElementById('svcSearch');
@@ -4871,7 +5537,7 @@ function heroGo(){
         </div>
       </div>
       <div style="margin-left:auto">
-        <a class="btn btn-primary" id="orderBtn" href="#zakaz">Заказать — от 9 500 ₽</a>
+        <a class="btn btn-primary" id="orderBtn" href="#zapros">Оставить заявку</a>
       </div>
     </div>
   </div>
@@ -5064,6 +5730,13 @@ function includedDelivery(n){
   return false;
 }
 
+function isEquipmentOnly(n){
+  n = n.toLowerCase();
+  var k = ['контейнер','бытовк','биотуалет','мкость','леса','опалубк','генератор','световая','компрессор','сварочн','мотопомпа','заправка'];
+  for (var i = 0; i < k.length; i++){ if (n.indexOf(k[i]) > -1) return true; }
+  return false;
+}
+
 function extras(n){
   var out = [];
   n = n.toLowerCase();
@@ -5081,6 +5754,27 @@ function extras(n){
   if (n.indexOf('бетононасос')>-1) out.push(['Высота подачи','до 60 м']);
   if (n.indexOf('трал')>-1 || n.indexOf('низкорамник')>-1) out.push(['Длина площадки','12 м']);
   if (n.indexOf('ремонт')>-1) out.push(['Формат','выезд и свой бокс']);
+  if (n.indexOf('биотуалет')>-1){
+    out.push(['Обслуживание','в цене или отдельно — уточните']);
+    out.push(['Кабина','новая']);
+    out.push(['Доставка','по городу и области']);
+  }
+  if (n.indexOf('бытовк')>-1){
+    out.push(['Кабина','новая и б/у']);
+    out.push(['Доставка','есть']);
+    out.push(['Подключение','220 В']);
+  }
+  if (n.indexOf('контейнер')>-1){
+    out.push(['Состояние','новое и б/у']);
+    out.push(['Аренда и продажа','по договорённости']);
+  }
+  if (n.indexOf('мкость')>-1){
+    out.push(['Состояние','новая']);
+    out.push(['Доставка','есть']);
+  }
+  if (n.indexOf('генератор')>-1) out.push(['Напряжение','220 и 380 В']);
+  if (n.indexOf('компрессор')>-1) out.push(['Давление','10 бар']);
+  if (n.indexOf('леса')>-1 || n.indexOf('опалубк')>-1) out.push(['Монтаж','исполнитель']);
   return out;
 }
 
@@ -5096,10 +5790,7 @@ function extras(n){
   }
 
   var btn = document.getElementById('orderBtn');
-  if (btn){
-    if (price) btn.textContent = 'Заказать — от ' + price;
-    else btn.textContent = 'Заказать — от 9 500 ₽';
-  }
+  if (btn) btn.textContent = 'Оставить заявку';
 
   if (new URLSearchParams(location.search).get('fast') === '1'){
     var fb = document.getElementById('fastBadge');
@@ -5111,10 +5802,13 @@ function extras(n){
     var n = name || 'Самосвал 20 м³';
     var rows = [];
     rows.push(['Минимальный заказ', minTerm(n)]);
-    var deliv = selfPropelled(n) ? 'не нужна — едет сам'
-              : (includedDelivery(n) ? 'входит в цену' : 'тралом, оплачивает заказчик');
-    rows.push(['Перевозка', deliv]);
-    rows.push(['С оператором', 'да']);
+    if (!isEquipmentOnly(n)){
+      var deliv = selfPropelled(n) ? 'не нужна — едет сам' : 'тралом, оплачивает заказчик';
+      rows.push(['Перевозка', deliv]);
+    }
+    if (!isEquipmentOnly(n)){
+      rows.push(['С оператором', 'да']);
+    }
     rows = rows.concat(extras(n));
     rows.push(['Радиус выезда', 'до 30 км']);
     box.innerHTML = rows.map(function(s){
@@ -5807,7 +6501,7 @@ function send(what){
 </main>
 
 <script>
-var EQ = [{"n": "Дизель-генератор", "s": "30 кВт", "p": "4 500 ₽", "u": "смена", "d": 2.6, "m": "2,6 км · с заправкой"}, {"n": "Световая башня", "s": "освещение 2000 м²", "p": "3 500 ₽", "u": "смена", "d": 5.4, "m": "5,4 км · дизельная"}, {"n": "Компрессор", "s": "10 бар · 5 м³/мин", "p": "4 000 ₽", "u": "смена", "d": 6.7, "m": "6,7 км · дизельный"}, {"n": "Сварочный агрегат", "s": "300 А", "p": "3 000 ₽", "u": "смена", "d": 3.9, "m": "3,9 км · дизельный"}, {"n": "Мотопомпа", "s": "1000 л/мин", "p": "2 500 ₽", "u": "смена", "d": 4.1, "m": "4,1 км · для водоотлива"}, {"n": "Заправка топливом", "s": "до 5000 л", "p": "3 000 ₽", "u": "выезд", "d": 8.1, "m": "8,1 км · в пределах города · на объект"}, {"n": "Бытовка", "s": "6 × 2,4 м", "p": "1 500 ₽", "u": "сутки", "d": 3.3, "m": "3,3 км · с доставкой · утеплённая"}, {"n": "Морской контейнер 40 футов", "s": "40 футов · склад", "p": "21 000 ₽", "u": "месяц", "d": 5.2, "m": "5,2 км · под склад"}, {"n": "Ёмкость для воды 5 м³", "s": "5 м³ · пластик", "p": "12 000 ₽", "u": "месяц", "d": 4.1, "m": "4,1 км · под воду"}, {"n": "Ёмкость для топлива 3 м³", "s": "3 м³ · сталь", "p": "18 000 ₽", "u": "месяц", "d": 7.6, "m": "7,6 км · под дизель"}, {"n": "Морской контейнер 20 футов", "s": "6 × 2,4 м", "p": "2 000 ₽", "u": "сутки", "d": 4.8, "m": "4,8 км · с доставкой · склад"}, {"n": "Биотуалет", "s": "на 200 посещений", "p": "1 200 ₽", "u": "сутки", "d": 5.9, "m": "5,9 км · с обслуживанием"}, {"n": "Строительные леса", "s": "высота до 20 м", "p": "12 000 ₽", "u": "месяц", "d": 6.2, "m": "6,2 км · с монтажом"}, {"n": "Опалубка", "s": "комплект на 100 м²", "p": "15 000 ₽", "u": "месяц", "d": 9.4, "m": "9,4 км · с доставкой"}];
+var EQ = [{"n": "Дизель-генератор", "s": "30 кВт", "p": "4 500 ₽", "u": "сутки", "d": 2.6, "m": "2,6 км · с заправкой"}, {"n": "Световая башня", "s": "освещение 2000 м²", "p": "3 500 ₽", "u": "сутки", "d": 5.4, "m": "5,4 км · дизельная"}, {"n": "Компрессор", "s": "10 бар · 5 м³/мин", "p": "4 000 ₽", "u": "сутки", "d": 6.7, "m": "6,7 км · дизельный"}, {"n": "Сварочный агрегат", "s": "300 А", "p": "3 000 ₽", "u": "сутки", "d": 3.9, "m": "3,9 км · дизельный"}, {"n": "Мотопомпа", "s": "1000 л/мин", "p": "2 500 ₽", "u": "сутки", "d": 4.1, "m": "4,1 км · для водоотлива"}, {"n": "Заправка топливом", "s": "до 5000 л", "p": "3 000 ₽", "u": "выезд", "d": 8.1, "m": "8,1 км · в пределах города · на объект"}, {"n": "Бытовка", "s": "6 × 2,4 м", "p": "28 000 ₽", "u": "месяц", "d": 3.3, "m": "3,3 км · с доставкой · утеплённая"}, {"n": "Морской контейнер 40 футов", "s": "40 футов · склад", "p": "21 000 ₽", "u": "месяц", "d": 5.2, "m": "5,2 км · под склад"}, {"n": "Ёмкость для воды 5 м³", "s": "5 м³ · пластик", "p": "12 000 ₽", "u": "месяц", "d": 4.1, "m": "4,1 км · под воду"}, {"n": "Ёмкость для топлива 3 м³", "s": "3 м³ · сталь", "p": "18 000 ₽", "u": "месяц", "d": 7.6, "m": "7,6 км · под дизель"}, {"n": "Морской контейнер 20 футов", "s": "6 × 2,4 м", "p": "12 000 ₽", "u": "месяц", "d": 4.8, "m": "4,8 км · с доставкой · склад"}, {"n": "Биотуалет", "s": "1 кабина · с обслуживанием", "p": "9 000 ₽", "u": "месяц", "d": 5.9, "m": "5,9 км · с обслуживанием"}, {"n": "Строительные леса", "s": "высота до 20 м", "p": "12 000 ₽", "u": "месяц", "d": 6.2, "m": "6,2 км · с монтажом"}, {"n": "Опалубка", "s": "комплект на 100 м²", "p": "15 000 ₽", "u": "месяц", "d": 9.4, "m": "9,4 км · с доставкой"}];
 var POP = ['Генератор', 'Бытовка', 'Контейнер', 'Компрессор', 'Биотуалет', 'Леса'];
 
 var RADIUS = 100;
@@ -5822,7 +6516,7 @@ function card(it){
   return '<article class="card machine" data-url="' + url + '">'
     + '<div class="thumb"><span class="spec">' + it.s + '</span></div>'
     + '<div class="m-body"><h3>' + it.n + '</h3>'
-    + '<div class="m-row"><span class="price">' + it.p + '</span><span class="m-unit">' + it.u + '</span></div>'
+    + '<div class="m-row"><span class="price">' + it.p + '</span><span class="m-unit">/ ' + it.u + '</span></div>'
     + '<div class="m-meta">' + it.m + '</div>'
     + '</div></article>';
 }
@@ -6061,7 +6755,7 @@ function pick(name){
 </main>
 
 <script>
-var FAST = [{"n": "Мини-погрузчик 0,5 м³", "s": "г/п 1 т", "p": "17 500 ₽", "u": "смена", "m": "1,9 км · ковш и гидромолот"}, {"n": "Экскаватор-погрузчик 1 м³", "s": "ковш 1 м³", "p": "18 500 ₽", "u": "смена", "m": "2,4 км · оператор с допусками"}, {"n": "Дизель-генератор", "s": "30 кВт", "p": "4 500 ₽", "u": "смена", "m": "2,6 км · с заправкой"}, {"n": "Грузовик 1,5 т", "s": "1,5 т · 12 м³", "p": "6 500 ₽", "u": "смена", "m": "3,1 км · 3,0 × 2,0 × 2,0 м · тент"}, {"n": "Бытовка", "s": "6 × 2,4 м", "p": "1 500 ₽", "u": "сутки", "m": "3,3 км · с доставкой · утеплённая"}, {"n": "Автовышка 18 м", "s": "высота 18 м", "p": "17 000 ₽", "u": "смена", "m": "3,8 км · оператор в люльке"}, {"n": "Сварочный агрегат", "s": "300 А", "p": "3 000 ₽", "u": "смена", "m": "3,9 км · дизельный"}, {"n": "Мотопомпа", "s": "1000 л/мин", "p": "2 500 ₽", "u": "смена", "m": "4,1 км · для водоотлива"}, {"n": "Ёмкость для воды 5 м³", "s": "5 м³ · пластик", "p": "12 000 ₽", "u": "месяц", "m": "4,1 км · под воду"}, {"n": "Бункеровоз 8 м³", "s": "бункер 8 м³", "p": "9 500 ₽", "u": "рейс", "m": "4,2 км · вывоз мусора"}, {"n": "Самосвал 15 м³", "s": "кузов 15 м³", "p": "16 500 ₽", "u": "смена", "m": "4,6 км · маневренный"}, {"n": "Грузовик 5 т", "s": "5 т · 32 м³", "p": "12 500 ₽", "u": "смена", "m": "4,7 км · 6,2 × 2,3 × 2,3 м · тент"}, {"n": "Морской контейнер 20 футов", "s": "6 × 2,4 м", "p": "2 000 ₽", "u": "сутки", "m": "4,8 км · с доставкой · склад"}];
+var FAST = [{"n": "Мини-погрузчик 0,5 м³", "s": "г/п 1 т", "p": "17 500 ₽", "u": "смена", "m": "1,9 км · ковш и гидромолот"}, {"n": "Экскаватор-погрузчик 1 м³", "s": "ковш 1 м³", "p": "18 500 ₽", "u": "смена", "m": "2,4 км · оператор с допусками"}, {"n": "Дизель-генератор", "s": "30 кВт", "p": "4 500 ₽", "u": "сутки", "m": "2,6 км · с заправкой"}, {"n": "Грузовик 1,5 т", "s": "1,5 т · 12 м³", "p": "6 500 ₽", "u": "смена", "m": "3,1 км · 3,0 × 2,0 × 2,0 м · тент"}, {"n": "Бытовка", "s": "6 × 2,4 м", "p": "28 000 ₽", "u": "месяц", "m": "3,3 км · с доставкой · утеплённая"}, {"n": "Автовышка 18 м", "s": "высота 18 м", "p": "17 000 ₽", "u": "смена", "m": "3,8 км · оператор в люльке"}, {"n": "Сварочный агрегат", "s": "300 А", "p": "3 000 ₽", "u": "сутки", "m": "3,9 км · дизельный"}, {"n": "Мотопомпа", "s": "1000 л/мин", "p": "2 500 ₽", "u": "сутки", "m": "4,1 км · для водоотлива"}, {"n": "Ёмкость для воды 5 м³", "s": "5 м³ · пластик", "p": "12 000 ₽", "u": "месяц", "m": "4,1 км · под воду"}, {"n": "Бункеровоз 8 м³", "s": "бункер 8 м³", "p": "9 500 ₽", "u": "рейс", "m": "4,2 км · вывоз мусора"}, {"n": "Самосвал 15 м³", "s": "кузов 15 м³", "p": "16 500 ₽", "u": "смена", "m": "4,6 км · маневренный"}, {"n": "Грузовик 5 т", "s": "5 т · 32 м³", "p": "12 500 ₽", "u": "смена", "m": "4,7 км · 6,2 × 2,3 × 2,3 м · тент"}, {"n": "Морской контейнер 20 футов", "s": "6 × 2,4 м", "p": "12 000 ₽", "u": "месяц", "m": "4,8 км · с доставкой · склад"}];
 var NAMES = ["Ёмкость для воды 5 м³", "Ёмкость для топлива 3 м³", "Автовышка 18 м", "Автовышка 22 м", "Автовышка 28 м", "Автокран 25 т", "Автоманипулятор 10 т", "Ассенизатор 4 м³", "Асфальтоукладчик", "Бетономиксер 6 м³", "Бетономиксер 8 м³", "Бетононасос", "Биотуалет", "Бункеровоз 20 м³", "Бункеровоз 8 м³", "Бурение скважин", "Буровая установка", "Бытовка", "Вибропогружатель", "Грейдер", "Грузовик 1,5 т", "Грузовик 10 т", "Грузовик 5 т", "Дизель-генератор", "Заправка топливом", "Каток", "Компрессор", "Мини-погрузчик 0,4 м³", "Мини-погрузчик 0,5 м³", "Морской контейнер 20 футов", "Морской контейнер 40 футов", "Мотопомпа", "Мульчер", "Негабарит", "Низкорамник 30 т", "Опалубка", "Подметально-уборочная", "Поливомоечная", "Ремонт техники на выезде", "Рефрижератор 20 т", "Самосвал 15 м³", "Самосвал 20 м³", "Самосвал 25 м³", "Самосвал 30 м³", "Самосвал 35 м³", "Сваебой", "Сварочный агрегат", "Световая башня", "Спил деревьев", "Строительные леса", "Такелаж", "Трал 40 т", "Трал 60 т", "Фронтальный погрузчик 2,5 м³", "Фронтальный погрузчик 3 м³", "Фура 20 т", "Чистка колодцев", "Эвакуатор", "Экскаватор гусеничный", "Экскаватор полноповоротный", "Экскаватор-погрузчик 1 м³", "Экскаватор-погрузчик 1,3 м³"];
 var picked = null;
 
@@ -6195,7 +6889,7 @@ function showPick(){
   document.getElementById('sr3').hidden = false;
   document.getElementById('srWho').textContent = picked.n + ' · ' + picked.s;
   var dur = document.querySelector('#srDur button.on');
-  document.getElementById('srWhen').textContent = 'Работа: ' + (dur ? dur.textContent : '2 часа') + ' · цена ' + picked.p + ' / ' + picked.u;
+  document.getElementById('srWhen').textContent = 'Работа: ' + (dur ? dur.textContent : '2 часа') + ' · цену скажет исполнитель';
   document.getElementById('srAddrShown').textContent = 'Адрес: ' + document.getElementById('srAddr').value.trim();
 }
 
@@ -6402,7 +7096,7 @@ function startClock(){
           <div class="mint">⏱ заказывают от суток</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">14 000 ₽</span>
+            <span class="price-sm">14 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%90%D1%81%D1%84%D0%B0%D0%BB%D1%8C%D1%82%D0%BE%D1%83%D0%BA%D0%BB%D0%B0%D0%B4%D1%87%D0%B8%D0%BA&p=32%20000%20%E2%82%BD'">
@@ -6416,7 +7110,7 @@ function startClock(){
           <div class="mint">⏱ заказывают от 2 дней</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">32 000 ₽</span>
+            <span class="price-sm">32 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%93%D1%80%D0%B5%D0%B9%D0%B4%D0%B5%D1%80&p=26%20000%20%E2%82%BD'">
@@ -6430,7 +7124,7 @@ function startClock(){
           <div class="mint">⏱ заказывают от 3 дней</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">26 000 ₽</span>
+            <span class="price-sm">26 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%91%D0%B5%D1%82%D0%BE%D0%BD%D0%BE%D0%BD%D0%B0%D1%81%D0%BE%D1%81&p=45%20000%20%E2%82%BD'">
@@ -6443,7 +7137,7 @@ function startClock(){
           <div class="deliv">На трале · доставка <b>18 000 ₽</b> в обе стороны</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">45 000 ₽</span>
+            <span class="price-sm">45 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
       </div>
@@ -6575,7 +7269,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 45 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">6 500 ₽</span>
+            <span class="price-sm">6 500 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="city" onclick="location.href='ispolnitel.html?m=%D0%93%D1%80%D1%83%D0%B7%D0%BE%D0%B2%D0%B8%D0%BA%205%20%D1%82&p=12%20500%20%E2%82%BD&fast=1'">
@@ -6588,7 +7282,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 58 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">12 500 ₽</span>
+            <span class="price-sm">12 500 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="city" onclick="location.href='ispolnitel.html?m=%D0%93%D1%80%D1%83%D0%B7%D0%BE%D0%B2%D0%B8%D0%BA%2010%20%D1%82&p=17%20000%20%E2%82%BD'">
@@ -6600,7 +7294,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 21 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">17 000 ₽</span>
+            <span class="price-sm">17 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="intercity" onclick="location.href='ispolnitel.html?m=%D0%A4%D1%83%D1%80%D0%B0%2020%20%D1%82&p=28%20000%20%E2%82%BD'">
@@ -6612,7 +7306,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 18 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">28 000 ₽</span>
+            <span class="price-sm">28 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="city" onclick="location.href='ispolnitel.html?m=%D0%90%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D0%BD%D0%B8%D0%BF%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80%2010%20%D1%82&p=21%20000%20%E2%82%BD'">
@@ -6625,7 +7319,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 65 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">21 000 ₽</span>
+            <span class="price-sm">21 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="intercity" onclick="location.href='ispolnitel.html?m=%D0%A0%D0%B5%D1%84%D1%80%D0%B8%D0%B6%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%2020%20%D1%82&p=30%20000%20%E2%82%BD'">
@@ -6637,7 +7331,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 30 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">30 000 ₽</span>
+            <span class="price-sm">30 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%91%D0%B5%D1%82%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D0%BA%D1%81%D0%B5%D1%80%208%20%D0%BC%C2%B3&p=%D0%BE%D1%82%2045%20000%20%E2%82%BD'">
@@ -6649,7 +7343,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 30 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">от 45 000 ₽</span>
+            <span class="price-sm">от 45 000 ₽<span class="per">/ рейс</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%91%D0%B5%D1%82%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D0%BA%D1%81%D0%B5%D1%80%206%20%D0%BC%C2%B3&p=%D0%BE%D1%82%2036%20000%20%E2%82%BD'">
@@ -6661,7 +7355,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 22 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">от 36 000 ₽</span>
+            <span class="price-sm">от 36 000 ₽<span class="per">/ рейс</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="intercity" onclick="location.href='ispolnitel.html?m=%D0%9D%D0%B5%D0%B3%D0%B0%D0%B1%D0%B0%D1%80%D0%B8%D1%82&p=%D0%BF%D0%BE%20%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D1%83'">
@@ -6673,7 +7367,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 55 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">по запросу</span>
+            <span class="price-sm">по запросу<span class="per">/ рейс</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%A2%D0%B0%D0%BA%D0%B5%D0%BB%D0%B0%D0%B6&p=%D0%BF%D0%BE%20%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D1%83'">
@@ -6685,7 +7379,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 59 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">по запросу</span>
+            <span class="price-sm">по запросу<span class="per">/ смена</span></span>
           </div>
         </article>
       </div>
@@ -6818,7 +7512,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 6 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">7 000 ₽</span>
+            <span class="price-sm">7 000 ₽<span class="per">/ выезд</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%9F%D0%BE%D0%B4%D0%BC%D0%B5%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE-%D1%83%D0%B1%D0%BE%D1%80%D0%BE%D1%87%D0%BD%D0%B0%D1%8F&p=12%20000%20%E2%82%BD'">
@@ -6830,7 +7524,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 44 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободна</span>
-            <span class="price-sm">12 000 ₽</span>
+            <span class="price-sm">12 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%9F%D0%BE%D0%BB%D0%B8%D0%B2%D0%BE%D0%BC%D0%BE%D0%B5%D1%87%D0%BD%D0%B0%D1%8F&p=10%20000%20%E2%82%BD'">
@@ -6842,7 +7536,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 8 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободна</span>
-            <span class="price-sm">10 000 ₽</span>
+            <span class="price-sm">10 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%AD%D0%B2%D0%B0%D0%BA%D1%83%D0%B0%D1%82%D0%BE%D1%80&p=5%20000%20%E2%82%BD'">
@@ -6854,7 +7548,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 56 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">5 000 ₽</span>
+            <span class="price-sm">5 000 ₽<span class="per">/ выезд</span></span>
           </div>
         </article>
       </div>
@@ -6981,7 +7675,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 18 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">4 500 ₽</span>
+            <span class="price-sm">4 500 ₽<span class="per">/ сутки</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%A1%D0%B2%D0%B5%D1%82%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%B1%D0%B0%D1%88%D0%BD%D1%8F&p=3%20500%20%E2%82%BD'">
@@ -6993,7 +7687,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 24 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободна</span>
-            <span class="price-sm">3 500 ₽</span>
+            <span class="price-sm">3 500 ₽<span class="per">/ сутки</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%9A%D0%BE%D0%BC%D0%BF%D1%80%D0%B5%D1%81%D1%81%D0%BE%D1%80&p=4%20000%20%E2%82%BD'">
@@ -7005,7 +7699,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 39 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">4 000 ₽</span>
+            <span class="price-sm">4 000 ₽<span class="per">/ сутки</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%A1%D0%B2%D0%B0%D1%80%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%20%D0%B0%D0%B3%D1%80%D0%B5%D0%B3%D0%B0%D1%82&p=3%20000%20%E2%82%BD&fast=1'">
@@ -7018,7 +7712,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 48 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">3 000 ₽</span>
+            <span class="price-sm">3 000 ₽<span class="per">/ сутки</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%9C%D0%BE%D1%82%D0%BE%D0%BF%D0%BE%D0%BC%D0%BF%D0%B0&p=2%20500%20%E2%82%BD&fast=1'">
@@ -7031,7 +7725,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 55 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободна</span>
-            <span class="price-sm">2 500 ₽</span>
+            <span class="price-sm">2 500 ₽<span class="per">/ сутки</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%97%D0%B0%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%B0%20%D1%82%D0%BE%D0%BF%D0%BB%D0%B8%D0%B2%D0%BE%D0%BC&p=3%20000%20%E2%82%BD'">
@@ -7043,10 +7737,10 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 17 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">3 000 ₽</span>
+            <span class="price-sm">3 000 ₽<span class="per">/ выезд</span></span>
           </div>
         </article>
-        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%91%D1%8B%D1%82%D0%BE%D0%B2%D0%BA%D0%B0&p=1%20500%20%E2%82%BD&fast=1'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%91%D1%8B%D1%82%D0%BE%D0%B2%D0%BA%D0%B0&p=28%20000%20%E2%82%BD&fast=1'">
           <div class="thumb"><span class="spec">6 × 2,4 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M52 8L28 38h15l-6 22 25-32H47z"/></svg>
           </div>
@@ -7056,7 +7750,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 37 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободна</span>
-            <span class="price-sm">1 500 ₽</span>
+            <span class="price-sm">28 000 ₽<span class="per">/ месяц</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%9C%D0%BE%D1%80%D1%81%D0%BA%D0%BE%D0%B9%20%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%B9%D0%BD%D0%B5%D1%80%2040%20%D1%84%D1%83%D1%82%D0%BE%D0%B2&p=21%20000%20%E2%82%BD'">
@@ -7068,7 +7762,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 53 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">21 000 ₽</span>
+            <span class="price-sm">21 000 ₽<span class="per">/ месяц</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%81%D0%BC%D0%BA%D0%BE%D1%81%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%B2%D0%BE%D0%B4%D1%8B%205%20%D0%BC%C2%B3&p=12%20000%20%E2%82%BD&fast=1'">
@@ -7081,7 +7775,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 64 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">12 000 ₽</span>
+            <span class="price-sm">12 000 ₽<span class="per">/ месяц</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%81%D0%BC%D0%BA%D0%BE%D1%81%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D1%82%D0%BE%D0%BF%D0%BB%D0%B8%D0%B2%D0%B0%203%20%D0%BC%C2%B3&p=18%20000%20%E2%82%BD'">
@@ -7093,10 +7787,10 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 67 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">18 000 ₽</span>
+            <span class="price-sm">18 000 ₽<span class="per">/ месяц</span></span>
           </div>
         </article>
-        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%9C%D0%BE%D1%80%D1%81%D0%BA%D0%BE%D0%B9%20%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%B9%D0%BD%D0%B5%D1%80%2020%20%D1%84%D1%83%D1%82%D0%BE%D0%B2&p=2%20000%20%E2%82%BD&fast=1'">
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%9C%D0%BE%D1%80%D1%81%D0%BA%D0%BE%D0%B9%20%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%B9%D0%BD%D0%B5%D1%80%2020%20%D1%84%D1%83%D1%82%D0%BE%D0%B2&p=12%20000%20%E2%82%BD&fast=1'">
           <div class="thumb"><span class="spec">6 × 2,4 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M52 8L28 38h15l-6 22 25-32H47z"/></svg>
           </div>
@@ -7106,11 +7800,11 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 23 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">2 000 ₽</span>
+            <span class="price-sm">12 000 ₽<span class="per">/ месяц</span></span>
           </div>
         </article>
-        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%91%D0%B8%D0%BE%D1%82%D1%83%D0%B0%D0%BB%D0%B5%D1%82&p=1%20200%20%E2%82%BD'">
-          <div class="thumb"><span class="spec">на 200 посещений</span>
+        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%91%D0%B8%D0%BE%D1%82%D1%83%D0%B0%D0%BB%D0%B5%D1%82&p=9%20000%20%E2%82%BD'">
+          <div class="thumb"><span class="spec">1 кабина · с обслуживанием</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M52 8L28 38h15l-6 22 25-32H47z"/></svg>
           </div>
           <h3>Биотуалет</h3>
@@ -7118,7 +7812,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 29 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">1 200 ₽</span>
+            <span class="price-sm">9 000 ₽<span class="per">/ месяц</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%A1%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%BB%D0%B5%D1%81%D0%B0&p=12%20000%20%E2%82%BD'">
@@ -7130,7 +7824,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 45 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободна</span>
-            <span class="price-sm">12 000 ₽</span>
+            <span class="price-sm">12 000 ₽<span class="per">/ месяц</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%9E%D0%BF%D0%B0%D0%BB%D1%83%D0%B1%D0%BA%D0%B0&p=15%20000%20%E2%82%BD'">
@@ -7142,7 +7836,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 37 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободна</span>
-            <span class="price-sm">15 000 ₽</span>
+            <span class="price-sm">15 000 ₽<span class="per">/ месяц</span></span>
           </div>
         </article>
       </div>
@@ -7179,18 +7873,18 @@ function startClock(){
       <table>
         <thead><tr><th>Машина</th><th>Размер / объём</th><th>Цена</th><th>За</th></tr></thead>
         <tbody>
-          <tr><td>Дизель-генератор</td><td class="spec-cell">30 кВт</td><td class="num">4 500 ₽</td><td>смена</td></tr>
-          <tr><td>Световая башня</td><td class="spec-cell">освещение 2000 м²</td><td class="num">3 500 ₽</td><td>смена</td></tr>
-          <tr><td>Компрессор</td><td class="spec-cell">10 бар · 5 м³/мин</td><td class="num">4 000 ₽</td><td>смена</td></tr>
-          <tr><td>Сварочный агрегат</td><td class="spec-cell">300 А</td><td class="num">3 000 ₽</td><td>смена</td></tr>
-          <tr><td>Мотопомпа</td><td class="spec-cell">1000 л/мин</td><td class="num">2 500 ₽</td><td>смена</td></tr>
+          <tr><td>Дизель-генератор</td><td class="spec-cell">30 кВт</td><td class="num">4 500 ₽</td><td>сутки</td></tr>
+          <tr><td>Световая башня</td><td class="spec-cell">освещение 2000 м²</td><td class="num">3 500 ₽</td><td>сутки</td></tr>
+          <tr><td>Компрессор</td><td class="spec-cell">10 бар · 5 м³/мин</td><td class="num">4 000 ₽</td><td>сутки</td></tr>
+          <tr><td>Сварочный агрегат</td><td class="spec-cell">300 А</td><td class="num">3 000 ₽</td><td>сутки</td></tr>
+          <tr><td>Мотопомпа</td><td class="spec-cell">1000 л/мин</td><td class="num">2 500 ₽</td><td>сутки</td></tr>
           <tr><td>Заправка топливом</td><td class="spec-cell">до 5000 л</td><td class="num">3 000 ₽</td><td>выезд</td></tr>
-          <tr><td>Бытовка</td><td class="spec-cell">6 × 2,4 м</td><td class="num">1 500 ₽</td><td>сутки</td></tr>
+          <tr><td>Бытовка</td><td class="spec-cell">6 × 2,4 м</td><td class="num">28 000 ₽</td><td>месяц</td></tr>
           <tr><td>Морской контейнер 40 футов</td><td class="spec-cell">40 футов · склад</td><td class="num">21 000 ₽</td><td>месяц</td></tr>
           <tr><td>Ёмкость для воды 5 м³</td><td class="spec-cell">5 м³ · пластик</td><td class="num">12 000 ₽</td><td>месяц</td></tr>
           <tr><td>Ёмкость для топлива 3 м³</td><td class="spec-cell">3 м³ · сталь</td><td class="num">18 000 ₽</td><td>месяц</td></tr>
-          <tr><td>Морской контейнер 20 футов</td><td class="spec-cell">6 × 2,4 м</td><td class="num">2 000 ₽</td><td>сутки</td></tr>
-          <tr><td>Биотуалет</td><td class="spec-cell">на 200 посещений</td><td class="num">1 200 ₽</td><td>сутки</td></tr>
+          <tr><td>Морской контейнер 20 футов</td><td class="spec-cell">6 × 2,4 м</td><td class="num">12 000 ₽</td><td>месяц</td></tr>
+          <tr><td>Биотуалет</td><td class="spec-cell">1 кабина · с обслуживанием</td><td class="num">9 000 ₽</td><td>месяц</td></tr>
           <tr><td>Строительные леса</td><td class="spec-cell">высота до 20 м</td><td class="num">12 000 ₽</td><td>месяц</td></tr>
           <tr><td>Опалубка</td><td class="spec-cell">комплект на 100 м²</td><td class="num">15 000 ₽</td><td>месяц</td></tr>
         </tbody>
@@ -7278,7 +7972,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 41 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">32 000 ₽</span>
+            <span class="price-sm">32 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%9D%D0%B8%D0%B7%D0%BA%D0%BE%D1%80%D0%B0%D0%BC%D0%BD%D0%B8%D0%BA%2030%20%D1%82&p=21%20000%20%E2%82%BD'">
@@ -7290,7 +7984,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 16 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">21 000 ₽</span>
+            <span class="price-sm">21 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%A2%D1%80%D0%B0%D0%BB%2040%20%D1%82&p=25%20000%20%E2%82%BD'">
@@ -7302,7 +7996,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 28 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">25 000 ₽</span>
+            <span class="price-sm">25 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
       </div>
@@ -7427,7 +8121,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 43 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">21 000 ₽</span>
+            <span class="price-sm">21 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%90%D0%B2%D1%82%D0%BE%D0%B2%D1%8B%D1%88%D0%BA%D0%B0%2028%20%D0%BC&p=26%20000%20%E2%82%BD'">
@@ -7439,7 +8133,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 16 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">26 000 ₽</span>
+            <span class="price-sm">26 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%90%D0%B2%D1%82%D0%BE%D0%B2%D1%8B%D1%88%D0%BA%D0%B0%2018%20%D0%BC&p=17%20000%20%E2%82%BD&fast=1'">
@@ -7452,7 +8146,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 12 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">17 000 ₽</span>
+            <span class="price-sm">17 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%90%D0%B2%D1%82%D0%BE%D0%BA%D1%80%D0%B0%D0%BD%2025%20%D1%82&p=24%20000%20%E2%82%BD'">
@@ -7465,7 +8159,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 56 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">24 000 ₽</span>
+            <span class="price-sm">24 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
       </div>
@@ -7593,7 +8287,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 65 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">18 500 ₽</span>
+            <span class="price-sm">18 500 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%A4%D1%80%D0%BE%D0%BD%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%BE%D0%B3%D1%80%D1%83%D0%B7%D1%87%D0%B8%D0%BA%202%2C5%20%D0%BC%C2%B3&p=23%20500%20%E2%82%BD'">
@@ -7605,7 +8299,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 29 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">23 500 ₽</span>
+            <span class="price-sm">23 500 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%A4%D1%80%D0%BE%D0%BD%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%BE%D0%B3%D1%80%D1%83%D0%B7%D1%87%D0%B8%D0%BA%203%20%D0%BC%C2%B3&p=27%20000%20%E2%82%BD'">
@@ -7617,7 +8311,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 44 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">27 000 ₽</span>
+            <span class="price-sm">27 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%9C%D0%B8%D0%BD%D0%B8-%D0%BF%D0%BE%D0%B3%D1%80%D1%83%D0%B7%D1%87%D0%B8%D0%BA%200%2C5%20%D0%BC%C2%B3&p=17%20500%20%E2%82%BD&fast=1'">
@@ -7631,7 +8325,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 74 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">17 500 ₽</span>
+            <span class="price-sm">17 500 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%9C%D0%B8%D0%BD%D0%B8-%D0%BF%D0%BE%D0%B3%D1%80%D1%83%D0%B7%D1%87%D0%B8%D0%BA%200%2C4%20%D0%BC%C2%B3&p=16%20000%20%E2%82%BD'">
@@ -7643,7 +8337,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 71 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">16 000 ₽</span>
+            <span class="price-sm">16 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%AD%D0%BA%D1%81%D0%BA%D0%B0%D0%B2%D0%B0%D1%82%D0%BE%D1%80-%D0%BF%D0%BE%D0%B3%D1%80%D1%83%D0%B7%D1%87%D0%B8%D0%BA%201%2C3%20%D0%BC%C2%B3&p=21%20000%20%E2%82%BD'">
@@ -7655,7 +8349,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 14 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">21 000 ₽</span>
+            <span class="price-sm">21 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="city" onclick="location.href='ispolnitel.html?m=%D0%90%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D0%BD%D0%B8%D0%BF%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80%2010%20%D1%82&p=21%20000%20%E2%82%BD'">
@@ -7668,7 +8362,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 65 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">21 000 ₽</span>
+            <span class="price-sm">21 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
       </div>
@@ -7797,7 +8491,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 26 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">6 000 ₽</span>
+            <span class="price-sm">6 000 ₽<span class="per">/ выезд</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%91%D1%83%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D0%BA%D0%B2%D0%B0%D0%B6%D0%B8%D0%BD&p=%D0%BF%D0%BE%20%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D1%83'">
@@ -7809,7 +8503,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 31 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">по запросу</span>
+            <span class="price-sm">по запросу<span class="per">/ выезд</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%A1%D0%BF%D0%B8%D0%BB%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D1%8C%D0%B5%D0%B2&p=12%20000%20%E2%82%BD'">
@@ -7821,7 +8515,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 55 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">12 000 ₽</span>
+            <span class="price-sm">12 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%A0%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%20%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%D0%B8%20%D0%BD%D0%B0%20%D0%B2%D1%8B%D0%B5%D0%B7%D0%B4%D0%B5&p=%D0%BF%D0%BE%20%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D1%83'">
@@ -7833,7 +8527,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 16 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">по запросу</span>
+            <span class="price-sm">по запросу<span class="per">/ выезд</span></span>
           </div>
         </article>
       </div>
@@ -7960,7 +8654,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 10 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">16 500 ₽</span>
+            <span class="price-sm">16 500 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%A1%D0%B0%D0%BC%D0%BE%D1%81%D0%B2%D0%B0%D0%BB%2025%20%D0%BC%C2%B3&p=22%20000%20%E2%82%BD'">
@@ -7972,7 +8666,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 36 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">22 000 ₽</span>
+            <span class="price-sm">22 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%A1%D0%B0%D0%BC%D0%BE%D1%81%D0%B2%D0%B0%D0%BB%2030%20%D0%BC%C2%B3&p=26%20000%20%E2%82%BD'">
@@ -7984,7 +8678,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 65 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">26 000 ₽</span>
+            <span class="price-sm">26 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%A1%D0%B0%D0%BC%D0%BE%D1%81%D0%B2%D0%B0%D0%BB%2035%20%D0%BC%C2%B3&p=29%20000%20%E2%82%BD'">
@@ -7996,7 +8690,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 31 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">29 000 ₽</span>
+            <span class="price-sm">29 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%A1%D0%B0%D0%BC%D0%BE%D1%81%D0%B2%D0%B0%D0%BB%2020%20%D0%BC%C2%B3&p=19%20500%20%E2%82%BD'">
@@ -8009,7 +8703,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 31 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">19 500 ₽</span>
+            <span class="price-sm">19 500 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
       </div>
@@ -8137,7 +8831,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 10 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">16 500 ₽</span>
+            <span class="price-sm">16 500 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%A1%D0%B0%D0%BC%D0%BE%D1%81%D0%B2%D0%B0%D0%BB%2025%20%D0%BC%C2%B3&p=22%20000%20%E2%82%BD'">
@@ -8149,7 +8843,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 36 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">22 000 ₽</span>
+            <span class="price-sm">22 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%A1%D0%B0%D0%BC%D0%BE%D1%81%D0%B2%D0%B0%D0%BB%2030%20%D0%BC%C2%B3&p=26%20000%20%E2%82%BD'">
@@ -8161,7 +8855,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 65 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">26 000 ₽</span>
+            <span class="price-sm">26 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%A1%D0%B0%D0%BC%D0%BE%D1%81%D0%B2%D0%B0%D0%BB%2035%20%D0%BC%C2%B3&p=29%20000%20%E2%82%BD'">
@@ -8173,7 +8867,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 31 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">29 000 ₽</span>
+            <span class="price-sm">29 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%D0%BE%D0%B2%D0%BE%D0%B7%2020%20%D0%BC%C2%B3&p=14%20000%20%E2%82%BD'">
@@ -8185,7 +8879,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 46 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">14 000 ₽</span>
+            <span class="price-sm">14 000 ₽<span class="per">/ рейс</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%A1%D0%B0%D0%BC%D0%BE%D1%81%D0%B2%D0%B0%D0%BB%2020%20%D0%BC%C2%B3&p=19%20500%20%E2%82%BD'">
@@ -8198,7 +8892,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 31 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">19 500 ₽</span>
+            <span class="price-sm">19 500 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%91%D1%83%D0%BD%D0%BA%D0%B5%D1%80%D0%BE%D0%B2%D0%BE%D0%B7%208%20%D0%BC%C2%B3&p=9%20500%20%E2%82%BD&fast=1'">
@@ -8211,7 +8905,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 40 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">9 500 ₽</span>
+            <span class="price-sm">9 500 ₽<span class="per">/ рейс</span></span>
           </div>
         </article>
       </div>
@@ -8342,7 +9036,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 65 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">18 500 ₽</span>
+            <span class="price-sm">18 500 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%AD%D0%BA%D1%81%D0%BA%D0%B0%D0%B2%D0%B0%D1%82%D0%BE%D1%80%20%D0%BF%D0%BE%D0%BB%D0%BD%D0%BE%D0%BF%D0%BE%D0%B2%D0%BE%D1%80%D0%BE%D1%82%D0%BD%D1%8B%D0%B9&p=22%20000%20%E2%82%BD'">
@@ -8357,7 +9051,7 @@ function startClock(){
           <div class="mint">⏱ заказывают от 3 дней</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">22 000 ₽</span>
+            <span class="price-sm">22 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%AD%D0%BA%D1%81%D0%BA%D0%B0%D0%B2%D0%B0%D1%82%D0%BE%D1%80%20%D0%B3%D1%83%D1%81%D0%B5%D0%BD%D0%B8%D1%87%D0%BD%D1%8B%D0%B9&p=16%20500%20%E2%82%BD'">
@@ -8372,7 +9066,7 @@ function startClock(){
           <div class="mint">⏱ заказывают от 3 дней</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">16 500 ₽</span>
+            <span class="price-sm">16 500 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%A4%D1%80%D0%BE%D0%BD%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%BE%D0%B3%D1%80%D1%83%D0%B7%D1%87%D0%B8%D0%BA%202%2C5%20%D0%BC%C2%B3&p=23%20500%20%E2%82%BD'">
@@ -8384,7 +9078,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 29 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">23 500 ₽</span>
+            <span class="price-sm">23 500 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%A4%D1%80%D0%BE%D0%BD%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%BE%D0%B3%D1%80%D1%83%D0%B7%D1%87%D0%B8%D0%BA%203%20%D0%BC%C2%B3&p=27%20000%20%E2%82%BD'">
@@ -8396,7 +9090,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,5</b> · 44 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">27 000 ₽</span>
+            <span class="price-sm">27 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%9C%D0%B8%D0%BD%D0%B8-%D0%BF%D0%BE%D0%B3%D1%80%D1%83%D0%B7%D1%87%D0%B8%D0%BA%200%2C5%20%D0%BC%C2%B3&p=17%20500%20%E2%82%BD&fast=1'">
@@ -8410,7 +9104,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 74 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">17 500 ₽</span>
+            <span class="price-sm">17 500 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%92%D0%B8%D0%B1%D1%80%D0%BE%D0%BF%D0%BE%D0%B3%D1%80%D1%83%D0%B6%D0%B0%D1%82%D0%B5%D0%BB%D1%8C&p=28%20000%20%E2%82%BD'">
@@ -8422,7 +9116,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 11 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">28 000 ₽</span>
+            <span class="price-sm">28 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%A1%D0%B2%D0%B0%D0%B5%D0%B1%D0%BE%D0%B9&p=35%20000%20%E2%82%BD'">
@@ -8436,7 +9130,7 @@ function startClock(){
           <div class="mint">⏱ заказывают от 3 дней</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">35 000 ₽</span>
+            <span class="price-sm">35 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%91%D1%83%D1%80%D0%BE%D0%B2%D0%B0%D1%8F%20%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0&p=30%20000%20%E2%82%BD'">
@@ -8450,7 +9144,7 @@ function startClock(){
           <div class="mint">⏱ заказывают от 2 дней</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободна</span>
-            <span class="price-sm">30 000 ₽</span>
+            <span class="price-sm">30 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%9C%D1%83%D0%BB%D1%8C%D1%87%D0%B5%D1%80&p=28%20000%20%E2%82%BD'">
@@ -8464,7 +9158,7 @@ function startClock(){
           <div class="mint">⏱ заказывают от 3 дней</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">28 000 ₽</span>
+            <span class="price-sm">28 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%9C%D0%B8%D0%BD%D0%B8-%D0%BF%D0%BE%D0%B3%D1%80%D1%83%D0%B7%D1%87%D0%B8%D0%BA%200%2C4%20%D0%BC%C2%B3&p=16%20000%20%E2%82%BD'">
@@ -8476,7 +9170,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 71 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">16 000 ₽</span>
+            <span class="price-sm">16 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
         <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%AD%D0%BA%D1%81%D0%BA%D0%B0%D0%B2%D0%B0%D1%82%D0%BE%D1%80-%D0%BF%D0%BE%D0%B3%D1%80%D1%83%D0%B7%D1%87%D0%B8%D0%BA%201%2C3%20%D0%BC%C2%B3&p=21%20000%20%E2%82%BD'">
@@ -8488,7 +9182,7 @@ function startClock(){
           <div class="rate"><span class="star">★★★★★</span> <b>4,6</b> · 14 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
-            <span class="price-sm">21 000 ₽</span>
+            <span class="price-sm">21 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
       </div>

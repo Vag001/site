@@ -6,7 +6,7 @@
 <title>Иван Петров — самосвал 20 м³, рейтинг 4,9 · Машрут</title>
 <meta name="description" content="Проверенный исполнитель: самосвал 20 м³ с водителем. 127 заказов, рейтинг 4,9, 98% без отмен.">
 <link rel="icon" href="logo-h-armenian.png">
-<link rel="stylesheet" href="styles.css?v=67">
+<link rel="stylesheet" href="styles.css?v=68">
 </head>
 <body>
 
@@ -42,7 +42,7 @@
         </div>
       </div>
       <div style="margin-left:auto">
-        <a class="btn btn-primary" id="orderBtn" href="zakaz.html">Заказать — от 9 500 ₽</a>
+        <a class="btn btn-primary" id="orderBtn" href="zapros.html">Оставить заявку</a>
       </div>
     </div>
   </div>
@@ -235,6 +235,13 @@ function includedDelivery(n){
   return false;
 }
 
+function isEquipmentOnly(n){
+  n = n.toLowerCase();
+  var k = ['контейнер','бытовк','биотуалет','мкость','леса','опалубк','генератор','световая','компрессор','сварочн','мотопомпа','заправка'];
+  for (var i = 0; i < k.length; i++){ if (n.indexOf(k[i]) > -1) return true; }
+  return false;
+}
+
 function extras(n){
   var out = [];
   n = n.toLowerCase();
@@ -252,6 +259,27 @@ function extras(n){
   if (n.indexOf('бетононасос')>-1) out.push(['Высота подачи','до 60 м']);
   if (n.indexOf('трал')>-1 || n.indexOf('низкорамник')>-1) out.push(['Длина площадки','12 м']);
   if (n.indexOf('ремонт')>-1) out.push(['Формат','выезд и свой бокс']);
+  if (n.indexOf('биотуалет')>-1){
+    out.push(['Обслуживание','в цене или отдельно — уточните']);
+    out.push(['Кабина','новая']);
+    out.push(['Доставка','по городу и области']);
+  }
+  if (n.indexOf('бытовк')>-1){
+    out.push(['Кабина','новая и б/у']);
+    out.push(['Доставка','есть']);
+    out.push(['Подключение','220 В']);
+  }
+  if (n.indexOf('контейнер')>-1){
+    out.push(['Состояние','новое и б/у']);
+    out.push(['Аренда и продажа','по договорённости']);
+  }
+  if (n.indexOf('мкость')>-1){
+    out.push(['Состояние','новая']);
+    out.push(['Доставка','есть']);
+  }
+  if (n.indexOf('генератор')>-1) out.push(['Напряжение','220 и 380 В']);
+  if (n.indexOf('компрессор')>-1) out.push(['Давление','10 бар']);
+  if (n.indexOf('леса')>-1 || n.indexOf('опалубк')>-1) out.push(['Монтаж','исполнитель']);
   return out;
 }
 
@@ -267,10 +295,7 @@ function extras(n){
   }
 
   var btn = document.getElementById('orderBtn');
-  if (btn){
-    if (price) btn.textContent = 'Заказать — от ' + price;
-    else btn.textContent = 'Заказать — от 9 500 ₽';
-  }
+  if (btn) btn.textContent = 'Оставить заявку';
 
   if (new URLSearchParams(location.search).get('fast') === '1'){
     var fb = document.getElementById('fastBadge');
@@ -282,10 +307,13 @@ function extras(n){
     var n = name || 'Самосвал 20 м³';
     var rows = [];
     rows.push(['Минимальный заказ', minTerm(n)]);
-    var deliv = selfPropelled(n) ? 'не нужна — едет сам'
-              : (includedDelivery(n) ? 'входит в цену' : 'тралом, оплачивает заказчик');
-    rows.push(['Перевозка', deliv]);
-    rows.push(['С оператором', 'да']);
+    if (!isEquipmentOnly(n)){
+      var deliv = selfPropelled(n) ? 'не нужна — едет сам' : 'тралом, оплачивает заказчик';
+      rows.push(['Перевозка', deliv]);
+    }
+    if (!isEquipmentOnly(n)){
+      rows.push(['С оператором', 'да']);
+    }
     rows = rows.concat(extras(n));
     rows.push(['Радиус выезда', 'до 30 км']);
     box.innerHTML = rows.map(function(s){

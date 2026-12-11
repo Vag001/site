@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Добавить машину — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=67">
+<link rel="stylesheet" href="styles.css?v=68">
 </head>
 <body>
 
@@ -234,6 +234,43 @@
           <label class="consent" style="margin:0">
             <input type="checkbox" id="fellWaste"><span>Вывожу остатки</span>
           </label>
+        </div>
+      </div>
+
+      <div class="field" id="fuelBox" hidden>
+        <label>Подача своим ходом</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px" id="runChips">
+          <button type="button" class="chip on" data-r="включена в цену" onclick="setRun('включена в цену')">Включена</button>
+          <button type="button" class="chip" data-r="оплачивается отдельно" onclick="setRun('оплачивается отдельно')">Отдельно</button>
+        </div>
+      </div>
+
+      <div class="field" id="genBox" hidden>
+        <label>Напряжение</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px" id="genChips">
+          <button type="button" class="chip" data-g="220 В" onclick="setGen('220 В')">220 В</button>
+          <button type="button" class="chip" data-g="380 В" onclick="setGen('380 В')">380 В</button>
+          <button type="button" class="chip" data-g="220 и 380 В" onclick="setGen('220 и 380 В')">И то, и другое</button>
+        </div>
+      </div>
+
+      <div class="field" id="compBox2" hidden>
+        <label for="compPressure">Давление</label>
+        <input class="inp2" id="compPressure" type="text" style="margin-top:0" autocomplete="off" oninput="setComp(this.value)">
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">Сколько бар выдаёт компрессор — от этого зависит, каким инструментом можно работать.</div>
+      </div>
+
+      <div class="field" id="toiletBox" hidden>
+        <label>Обслуживание</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px" id="toiletChips">
+          <button type="button" class="chip" data-o="входит в цену" onclick="setToilet('входит в цену')">Входит в цену</button>
+          <button type="button" class="chip" data-o="за отдельную плату" onclick="setToilet('за отдельную плату')">За отдельную плату</button>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-top:8px">Откачка и мойка: включены в аренду или клиент платит за выезд отдельно.</div>
+
+        <div id="toiletPriceBox" hidden style="margin-top:14px">
+          <label for="toiletPrice">Цена обслуживания</label>
+          <input class="inp2" id="toiletPrice" type="text" inputmode="numeric" style="margin-top:0" autocomplete="off" oninput="setToiletPrice(this.value)">
         </div>
       </div>
 
@@ -575,8 +612,7 @@ var MIN_RULES = [
   [['автовышка','кран'], ['Час','Смена','Несколько смен'], 'Смена'],
   [['скважин'], ['Смена','Погонный метр'], 'Смена'],
   [['колодц','спил'], ['Час','Смена'], 'Смена'],
-  [['компрессор'], ['Час','Смена'], 'Час'],
-  [['генератор','световая','сварочн','мотопомпа','заправка'], ['Сутки','Неделя','Месяц'], 'Месяц'],
+  [['генератор','световая','сварочн','мотопомпа','заправка','компрессор'], ['Сутки','Неделя','Месяц'], 'Сутки'],
   [['бытовк','контейнер','биотуалет','мкость','леса','опалубк'], ['Сутки','Неделя','Месяц'], 'Месяц']
 ];
 
@@ -776,6 +812,58 @@ function isHeavy(t){
   return false;
 }
 
+var RUN = 'включена в цену';
+
+function setRun(v){
+  RUN = v;
+  document.querySelectorAll('#runChips .chip').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-r') === v);
+  });
+}
+
+// самоходная техника — та, что выезжает на объект сама
+function isSelfPropelled(t){
+  t = (t || '').toLowerCase();
+  if (isContLike(t)) return false;
+  // у самосвала топливо всегда в цене — спрашивать не о чем
+  if (t.indexOf('самосвал') > -1) return false;
+  var k = ['самосвал','автокран','автовышка','автоманипулятор','бункеровоз','ассенизатор',
+    'грузовик','фура','рефрижератор','эвакуатор','трал','низкорамник','негабарит','такелаж',
+    'поливомоечная','подметальн','бетономиксер','бетононасос'];
+  for (var i = 0; i < k.length; i++){ if (t.indexOf(k[i]) > -1) return true; }
+  if (t.indexOf('погрузчик') > -1 && t.indexOf('мини') === -1) return true;
+  return false;
+}
+
+var GEN = '';
+var COMP = '';
+
+function setGen(v){
+  GEN = v;
+  document.querySelectorAll('#genChips .chip').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-g') === v);
+  });
+}
+
+function setComp(v){ COMP = (v || '').trim(); }
+
+var TOILET = '';
+
+var TOILET_PRICE = '';
+
+function setToiletPrice(v){ TOILET_PRICE = (v || '').trim(); }
+
+function setToilet(v){
+  TOILET = v;
+  document.querySelectorAll('#toiletChips .chip').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-o') === v);
+  });
+  var box = document.getElementById('toiletPriceBox');
+  if (box) box.hidden = (v !== 'за отдельную плату');
+}
+
+function isToiletOnly(t){ return (t || '').toLowerCase().indexOf('биотуалет') > -1; }
+
 var WELL = [];
 var FELL = '';
 
@@ -834,7 +922,14 @@ function isLumber(t){
 
 function isSweeper(t){ return (t || '').toLowerCase().indexOf('подметальн') > -1; }
 
-function isContLike(t){ return isCont(t) || isToilet(t) || isTank(t) || isLumber(t) || isSweeper(t); }
+function isSmallEquip(t){
+  t = (t || '').toLowerCase();
+  var k = ['генератор','световая','сварочн','мотопомпа','компрессор','заправка'];
+  for (var i = 0; i < k.length; i++){ if (t.indexOf(k[i]) > -1) return true; }
+  return false;
+}
+
+function isContLike(t){ return isCont(t) || isToilet(t) || isTank(t) || isLumber(t) || isSweeper(t) || isSmallEquip(t); }
 
 function buildContChips(){
   var box = document.getElementById('contChips');
@@ -978,6 +1073,10 @@ function updateSpec(){
   show('contBox', isContLike(v));
   show('drillBox', isDrill(v));
   show('wellBox', isWell(v));
+  show('toiletBox', isToiletOnly(v));
+  show('genBox', (v || '').toLowerCase().indexOf('генератор') > -1);
+  show('fuelBox', isSelfPropelled(v));
+  show('compBox2', (v || '').toLowerCase().indexOf('компрессор') > -1);
   show('fellBox', isFell(v));
   show('contSizeBox', isCont(v));
   show('condBox', isCont(v) || isTank(v));
@@ -1237,6 +1336,14 @@ function go(n){
     }
     var drillStr = drillParts.join(', ');
     var wellStr = (isWell(t) && WELL.length) ? WELL.join(', ').toLowerCase() : '';
+    var genStr = GEN && (t || '').toLowerCase().indexOf('генератор') > -1 ? GEN : '';
+    var fuelStr = isSelfPropelled(t) ? ('подача ' + RUN) : '';
+    var compStr = COMP && (t || '').toLowerCase().indexOf('компрессор') > -1 ? (COMP + ' бар') : '';
+    var toiletStr = '';
+    if (isToiletOnly(t) && TOILET){
+      toiletStr = 'обслуживание ' + TOILET;
+      if (TOILET === 'за отдельную плату' && TOILET_PRICE) toiletStr += ' — ' + TOILET_PRICE;
+    }
     var fellParts = [];
     if (isFell(t)){
       if (FELL) fellParts.push(FELL.toLowerCase() + ' спил');
@@ -1254,7 +1361,7 @@ function go(n){
     var dealStr = dls.length ? dls.join(' и ') : '';
     var dl = dumpList();
     var dumpStr = dl.length ? ('разгрузка ' + dl.join(' и ')) : '';
-    document.getElementById('pvTitle').textContent = [t, dealStr, und, spec, pumpStr, craneStr, trailStr, bodyStr, liftStr, hopStr, manipStr, workStr, miniStr, contStr, drillStr, wellStr, fellStr, evacStr, dumpStr, attStr, comp, model].filter(Boolean).join(' · ');
+    document.getElementById('pvTitle').textContent = [t, dealStr, und, spec, pumpStr, craneStr, trailStr, bodyStr, liftStr, hopStr, manipStr, workStr, miniStr, contStr, drillStr, wellStr, fellStr, toiletStr, genStr, compStr, fuelStr, evacStr, dumpStr, attStr, comp, model].filter(Boolean).join(' · ');
     document.getElementById('pvMeta').textContent = minVal + ' · радиус ' + document.getElementById('radius').value + ' км · оператор, топливо, ' +
       (MOVE === 'trawl' ? ('перевозка, ' + dir) : 'подача') ;
     document.getElementById('pvPrice').textContent = (price === '0' ? 'цена не указана' : Number(price).toLocaleString('ru-RU') + ' ₽');
