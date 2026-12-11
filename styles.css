@@ -1048,3 +1048,17 @@ footer .logo-img{height:52px;margin-top:0}
   .logo::after{content:'';display:block;width:46px;height:46px;
     background:url(logo-mark.png) no-repeat center/contain}
 }
+
+/* ---------- группы ролей ---------- */
+.role-groups{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 22px;max-width:640px}
+.role-group{border-radius:16px;padding:12px}
+.role-group.need{background:#fff7f0;border:1px solid #ffdcc2}
+.role-group.have{background:#f4f3f1;border:1px solid #e5e1dc}
+.role-cap{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin:2px 0 10px;padding-left:2px}
+.role-group.need .role-cap{color:#B35400}
+.role-group.have .role-cap{color:#5d5854}
+.role-group .rp{background:#fff;margin-bottom:8px;padding:13px 14px}
+.role-group .rp:last-child{margin-bottom:0}
+.role-group.need .rp:hover,.role-group.need .rp.on{border-color:#FF6B00}
+.role-group.have .rp:hover,.role-group.have .rp.on{border-color:#141414}
+@media(max-width:640px){.role-groups{grid-template-columns:1fr;gap:12px}}
