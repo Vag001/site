@@ -65,6 +65,17 @@
       </div>
 
       <div class="field">
+        <label>Сколько живёт заявка</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px" id="lifeChips">
+          <button type="button" class="chip on" data-l="date" onclick="setLife('date')">До указанной даты</button>
+          <button type="button" class="chip" data-l="long" onclick="setLife('long')">Долгая, с автопродлением</button>
+        </div>
+        <div id="lifeHint" style="font-size:12px;color:var(--muted);margin-top:8px">
+          Если к сроку никто не возьмёт — заявка снимется сама.
+        </div>
+      </div>
+
+      <div class="field">
         <label for="addr">Адрес объекта</label>
         <input class="inp2" id="addr" type="text" placeholder="Город, улица, дом" style="margin-top:0" autocomplete="off">
         <div style="font-size:12px;color:var(--muted);margin-top:8px">Если адреса нет или он неточный — поставьте точку на карте.</div>
@@ -148,6 +159,21 @@
 })();
 </script>
 <script>
+var LIFE = 'date';
+
+function setLife(v){
+  LIFE = v;
+  document.querySelectorAll('#lifeChips .chip').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-l') === v);
+  });
+  var hint = document.getElementById('lifeHint');
+  if (hint){
+    hint.textContent = (v === 'long')
+      ? 'Заявка видна месяц и продлевается автоматически, пока вы не выберете исполнителя. Подходит для оборудования и долгих работ.'
+      : 'Если к сроку никто не возьмёт — заявка снимется сама.';
+  }
+}
+
 function toggleMore(){
   var ex = document.getElementById('extra');
   var btn = document.getElementById('moreBtn');
@@ -201,7 +227,8 @@ function send(){
   var parts = [];
   parts.push('Техника: ' + what);
   var time = document.getElementById('time').value;
-  if (date) parts.push('Когда: ' + date + (time ? ' в ' + time : ''));
+  if (LIFE === 'long') parts.push('Срок: долгая, с автопродлением');
+  else if (date) parts.push('Когда: ' + date + (time ? ' в ' + time : ''));
   if (addr) parts.push('Адрес: ' + addr);
   if (window.__reqPoint) parts.push('Точка на карте: указана');
   var durOn = document.querySelector('#dur button.on');

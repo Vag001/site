@@ -23,7 +23,7 @@
 
     <div class="order-head">
       <div>
-        <div class="lbl">Заявка №1044 · 3 отклика</div>
+        <div class="lbl">Заявка №1044 · <span id="ofCount">3 отклика</span></div>
         <h1 style="font-size:22px;margin-top:6px">Самосвал 20 м³ · вывоз грунта</h1>
         <div class="meta">8 декабря, 8:00 · Строгино · 3 рейса</div>
       </div>
@@ -85,6 +85,7 @@ function render(){
       + '<div class="of-btns">'
       +   '<button class="btn btn-primary" data-name="' + o.n + '" data-price="' + o.p + '">Выбрать</button>'
       +   '<button class="btn btn-ghost" data-own="' + o.n + '" data-price="' + o.p + '">Своя цена</button>'
+      +   '<button class="of-reject" data-reject="' + o.n + '">Не подходит</button>'
       + '</div>'
       + '<div class="own-box" data-ownbox="' + o.n + '" hidden>'
       +   '<input class="inp2 own-input" type="text" inputmode="numeric" placeholder="Ваша цена, ₽" style="margin-top:0">'
@@ -93,6 +94,12 @@ function render(){
       + '</div>'
       + '</div>';
   }).join('');
+
+  box.querySelectorAll('[data-reject]').forEach(function(b){
+    b.addEventListener('click', function(){
+      reject(b.getAttribute('data-reject'));
+    });
+  });
 
   box.querySelectorAll('[data-own]').forEach(function(b){
     b.addEventListener('click', function(){
@@ -134,6 +141,38 @@ function sortBy(s){
     c.classList.toggle('on', c.getAttribute('data-s') === s);
   });
   render();
+}
+
+function updateCount(){
+  var el = document.getElementById('ofCount');
+  if (!el) return;
+  var n = OFFERS.length;
+  el.textContent = n + ' ' + (n === 1 ? 'отклик' : (n < 5 ? 'отклика' : 'откликов'));
+}
+
+function reject(name){
+  OFFERS = OFFERS.filter(function(o){ return o.n !== name; });
+  document.querySelectorAll('[data-reject="' + name + '"]').forEach(function(){});
+  updateCount();
+  if (!OFFERS.length){ emptyOffers(); return; }
+  render();
+  var box = document.getElementById('offers');
+  var note = document.createElement('div');
+  note.className = 'of-rejected';
+  note.textContent = 'Отклик отклонён — исполнитель получит уведомление.';
+  box.parentNode.insertBefore(note, box);
+  setTimeout(function(){ note.remove(); }, 4000);
+}
+
+function emptyOffers(){
+  document.getElementById('offers').innerHTML =
+    '<div class="of-empty">'
+    + '<div style="font-size:15px;font-weight:800;color:var(--ink)">Все отклики отклонены</div>'
+    + '<div style="margin-top:6px">Заявка остаётся открытой — новые исполнители смогут откликнуться до срока.</div>'
+    + '<div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap">'
+    + '<a class="btn btn-ghost" href="moizayavki.html">К моим заявкам</a>'
+    + '<a class="btn btn-ghost" href="zapros.html">Новая заявка</a>'
+    + '</div></div>';
 }
 
 function pick(name, price){

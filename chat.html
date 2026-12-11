@@ -39,10 +39,7 @@
         <div class="b">
           <div class="offer-line"><b>Предложение по цене</b></div>
           <div class="offer-sum">15 000 ₽<span>за вывоз грунта, 3 рейса</span></div>
-          <div class="offer-acts">
-            <button class="btn btn-primary btn-sm" onclick="acceptOffer()">Согласиться</button>
-            <button class="btn btn-ghost btn-sm" onclick="counterOffer()">Предложить свою</button>
-          </div>
+          <div class="offer-hint">Действия — на панели внизу</div>
         </div>
         <div class="t">8:50</div>
       </div>
@@ -70,6 +67,21 @@
       <div class="msg them">
         <div class="b">Понял. Площадка тут → шлагбаум, дальше прямо 200 метров</div>
         <div class="t">8:48</div>
+      </div>
+    </div>
+
+    <div class="price-bar" id="priceBar">
+      <div class="pb-row">
+        <div class="pb-sum">Заказчик предлагает <b>15 000 ₽</b></div>
+        <div class="pb-acts">
+          <button class="btn btn-primary btn-sm" onclick="acceptOffer()">Согласиться</button>
+          <button class="btn btn-ghost btn-sm" onclick="declineOffer()">Отказаться</button>
+          <button class="btn btn-ghost btn-sm" onclick="toggleCounter()">Своя цена</button>
+        </div>
+      </div>
+      <div class="pb-counter" id="pbCounter" hidden>
+        <input class="inp2" id="pbInput" type="text" inputmode="numeric" placeholder="Ваша цена, ₽" style="margin-top:0">
+        <button class="btn btn-primary btn-sm" onclick="sendCounter()">Отправить</button>
       </div>
     </div>
 
@@ -114,17 +126,114 @@ function acceptOffer(){
 
   addMsg('<div class="b">Согласен, беру за 15 000 ₽. Приеду к 7:40.</div><div class="t">' + nowTime() + '</div>', 'me');
 
+  var bar = document.getElementById('priceBar');
+  if (bar) bar.hidden = true;
+
   var st = document.getElementById('chatStatus');
   if (st){ st.textContent = 'в работе'; st.classList.add('hot'); }
 
   var box = document.querySelector('.chat-box');
   var card = document.createElement('div');
   card.className = 'chat-sys sys-work';
+  card.id = 'workCard';
   card.innerHTML = '<b>Заказ в работе.</b> Цена зафиксирована: 15 000 ₽<br>'
     + 'Телефон заказчика: <a href="tel:+79991234567">+7 999 123-45-67</a><br>'
     + 'Адрес: Строгино, ул. Маршала Катукова, 24 · шлагбаум, пропуск оформлен';
   box.appendChild(card);
   box.scrollTop = box.scrollHeight;
+
+  var done = document.createElement('div');
+  done.className = 'chat-sys';
+  done.id = 'finishBox';
+  done.innerHTML = '<b>Заказ в работе.</b> Отзыв можно оставить в любой момент — сейчас или после работы. '
+    + 'Пока не отправили, его можно передумать. '
+    + '<button class="btn btn-ghost btn-sm" onclick="finishJob()">Оставить отзыв</button>';
+  box.appendChild(done);
+  box.scrollTop = box.scrollHeight;
+}
+
+function markDone(){
+  var f = document.getElementById('finishBox');
+  var box = document.querySelector('.chat-box');
+  addMsg('<div class="b">Работы выполнены, объект сдан.</div><div class="t">' + nowTime() + '</div>', 'them');
+  if (f) f.innerHTML = 'Работа завершена. <button class="btn btn-ghost btn-sm" onclick="finishJob()">Завершить и оценить</button>';
+  box.scrollTop = box.scrollHeight;
+}
+
+function finishJob(){
+  var box = document.querySelector('.chat-box');
+  var f = document.getElementById('finishBox');
+  if (f) f.remove();
+
+  var card = document.createElement('div');
+  card.className = 'chat-sys rate-box';
+  card.innerHTML = '<b>Ваш отзыв о заказе</b><div style="font-size:12px;color:var(--muted);margin-top:2px">Писать не обязательно. Оценка появится в профиле после отправки.</div>'
+    + '<div class="rate-stars" id="rateStars">'
+    + '<button type="button" data-v="1">★</button><button type="button" data-v="2">★</button>'
+    + '<button type="button" data-v="3">★</button><button type="button" data-v="4">★</button>'
+    + '<button type="button" data-v="5">★</button></div>'
+    + '<textarea class="ta rate-text" placeholder="Как всё прошло: приехал вовремя, техника в порядке…" style="min-height:64px;margin-top:8px"></textarea>'
+    + '<button class="btn btn-primary btn-sm" style="margin-top:8px" onclick="publishReview()">Опубликовать отзыв</button>'
+    + '<div class="rate-never">Если техники не оказалось — <a href="#" onclick="noMachine(event)">сообщите об этом</a>. Такой отзыв нельзя удалить.</div>';
+  box.appendChild(card);
+  box.scrollTop = box.scrollHeight;
+
+  card.querySelectorAll('#rateStars button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var v = Number(b.getAttribute('data-v'));
+      card.querySelectorAll('#rateStars button').forEach(function(x, i){
+        x.classList.toggle('on', i < v);
+      });
+      card.dataset.rate = v;
+    });
+  });
+}
+
+function publishReview(){
+  var card = document.querySelector('.rate-box');
+  var v = Number(card.dataset.rate || 0);
+  if (!v){ card.querySelector('#rateStars').classList.add('need'); return; }
+  var txt = card.querySelector('.rate-text').value.trim();
+  card.innerHTML = '<b>Спасибо, отзыв опубликован.</b> Он появится в карточке исполнителя.<br>Оценка: ' + v + ' из 5' + (txt ? '<br>«' + txt + '»' : '');
+}
+
+function noMachine(e){
+  e.preventDefault();
+  var card = document.querySelector('.rate-box');
+  card.innerHTML = '<b style="color:#b3261e">Отзыв отправлен.</b> Техника не приехала — оценка снижена, случай отмечен.<br>'
+    + 'Исполнитель получит уведомление. Такой отзыв нельзя удалить или изменить.';
+}
+
+function declineOffer(){
+  var bar = document.getElementById('priceBar');
+  if (bar) bar.hidden = true;
+
+  var st = document.getElementById('chatStatus');
+  if (st){ st.textContent = 'отказ'; st.classList.remove('hot'); st.classList.add('muted'); }
+
+  var box = document.querySelector('.chat-box');
+  var card = document.createElement('div');
+  card.className = 'chat-sys';
+  card.innerHTML = '<b>Заказ не принят.</b> Заявка вернулась в ленту — её увидят другие исполнители.';
+  box.appendChild(card);
+  box.scrollTop = box.scrollHeight;
+}
+
+function toggleCounter(){
+  var c = document.getElementById('pbCounter');
+  if (c) c.hidden = !c.hidden;
+  if (c && !c.hidden) document.getElementById('pbInput').focus();
+}
+
+function sendCounter(){
+  var inp = document.getElementById('pbInput');
+  var v = (inp.value || '').replace(/[^0-9]/g, '');
+  if (!v) { inp.focus(); return; }
+  addMsg('<div class="b">Могу за ' + Number(v).toLocaleString('ru-RU') + ' ₽.</div><div class="t">' + nowTime() + '</div>', 'me');
+  var bar = document.getElementById('priceBar');
+  if (bar){
+    bar.querySelector('.pb-row').innerHTML = '<div class="pb-sum">Ваше предложение: <b>' + Number(v).toLocaleString('ru-RU') + ' ₽</b> · ждём ответа</div>';
+  }
 }
 
 function counterOffer(){
