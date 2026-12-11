@@ -6,7 +6,7 @@
 <title>Техника с оператором на объект — Машрут</title>
 <meta name="description" content="Заказ коммерческой техники с оператором по России: экскаваторы, самосвалы, автовышки, краны, вывоз грунта и мусора, доставка сыпучих. Свободные машины, цены, оплата напрямую исполнителю.">
 <link rel="icon" href="logo-h-armenian.png">
-<link rel="stylesheet" href="styles.css?v=78">
+<link rel="stylesheet" href="styles.css?v=79">
 </head>
 <body>
 
@@ -553,7 +553,7 @@ document.querySelectorAll('.region-chip').forEach(function(c){
 </script>
 <script src="phone.js?v=2"></script>
 <script src="auth.js?v=2"></script>
-<script src="location.js?v=2"></script>
+<script src="location.js?v=3"></script>
 
 
 <script src="cities.js?v=2"></script>
@@ -636,6 +636,49 @@ function pickRole(r){
     if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
     var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
     if (!hits.length){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
     box.innerHTML = hits.map(function(d){
       var t = d.t, i = t.toLowerCase().indexOf(q);
       var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));

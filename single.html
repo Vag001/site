@@ -1080,6 +1080,12 @@ footer .logo-img{height:50px;margin-top:0}
 .to-top:hover{background:#000}
 @media(min-width:761px){.to-top{right:24px;bottom:28px}}
 
+/* логотип кликабелен и на телефоне */
+.logo{position:relative;z-index:2}
+@media(max-width:560px){
+  .logo{min-width:46px;min-height:46px;display:flex;align-items:center;justify-content:center}
+}
+
 /* SPA-обёртка */
 .ts-page[hidden]{display:none}
 </style>
@@ -1469,7 +1475,7 @@ function preview(){
 
 </script>
 <script src="auth.js?v=2"></script>
-<script src="location.js?v=2"></script>
+<script src="location.js?v=3"></script>
 
 </div>
 <div class="ts-page" id="p-chat" hidden>
@@ -1762,7 +1768,7 @@ document.getElementById('msg').addEventListener('keydown', function(e){
 });
 </script>
 <script src="auth.js?v=2"></script>
-<script src="location.js?v=2"></script>
+<script src="location.js?v=3"></script>
 
 </div>
 <div class="ts-page" id="p-dobavit" hidden>
@@ -3163,7 +3169,7 @@ function go(n){
 }
 </script>
 <script src="auth.js?v=2"></script>
-<script src="location.js?v=2"></script>
+<script src="location.js?v=3"></script>
 
 </div>
 <div class="ts-page" id="p-gorod-ekb" hidden>
@@ -3303,7 +3309,7 @@ function go(n){
 
 <script src="phone.js?v=2"></script>
 <script src="auth.js?v=2"></script>
-<script src="location.js?v=2"></script>
+<script src="location.js?v=3"></script>
 <script src="cities.js?v=2"></script>
 
 </div>
@@ -3444,7 +3450,7 @@ function go(n){
 
 <script src="phone.js?v=2"></script>
 <script src="auth.js?v=2"></script>
-<script src="location.js?v=2"></script>
+<script src="location.js?v=3"></script>
 <script src="cities.js?v=2"></script>
 
 </div>
@@ -3585,7 +3591,7 @@ function go(n){
 
 <script src="phone.js?v=2"></script>
 <script src="auth.js?v=2"></script>
-<script src="location.js?v=2"></script>
+<script src="location.js?v=3"></script>
 <script src="cities.js?v=2"></script>
 
 </div>
@@ -3726,7 +3732,7 @@ function go(n){
 
 <script src="phone.js?v=2"></script>
 <script src="auth.js?v=2"></script>
-<script src="location.js?v=2"></script>
+<script src="location.js?v=3"></script>
 <script src="cities.js?v=2"></script>
 
 </div>
@@ -3867,7 +3873,7 @@ function go(n){
 
 <script src="phone.js?v=2"></script>
 <script src="auth.js?v=2"></script>
-<script src="location.js?v=2"></script>
+<script src="location.js?v=3"></script>
 <script src="cities.js?v=2"></script>
 
 <script>
@@ -4428,7 +4434,7 @@ document.querySelectorAll('.region-chip').forEach(function(c){
 </script>
 <script src="phone.js?v=2"></script>
 <script src="auth.js?v=2"></script>
-<script src="location.js?v=2"></script>
+<script src="location.js?v=3"></script>
 
 
 <script src="cities.js?v=2"></script>
@@ -4511,6 +4517,49 @@ function pickRole(r){
     if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
     var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
     if (!hits.length){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
     box.innerHTML = hits.map(function(d){
       var t = d.t, i = t.toLowerCase().indexOf(q);
       var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
@@ -7963,7 +8012,7 @@ function extras(n){
 
 <script src="phone.js?v=2"></script>
 <script src="auth.js?v=2"></script>
-<script src="location.js?v=2"></script>
+<script src="location.js?v=3"></script>
 <script src="cities.js?v=2"></script>
 
 </div>
@@ -8171,7 +8220,7 @@ function setState(btn, mode){
 }
 </script>
 <script src="auth.js?v=2"></script>
-<script src="location.js?v=2"></script>
+<script src="location.js?v=3"></script>
 <script src="cities.js?v=2"></script>
 
 </div>
@@ -8312,7 +8361,7 @@ function setState(btn, mode){
 
 <script src="phone.js?v=2"></script>
 <script src="auth.js?v=2"></script>
-<script src="location.js?v=2"></script>
+<script src="location.js?v=3"></script>
 <script src="cities.js?v=2"></script>
 
 </div>
@@ -8386,7 +8435,7 @@ function send(what){
 </script>
 <script src="phone.js?v=2"></script>
 <script src="auth.js?v=2"></script>
-<script src="location.js?v=2"></script>
+<script src="location.js?v=3"></script>
 
 </div>
 <div class="ts-page" id="p-max" hidden>
@@ -8621,7 +8670,7 @@ function send(what){
 </footer>
 
 <script src="auth.js?v=2"></script>
-<script src="location.js?v=2"></script>
+<script src="location.js?v=3"></script>
 <script src="cities.js?v=2"></script>
 <script>
 (function(){
@@ -8736,7 +8785,7 @@ res.addEventListener('click', function(e){
 render();
 </script>
 <script src="phone.js?v=2"></script>
-<script src="location.js?v=2"></script>
+<script src="location.js?v=3"></script>
 <script src="auth.js?v=2"></script>
 
 </div>
@@ -8929,7 +8978,7 @@ function pick(name, price){
 render();
 </script>
 <script src="auth.js?v=2"></script>
-<script src="location.js?v=2"></script>
+<script src="location.js?v=3"></script>
 <script src="cities.js?v=2"></script>
 
 </div>
@@ -9176,7 +9225,7 @@ function startClock(){
 }
 </script>
 <script src="phone.js?v=2"></script>
-<script src="location.js?v=2"></script>
+<script src="location.js?v=3"></script>
 
 </div>
 <div class="ts-page" id="p-usluga-avtopark" hidden>
@@ -11794,7 +11843,7 @@ document.getElementById('last').addEventListener('keydown', function(e){ if (e.k
 </script>
 <script src="phone.js?v=2"></script>
 <script src="auth.js?v=2"></script>
-<script src="location.js?v=2"></script>
+<script src="location.js?v=3"></script>
 <script src="cities.js?v=2"></script>
 
 </div>
@@ -11998,7 +12047,7 @@ function decline(id){
 }
 </script>
 <script src="auth.js?v=2"></script>
-<script src="location.js?v=2"></script>
+<script src="location.js?v=3"></script>
 <script src="cities.js?v=2"></script>
 <script>
 (function(){
@@ -12330,7 +12379,7 @@ document.addEventListener('keydown', function(e){
 
 <script src="phone.js?v=2"></script>
 <script src="auth.js?v=2"></script>
-<script src="location.js?v=2"></script>
+<script src="location.js?v=3"></script>
 <script src="cities.js?v=2"></script>
 
 </div>
@@ -12660,7 +12709,7 @@ document.addEventListener('keydown', function(e){
 
 <script src="phone.js?v=2"></script>
 <script src="auth.js?v=2"></script>
-<script src="location.js?v=2"></script>
+<script src="location.js?v=3"></script>
 <script src="cities.js?v=2"></script>
 
 </div>
@@ -12823,7 +12872,7 @@ document.querySelectorAll('#pick span').forEach(function(s, i){
 setState(2, null);
 </script>
 <script src="auth.js?v=2"></script>
-<script src="location.js?v=2"></script>
+<script src="location.js?v=3"></script>
 <script src="cities.js?v=2"></script>
 
 </div>
@@ -13222,7 +13271,7 @@ function filterReq(){
 
 <script src="phone.js?v=2"></script>
 <script src="auth.js?v=2"></script>
-<script src="location.js?v=2"></script>
+<script src="location.js?v=3"></script>
 <script src="cities.js?v=2"></script>
 <script>try{ filterReq(); }catch(e){}</script>
 <script>

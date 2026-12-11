@@ -1072,3 +1072,9 @@ footer .logo-img{height:50px;margin-top:0}
 .to-top.show{opacity:1;visibility:visible;transform:none}
 .to-top:hover{background:#000}
 @media(min-width:761px){.to-top{right:24px;bottom:28px}}
+
+/* логотип кликабелен и на телефоне */
+.logo{position:relative;z-index:2}
+@media(max-width:560px){
+  .logo{min-width:46px;min-height:46px;display:flex;align-items:center;justify-content:center}
+}

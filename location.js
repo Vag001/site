@@ -121,23 +121,23 @@
   function logoTop(){
     var logo = document.querySelector('.logo');
     if (!logo || logo.dataset.linked === '1') return;
-    var img = logo.querySelector('img');
-    if (!img) return;
-
-    var a = document.createElement('a');
-    a.href = 'index.html';
-    a.className = 'logo-link';
-    a.setAttribute('aria-label', 'Машрут — на главную');
-    img.parentNode.insertBefore(a, img);
-    a.appendChild(img);
     logo.dataset.linked = '1';
+    logo.style.cursor = 'pointer';
+    logo.setAttribute('role', 'link');
+    logo.setAttribute('aria-label', 'Машрут — на главную');
 
-    a.addEventListener('click', function(e){
-      var path = location.pathname;
-      if (path === '/' || /index\.html$/.test(path)){
-        e.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+    var isHome = location.pathname === '/' || /index\.html$/.test(location.pathname);
+    if (isHome) logo.setAttribute('tabindex', '0');
+
+    function go(e){
+      if (e) e.preventDefault();
+      if (isHome) window.scrollTo({ top: 0, behavior: 'smooth' });
+      else location.href = 'index.html';
+    }
+
+    logo.addEventListener('click', go);
+    logo.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){ go(e); }
     });
   }
 
