@@ -965,3 +965,27 @@ footer .logo-img{height:40px;margin-top:0}
 
 /* единица рядом с ценой */
 .price-sm .per{font-size:11.5px;font-weight:600;color:var(--muted);margin-left:3px}
+
+/* ---------- отклики ---------- */
+.of-help{background:#faf8f6;border-radius:12px;padding:12px 14px;font-size:13px;color:#5d5854;margin-bottom:14px}
+.of-sort{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px;font-size:13px;color:var(--muted)}
+.of-confirm{margin:16px 0;background:#f4fbf6;border-radius:12px;padding:14px 16px;font-size:13.5px;color:#2c5c3d;line-height:1.6}
+
+/* торг: своя цена */
+.own-box{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.own-box .inp2{flex:1;min-width:140px;margin-top:0}
+.own-note{font-size:11px;color:var(--muted);font-weight:600;margin-top:2px;text-align:right}
+.of-wait{font-size:12.5px;color:var(--muted)}
+
+/* предложение цены в переписке */
+.offer-msg .b{max-width:320px}
+.offer-line{font-size:12px;color:var(--muted);margin-bottom:6px}
+.offer-sum{font-size:20px;font-weight:800}
+.offer-sum span{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px}
+.offer-acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn-sm{padding:9px 14px;font-size:13px;border-radius:10px}
+.offer-done{font-size:12.5px;font-weight:700;color:#1f7a3d}
+
+/* чат: статус работы */
+.chat-sys.sys-work{background:#eaf7ee;color:#1f5c33;border-color:#cfe9d8;font-size:13px;line-height:1.6}
+.chat-sys.sys-work b{color:#174d29}

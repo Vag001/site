@@ -27,11 +27,25 @@
         <h1 style="font-size:22px;margin-top:6px">Самосвал 20 м³ · вывоз грунта</h1>
         <div class="meta">5 декабря, 8:00 · Строгино · 3 рейса</div>
       </div>
-      <span class="pill">в работе</span>
+      <span class="pill" id="chatStatus">обсуждаем цену</span>
     </div>
 
     <div class="chat-box">
-      <div class="chat-sys">Телефон и точный адрес откроются после подтверждения заказчиком.</div>
+      <div class="chat-sys">Адрес объекта: Строгино, ул. Маршала Катукова, 24 · шлагбаум, пропуск на машину. Телефон заказчика откроется после подтверждения.</div>
+
+      <div class="chat-sys">Заказчик предлагает свою цену — можно принять или ответить встречным.</div>
+
+      <div class="msg them offer-msg" id="clientOffer">
+        <div class="b">
+          <div class="offer-line"><b>Предложение по цене</b></div>
+          <div class="offer-sum">15 000 ₽<span>за вывоз грунта, 3 рейса</span></div>
+          <div class="offer-acts">
+            <button class="btn btn-primary btn-sm" onclick="acceptOffer()">Согласиться</button>
+            <button class="btn btn-ghost btn-sm" onclick="counterOffer()">Предложить свою</button>
+          </div>
+        </div>
+        <div class="t">8:50</div>
+      </div>
 
       <div class="msg them">
         <div class="b">Здравствуйте! Успеете завтра к 8:00?</div>
@@ -92,6 +106,32 @@ function addMsg(html, cls){
   box.appendChild(d);
   box.scrollTop = box.scrollHeight;
   return d;
+}
+
+function acceptOffer(){
+  var c = document.getElementById('clientOffer');
+  if (c) c.querySelector('.offer-acts').innerHTML = '<span class="offer-done">✓ Вы согласились на 15 000 ₽</span>';
+
+  addMsg('<div class="b">Согласен, беру за 15 000 ₽. Приеду к 7:40.</div><div class="t">' + nowTime() + '</div>', 'me');
+
+  var st = document.getElementById('chatStatus');
+  if (st){ st.textContent = 'в работе'; st.classList.add('hot'); }
+
+  var box = document.querySelector('.chat-box');
+  var card = document.createElement('div');
+  card.className = 'chat-sys sys-work';
+  card.innerHTML = '<b>Заказ в работе.</b> Цена зафиксирована: 15 000 ₽<br>'
+    + 'Телефон заказчика: <a href="tel:+79991234567">+7 999 123-45-67</a><br>'
+    + 'Адрес: Строгино, ул. Маршала Катукова, 24 · шлагбаум, пропуск оформлен';
+  box.appendChild(card);
+  box.scrollTop = box.scrollHeight;
+}
+
+function counterOffer(){
+  var c = document.getElementById('clientOffer');
+  if (!c) return;
+  c.querySelector('.offer-acts').innerHTML = '<span class="offer-done">Вы предложили 16 500 ₽ — ждём ответа</span>';
+  addMsg('<div class="b">За 15 000 не выйдет — 16 500 ₽ и пропуск оформляю сам.</div><div class="t">' + nowTime() + '</div>', 'me');
 }
 
 function attach(input){
