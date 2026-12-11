@@ -300,7 +300,7 @@ eq_page = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Оборудование — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=74">
+<link rel="stylesheet" href="styles.css?v=75">
 </head>
 <body>
 <header>
@@ -401,9 +401,9 @@ res.addEventListener('click', function(e){
 
 render();
 </script>
-<script src="phone.js"></script>
-<script src="location.js"></script>
-<script src="auth.js"></script>
+<script src="phone.js?v=2"></script>
+<script src="location.js?v=2"></script>
+<script src="auth.js?v=2"></script>
 </body>
 </html>
 """
@@ -424,7 +424,7 @@ srochno_page = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Нужно сейчас — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=74">
+<link rel="stylesheet" href="styles.css?v=75">
 </head>
 <body>
 <header>
@@ -667,8 +667,8 @@ function startClock(){
   }, 1000);
 }
 </script>
-<script src="phone.js"></script>
-<script src="location.js"></script>
+<script src="phone.js?v=2"></script>
+<script src="location.js?v=2"></script>
 </body>
 </html>
 """
@@ -684,7 +684,7 @@ HEAD = '''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} — свободные машины и цены | Машрут</title>
 <meta name="description" content="{desc} Свободные машины с оператором по России, цены и даты.">
-<link rel="stylesheet" href="styles.css?v=74">
+<link rel="stylesheet" href="styles.css?v=75">
 </head>
 <body>
 
@@ -721,8 +721,8 @@ FOOT = '''
   </div>
 </footer>
 </body>
-<script src="phone.js"></script>
-<script src="location.js"></script>
+<script src="phone.js?v=2"></script>
+<script src="location.js?v=2"></script>
 </html>
 '''
 

@@ -6,7 +6,7 @@
 <title>Кабинет исполнителя — Машрут</title>
 <meta name="description" content="Кабинет исполнителя: мои машины, свободен или занят, входящие заявки и заработок.">
 <link rel="icon" href="logo-h-armenian.png">
-<link rel="stylesheet" href="styles.css?v=74">
+<link rel="stylesheet" href="styles.css?v=75">
 </head>
 <body>
 
@@ -206,9 +206,9 @@ function decline(id){
   el.querySelector('.row2').innerHTML = '<span class="badge" style="background:#f1efec;color:#6f6a66">Отклонено · заявка вернулась в ленту</span>';
 }
 </script>
-<script src="auth.js"></script>
-<script src="location.js"></script>
-<script src="cities.js"></script>
+<script src="auth.js?v=2"></script>
+<script src="location.js?v=2"></script>
+<script src="cities.js?v=2"></script>
 <script>
 (function(){
   if (new URLSearchParams(location.search).get('empty') !== '1') return;

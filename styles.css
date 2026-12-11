@@ -1062,3 +1062,13 @@ footer .logo-img{height:52px;margin-top:0}
 .role-group.need .rp:hover,.role-group.need .rp.on{border-color:#FF6B00}
 .role-group.have .rp:hover,.role-group.have .rp.on{border-color:#141414}
 @media(max-width:640px){.role-groups{grid-template-columns:1fr;gap:12px}}
+
+/* ---------- кнопка «наверх» ---------- */
+.logo-link{display:inline-flex;text-decoration:none}
+.to-top{position:fixed;right:16px;bottom:20px;z-index:40;width:46px;height:46px;border-radius:50%;
+  border:none;background:#141414;color:#fff;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:opacity .2s, transform .2s, visibility .2s;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:#000}
+@media(min-width:761px){.to-top{right:24px;bottom:28px}}
