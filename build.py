@@ -141,6 +141,7 @@ items = []
 for name, spec, price, unit, meta, svcs in DATA:
     items.append({
         "name": name, "svc": svcs, "spec": spec, "price": price, "unit": unit, "meta": meta,
+        "fast": bool(re.match(r"\s*([0-9]+(?:[,.][0-9]+)?)", meta or "") and float(re.match(r"\s*([0-9]+(?:[,.][0-9]+)?)", meta).group(1).replace(",", ".")) <= 5),
         "att": ATT.get(name, []),
         "rating": round(random.uniform(4.5, 5.0), 1),
         "orders": random.randint(6, 74),
@@ -209,14 +210,16 @@ def card(it, svc_id):
     deliv = ''
     if it["name"] in DELIVERY:
         deliv = '\n          <div class="deliv">На трале · доставка <b>' + DELIVERY[it["name"]] + '</b> в обе стороны</div>'
+    fastbadge = '\n          <div class="fast-badge">● Быстрая подача</div>' if it.get("fast") else ''
+    fastq = '&fast=1' if it.get("fast") else ''
     att = ''
     if it["att"]:
         att = '\n          <div class="att">' + ''.join(f'<span>{a}</span>' for a in it["att"]) + '</div>'
-    return f'''        <article class="card machine" data-mode="{CITY_MODE.get(it["name"], 'both')}" onclick="location.href='ispolnitel.html?m={quote(it["name"])}&p={quote(it["price"])}'">
+    return f'''        <article class="card machine" data-mode="{CITY_MODE.get(it["name"], 'both')}" onclick="location.href='ispolnitel.html?m={quote(it["name"])}&p={quote(it["price"])}{fastq}'">
           <div class="thumb"><span class="spec">{it["spec"]}</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">{it["icon"]}</svg>
           </div>
-          <h3>{it["name"]}</h3>
+          <h3>{it["name"]}</h3>{fastbadge}
           <div class="meta">{it["meta"]}</div>{att}
           <div class="rate"><span class="star">★★★★★</span> <b>{r}</b> · {it["orders"]} заказов</div>{deliv}{mint}
           <div class="line">
@@ -296,7 +299,7 @@ eq_page = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Оборудование — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=60">
+<link rel="stylesheet" href="styles.css?v=67">
 </head>
 <body>
 <header>
@@ -406,6 +409,272 @@ render();
 eq_page = eq_page.replace('__EQ__', eq_json)
 open('oborudovanie.html', 'w', encoding='utf-8').write(eq_page)
 
+# ---------------------------------------------------------------- «нужно сейчас»
+fast_items = sorted([i for i in items if i.get("fast")], key=lambda x: x["meta"])
+suggest_json = json.dumps(sorted(set(i["name"] for i in items)), ensure_ascii=False)
+
+fast_json = json.dumps([
+    {"n": i["name"], "s": i["spec"], "p": i["price"], "u": i["unit"], "m": i["meta"]}
+    for i in fast_items], ensure_ascii=False)
+
+srochno_page = """<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нужно сейчас — Машрут</title>
+<link rel="stylesheet" href="styles.css?v=67">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="logo"><img src="logo-full.png" alt="Машрут" class="logo-img"></div>
+    <div class="spacer"></div>
+    <a class="btn btn-ghost" href="index.html">На главную</a>
+  </div>
+</header>
+
+<main class="auth-wrap">
+  <div class="auth" style="max-width:640px">
+
+    <div id="sr1">
+      <h1>Нужно сейчас</h1>
+      <p class="sub">Короткий заказ на 1–3 часа. Ближайшая машина выезжает сразу — за смену платить не нужно.</p>
+
+      <div class="field">
+        <label for="srWhat">Что нужно</label>
+        <div class="type-wrap">
+          <input class="inp2" id="srWhat" type="text" style="margin-top:0" autocomplete="off">
+          <div class="suggest" id="srSugg" style="display:none"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="srAddr">Куда</label>
+        <input class="inp2" id="srAddr" type="text" style="margin-top:0" autocomplete="off">
+
+        <button type="button" class="map-open" id="srMapBtn" onclick="toggleSrMap()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+          <span id="srMapBtnText">Указать на карте</span>
+        </button>
+
+        <div class="basemap" id="srMap" hidden style="height:200px;margin-top:10px;cursor:crosshair">
+          <div class="bm-grid"></div>
+          <div class="bm-pin" id="srPin" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+          </div>
+          <div class="bm-label" id="srMapLabel">нажмите, чтобы поставить точку</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>На сколько</label>
+        <div class="seg" id="srDur">
+          <button type="button">1 час</button>
+          <button type="button" class="on">2 часа</button>
+          <button type="button">3 часа</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="srTel">Телефон</label>
+        <input class="inp2" id="srTel" type="tel" style="margin-top:0">
+      </div>
+
+      <div id="srErr" hidden style="background:#fdecec;color:#b3261e;border-radius:10px;padding:10px 12px;font-size:13.5px;margin:14px 0"></div>
+      <button class="btn btn-primary" onclick="srGo()">Найти машину сейчас</button>
+      <div class="legal">Оплата — напрямую исполнителю после работы. Площадка денег не берёт.</div>
+    </div>
+
+    <div id="sr2" hidden>
+      <h1>Ищем машину</h1>
+      <p class="sub">Разослали ближайшим. Обычно отвечают за пару минут.</p>
+      <div class="sr-timer"><span id="srClock">2:00</span> до ответа</div>
+      <div id="srList"></div>
+      <a class="back" onclick="srBack()">← Изменить заявку</a>
+    </div>
+
+    <div id="sr3" hidden>
+      <h1>Машина едет</h1>
+      <p class="sub">Исполнитель принял заявку. Созвонитесь и уточните подъезд.</p>
+      <div class="card" style="padding:20px;margin:18px 0">
+        <div style="font-size:17px;font-weight:800" id="srWho">—</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:4px" id="srWhen">—</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px" id="srAddrShown">—</div>
+      </div>
+      <a class="btn btn-primary" id="srCall" href="tel:+74950000000" style="display:block;text-align:center">Позвонить исполнителю</a>
+      <a class="back" href="index.html" style="display:block;text-align:center;margin-top:14px">На главную</a>
+    </div>
+
+  </div>
+</main>
+
+<script>
+var FAST = __FAST__;
+var NAMES = __NAMES__;
+var picked = null;
+
+document.querySelectorAll('#srDur button').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('#srDur button').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+  });
+});
+
+(function(){
+  var inp = document.getElementById('srWhat');
+  var box = document.getElementById('srSugg');
+  if (!inp || !box) return;
+
+  function norm(x){ return (x || '').toLowerCase().replace(/ё/g, 'е'); }
+
+  function render(){
+    var q = norm(inp.value).trim();
+    if (!q){ box.style.display = 'none'; return; }
+    var hits = NAMES.filter(function(n){ return norm(n).indexOf(q) > -1; }).slice(0, 8);
+    if (!hits.length){
+      box.innerHTML = '<div class="sg-empty">Такого нет в каталоге — опишите словами, подберём вручную</div>';
+      box.style.display = 'block';
+      return;
+    }
+    box.innerHTML = hits.map(function(n){
+      return '<button type="button" class="sg-item" data-v="' + n.replace(/"/g, '&quot;') + '">' + n + '</button>';
+    }).join('');
+    box.style.display = 'block';
+  }
+
+  inp.addEventListener('input', render);
+  inp.addEventListener('focus', render);
+  box.addEventListener('click', function(e){
+    var b = e.target.closest('[data-v]');
+    if (b){ inp.value = b.getAttribute('data-v'); box.style.display = 'none'; }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.style.display = 'none';
+  });
+})();
+
+function toggleSrMap(){
+  var m = document.getElementById('srMap');
+  m.hidden = !m.hidden;
+  if (!m.hidden) m.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+(function(){
+  var m = document.getElementById('srMap');
+  if (!m) return;
+  m.addEventListener('click', function(e){
+    var r = m.getBoundingClientRect();
+    var pin = document.getElementById('srPin');
+    pin.style.display = 'flex';
+    pin.style.left = (e.clientX - r.left) + 'px';
+    pin.style.top = (e.clientY - r.top) + 'px';
+    document.getElementById('srMapLabel').textContent = 'точка указана';
+    document.getElementById('srMapBtnText').textContent = 'Точка указана — изменить';
+    document.getElementById('srMapBtn').classList.add('has-point');
+    window.__srPoint = true;
+
+    // подстановка адреса: демонстрационный список, пока нет геокодера
+    var r2 = m.getBoundingClientRect();
+    var px = (e.clientX - r2.left) / r2.width;
+    var py = (e.clientY - r2.top) / r2.height;
+    var ADDRS = [
+      {x:0.18,y:0.22,a:'Химки, ул. Ленинградская, 12'},
+      {x:0.42,y:0.18,a:'Москва, Ленинградский пр-т, 74'},
+      {x:0.70,y:0.24,a:'Мытищи, ул. Мира, 5'},
+      {x:0.25,y:0.55,a:'Москва, ул. Свободы, 35'},
+      {x:0.55,y:0.50,a:'Москва, Волоколамское ш., 88'},
+      {x:0.78,y:0.62,a:'Королёв, ул. Калинина, 6'},
+      {x:0.35,y:0.80,a:'Одинцово, ул. Говорова, 20'},
+      {x:0.68,y:0.82,a:'Реутов, ул. Победы, 3'}
+    ];
+    var best = ADDRS[0], bd = 9;
+    ADDRS.forEach(function(pt){
+      var d = Math.hypot(pt.x - px, pt.y - py);
+      if (d < bd){ bd = d; best = pt; }
+    });
+    var f = document.getElementById('srAddr');
+    if (f && !f.value.trim()) f.value = best.a;
+  });
+})();
+
+function srGo(){
+  var what = document.getElementById('srWhat').value.trim();
+  var addr = document.getElementById('srAddr').value.trim();
+  var tel = document.getElementById('srTel').value.trim();
+  var err = document.getElementById('srErr');
+
+  function fail(id, msg){
+    err.textContent = msg; err.hidden = false;
+    document.getElementById(id).focus();
+  }
+
+  if (!what) return fail('srWhat', 'Напишите, что нужно — самосвал, погрузчик, вышка.');
+  if (!addr && !window.__srPoint) return fail('srAddr', 'Укажите адрес или поставьте точку на карте.');
+  if ((tel || '').replace(/\\D/g, '').length < 11) return fail('srTel', 'Укажите телефон полностью.');
+
+  err.hidden = true;
+  document.getElementById('sr1').hidden = true;
+  document.getElementById('sr2').hidden = false;
+  renderList(what);
+  startClock();
+}
+
+function renderList(what){
+  var box = document.getElementById('srList');
+  box.innerHTML = FAST.slice(0, 5).map(function(it, i){
+    var state = i === 0 ? 'accepted' : (i < 3 ? 'wait' : 'busy');
+    var label = state === 'accepted' ? 'Принял заявку' : (state === 'wait' ? 'Смотрит заявку' : 'Свободна позже');
+    return '<div class="sr-item ' + state + '" data-i="' + i + '">'
+      + '<div><b>' + it.n + '</b><div class="sr-sub">' + it.s + ' · ' + it.m + '</div></div>'
+      + '<div class="sr-state">' + label + '</div></div>';
+  }).join('');
+
+  box.querySelectorAll('.sr-item').forEach(function(el){
+    el.addEventListener('click', function(){
+      var i = Number(el.getAttribute('data-i'));
+      picked = FAST[i];
+      showPick();
+    });
+  });
+}
+
+function showPick(){
+  document.getElementById('sr2').hidden = true;
+  document.getElementById('sr3').hidden = false;
+  document.getElementById('srWho').textContent = picked.n + ' · ' + picked.s;
+  var dur = document.querySelector('#srDur button.on');
+  document.getElementById('srWhen').textContent = 'Работа: ' + (dur ? dur.textContent : '2 часа') + ' · цена ' + picked.p + ' / ' + picked.u;
+  document.getElementById('srAddrShown').textContent = 'Адрес: ' + document.getElementById('srAddr').value.trim();
+}
+
+function srBack(){
+  document.getElementById('sr2').hidden = true;
+  document.getElementById('sr1').hidden = false;
+}
+
+var clockTimer = null;
+function startClock(){
+  var left = 120;
+  var el = document.getElementById('srClock');
+  clearInterval(clockTimer);
+  clockTimer = setInterval(function(){
+    left--;
+    var m = Math.floor(left / 60), s2 = left % 60;
+    if (el) el.textContent = m + ':' + (s2 < 10 ? '0' : '') + s2;
+    if (left <= 0) clearInterval(clockTimer);
+  }, 1000);
+}
+</script>
+<script src="phone.js"></script>
+<script src="location.js"></script>
+</body>
+</html>
+"""
+srochno_page = srochno_page.replace('__FAST__', fast_json)
+srochno_page = srochno_page.replace('__NAMES__', suggest_json)
+open('srochno.html', 'w', encoding='utf-8').write(srochno_page)
+
 # ---------------------------------------------------------------- страницы услуг
 HEAD = '''<!DOCTYPE html>
 <html lang="ru">
@@ -414,7 +683,7 @@ HEAD = '''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} — свободные машины и цены | Машрут</title>
 <meta name="description" content="{desc} Свободные машины с оператором по России, цены и даты.">
-<link rel="stylesheet" href="styles.css?v=60">
+<link rel="stylesheet" href="styles.css?v=67">
 </head>
 <body>
 
@@ -633,9 +902,54 @@ SEARCH_JS = """
 </script>
 """
 
+
+HERO_JS = """
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+"""
+
 html = re.sub(r"<script>(?:(?!</script>).)*?svcSearch(?:(?!</script>).)*?</script>\n?", "", html, flags=re.S)
 if 'svcSearch' in html:
-    html = html.replace('</body>', SEARCH_JS + '</body>', 1)
+    html = html.replace('</body>', SEARCH_JS + HERO_JS + '</body>', 1)
 
 services_block = services_block.replace('__SUGGEST__', json.dumps(SUGGEST, ensure_ascii=False))
 html = html.replace('__SUGGEST__', json.dumps(SUGGEST, ensure_ascii=False))

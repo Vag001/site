@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Оставить заявку — Машрут</title>
 <meta name="description" content="Оставьте заявку на технику, если свободной не нашлось. Укажите дату и адрес — подберём машину и позвоним.">
-<link rel="stylesheet" href="styles.css?v=60">
+<link rel="stylesheet" href="styles.css?v=67">
 </head>
 <body>
 
@@ -65,17 +65,6 @@
       </div>
 
       <div class="field">
-        <label>На сколько</label>
-        <div class="seg" id="dur">
-          <button type="button">Час</button>
-          <button type="button">2 часа</button>
-          <button type="button">3 часа</button>
-          <button type="button" class="on">Смена</button>
-          <button type="button">Больше</button>
-        </div>
-      </div>
-
-      <div class="field">
         <label for="addr">Адрес объекта</label>
         <input class="inp2" id="addr" type="text" placeholder="Город, улица, дом" style="margin-top:0" autocomplete="off">
         <div style="font-size:12px;color:var(--muted);margin-top:8px">Если адреса нет или он неточный — поставьте точку на карте.</div>
@@ -90,23 +79,44 @@
       </div>
 
       <div class="field">
-        <label for="cmt">Что сделать</label>
-        <textarea class="ta" id="cmt" placeholder="Например: выкопать траншею 30 метров, узкий подъезд"></textarea>
-      </div>
-
-      <div class="field">
         <label for="tel">Телефон</label>
         <input class="inp2" id="tel" type="tel" placeholder="+7 999 000-00-00" style="margin-top:0" required>
+        <div style="font-size:12px;color:var(--muted);margin-top:8px">Перезвоним и скажем, есть ли машина. Номер не передаём третьим лицам.</div>
       </div>
 
-      <div class="field">
-        <label>Как удобнее оплатить</label>
-        <div class="seg" id="pay">
-          <button type="button" class="on">По счёту</button>
-          <button type="button">Наличными</button>
-          <button type="button">СБП или картой</button>
+      <div class="more-wrap">
+        <button type="button" class="more-btn" id="moreBtn" onclick="toggleMore()">
+          <span class="more-plus">+</span> Уточнить детали
+        </button>
+        <div class="more-hint">На сколько, что сделать, как оплатите — необязательно.</div>
+      </div>
+
+      <div id="extra" hidden>
+        <div class="field">
+          <label>На сколько</label>
+          <div class="seg" id="dur">
+            <button type="button">Час</button>
+            <button type="button">2 часа</button>
+            <button type="button">3 часа</button>
+            <button type="button" class="on">Смена</button>
+            <button type="button">Больше</button>
+          </div>
         </div>
-        <div style="font-size:12px;color:var(--muted);margin-top:8px">Платите напрямую исполнителю. Платформа денег не берёт.</div>
+
+        <div class="field">
+          <label for="cmt">Что сделать</label>
+          <textarea class="ta" id="cmt" placeholder="Например: выкопать траншею 30 метров, узкий подъезд"></textarea>
+        </div>
+
+        <div class="field">
+          <label>Как удобнее оплатить</label>
+          <div class="seg" id="pay">
+            <button type="button" class="on">По счёту</button>
+            <button type="button">Наличными</button>
+            <button type="button">СБП или картой</button>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:8px">Платите напрямую исполнителю. Платформа денег не берёт.</div>
+        </div>
       </div>
 
       <div id="err" hidden style="background:#fdecec;color:#b3261e;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:14px"></div>
@@ -126,6 +136,26 @@
   </div>
 </main>
 
+<script>
+(function(){
+  try {
+    var w = new URLSearchParams(location.search).get('what');
+    if (w){
+      var el = document.getElementById('what');
+      if (el){ el.value = w; el.dispatchEvent(new Event('input')); }
+    }
+  } catch(e){}
+})();
+</script>
+<script>
+function toggleMore(){
+  var ex = document.getElementById('extra');
+  var btn = document.getElementById('moreBtn');
+  ex.hidden = !ex.hidden;
+  btn.classList.toggle('open', !ex.hidden);
+  btn.querySelector('.more-plus').textContent = ex.hidden ? '+' : '−';
+}
+</script>
 <script>
 document.querySelectorAll('#dur button').forEach(function(b){
   b.addEventListener('click', function(){

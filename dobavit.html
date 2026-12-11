@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Добавить машину — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=60">
+<link rel="stylesheet" href="styles.css?v=67">
 </head>
 <body>
 
@@ -212,6 +212,47 @@
         </select>
       </div>
 
+      <div class="field" id="wellBox" hidden>
+        <label>Что делаем</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px" id="wellChips">
+          <button type="button" class="chip" data-w="Откачку" onclick="setWell('Откачку')">Откачка</button>
+          <button type="button" class="chip" data-w="Прочистку" onclick="setWell('Прочистку')">Прочистка</button>
+          <button type="button" class="chip" data-w="Ремонт" onclick="setWell('Ремонт')">Ремонт</button>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-top:8px">Можно выбрать несколько — отметьте всё, что делаете.</div>
+      </div>
+
+      <div class="field" id="fellBox" hidden>
+        <label>Какой спил</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px" id="fellChips">
+          <button type="button" class="chip" data-f="Плановый" onclick="setFell('Плановый')">Плановый</button>
+          <button type="button" class="chip" data-f="Аварийный" onclick="setFell('Аварийный')">Аварийный</button>
+        </div>
+
+        <label style="display:block;margin-top:16px;font-size:13px;font-weight:650;color:var(--muted)">Порубочные остатки</label>
+        <div style="margin-top:8px">
+          <label class="consent" style="margin:0">
+            <input type="checkbox" id="fellWaste"><span>Вывожу остатки</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field" id="drillBox" hidden>
+        <label>Что бурите</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px" id="drillChips">
+          <button type="button" class="chip" data-d="Скважину на воду" onclick="setDrill('Скважину на воду')">Скважину на воду</button>
+          <button type="button" class="chip" data-d="Сваи" onclick="setDrill('Сваи')">Сваи</button>
+          <button type="button" class="chip" data-d="Геологию" onclick="setDrill('Геологию')">Геологию</button>
+        </div>
+
+        <label style="display:block;margin-top:16px;font-size:13px;font-weight:650;color:var(--muted)">Обсадная труба</label>
+        <div style="margin-top:8px">
+          <label class="consent" style="margin:0">
+            <input type="checkbox" id="drillCasing"><span>Есть в комплекте</span>
+          </label>
+        </div>
+      </div>
+
       <div class="field" id="contBox" hidden>
         <div id="contSizeBox">
           <label>Размер</label>
@@ -345,6 +386,13 @@
       <p class="sub">Одно-два фото — и карточка готова. Клиент выбирает глазами.</p>
 
       <div class="field">
+        <label class="consent" style="margin:0;align-items:flex-start">
+          <input type="checkbox" id="fastChk"><span><b>Готов к быстрой подаче</b> — машина свободна и может выехать сейчас</span>
+        </label>
+        <div style="font-size:12px;color:var(--muted);margin-top:8px">Метка «Быстрая подача» появится в каталоге. Снимайте, когда машина занята.</div>
+      </div>
+
+      <div class="field">
         <label>Фотографии машины</label>
         <button type="button" class="drop">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
@@ -368,6 +416,7 @@
           <div class="bm-label" id="radiusLabel">радиус 30 км</div>
           <button type="button" class="bm-geo" onclick="geoLocate()">Моё местоположение</button>
         </div>
+
         <div style="font-size:12px;color:var(--muted);margin-top:6px">Точный адрес клиент не видит — только расстояние до объекта.</div>
       </div>
 
@@ -524,7 +573,8 @@ var MIN_RULES = [
   [['эвакуатор'], ['Рейс','Смена'], 'Рейс'],
   [['бетононасос'], ['Смена','Сутки'], 'Смена'],
   [['автовышка','кран'], ['Час','Смена','Несколько смен'], 'Смена'],
-  [['колодц','скважин','спил'], ['Час','Смена'], 'Смена'],
+  [['скважин'], ['Смена','Погонный метр'], 'Смена'],
+  [['колодц','спил'], ['Час','Смена'], 'Смена'],
   [['компрессор'], ['Час','Смена'], 'Час'],
   [['генератор','световая','сварочн','мотопомпа','заправка'], ['Сутки','Неделя','Месяц'], 'Месяц'],
   [['бытовк','контейнер','биотуалет','мкость','леса','опалубк'], ['Сутки','Неделя','Месяц'], 'Месяц']
@@ -646,7 +696,7 @@ var SELF = ['бетономиксер','бетононасос','экскава�
 
 // оборудование привозят и увозят в цене — отдельно спрашивать нечего
 var INCLUDED = ['ремонт','компрессор','генератор','мотопомпа','бытовка','контейнер','леса','опалубк',
-  'биотуалет','световая','сварочный','заправка','дизель'];
+  'биотуалет','световая','сварочный','заправка','дизель','скважин','колодц','спил'];
 
 function needsDelivery(t){
   t = (t || '').toLowerCase();
@@ -725,6 +775,38 @@ function isHeavy(t){
   for (var i = 0; i < k.length; i++){ if (t.indexOf(k[i]) > -1) return true; }
   return false;
 }
+
+var WELL = [];
+var FELL = '';
+
+function setWell(v){
+  var i = WELL.indexOf(v);
+  if (i > -1) WELL.splice(i, 1); else WELL.push(v);
+  document.querySelectorAll('#wellChips .chip').forEach(function(b){
+    b.classList.toggle('on', WELL.indexOf(b.getAttribute('data-w')) > -1);
+  });
+}
+
+function setFell(v){
+  FELL = v;
+  document.querySelectorAll('#fellChips .chip').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-f') === v);
+  });
+}
+
+function isWell(t){ return (t || '').toLowerCase().indexOf('колодц') > -1; }
+function isFell(t){ return (t || '').toLowerCase().indexOf('спил') > -1; }
+
+var DRILL = '';
+
+function setDrill(v){
+  DRILL = v;
+  document.querySelectorAll('#drillChips .chip').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-d') === v);
+  });
+}
+
+function isDrill(t){ return (t || '').toLowerCase().indexOf('бурен') > -1 || (t || '').toLowerCase().indexOf('скважин') > -1; }
 
 var CONT_SIZE = '';
 var CONT_COND = 'Все варианты';
@@ -894,6 +976,9 @@ function updateSpec(){
 
   show('compBox', isComp(v));
   show('contBox', isContLike(v));
+  show('drillBox', isDrill(v));
+  show('wellBox', isWell(v));
+  show('fellBox', isFell(v));
   show('contSizeBox', isCont(v));
   show('condBox', isCont(v) || isTank(v));
   show('dealBox2', isCont(v) || isToilet(v) || isTank(v));
@@ -1144,6 +1229,21 @@ function go(n){
       if (CONT_COND && CONT_COND !== 'Все варианты') contParts.push(CONT_COND.toLowerCase());
     }
     var contStr = contParts.join(', ');
+    var drillParts = [];
+    if (isDrill(t)){
+      if (DRILL) drillParts.push(DRILL.toLowerCase());
+      var cas = document.getElementById('drillCasing');
+      if (cas && cas.checked) drillParts.push('с обсадной трубой');
+    }
+    var drillStr = drillParts.join(', ');
+    var wellStr = (isWell(t) && WELL.length) ? WELL.join(', ').toLowerCase() : '';
+    var fellParts = [];
+    if (isFell(t)){
+      if (FELL) fellParts.push(FELL.toLowerCase() + ' спил');
+      var fw = document.getElementById('fellWaste');
+      if (fw && fw.checked) fellParts.push('вывоз остатков');
+    }
+    var fellStr = fellParts.join(', ');
     if (GAB === 'over') dir = (dir ? dir + ', ' : '') + 'негабарит';
     var workStr = (WORK && isLift(t)) ? WORK.toLowerCase() : '';
     var at = attList();
@@ -1154,7 +1254,7 @@ function go(n){
     var dealStr = dls.length ? dls.join(' и ') : '';
     var dl = dumpList();
     var dumpStr = dl.length ? ('разгрузка ' + dl.join(' и ')) : '';
-    document.getElementById('pvTitle').textContent = [t, dealStr, und, spec, pumpStr, craneStr, trailStr, bodyStr, liftStr, hopStr, manipStr, workStr, miniStr, contStr, evacStr, dumpStr, attStr, comp, model].filter(Boolean).join(' · ');
+    document.getElementById('pvTitle').textContent = [t, dealStr, und, spec, pumpStr, craneStr, trailStr, bodyStr, liftStr, hopStr, manipStr, workStr, miniStr, contStr, drillStr, wellStr, fellStr, evacStr, dumpStr, attStr, comp, model].filter(Boolean).join(' · ');
     document.getElementById('pvMeta').textContent = minVal + ' · радиус ' + document.getElementById('radius').value + ' км · оператор, топливо, ' +
       (MOVE === 'trawl' ? ('перевозка, ' + dir) : 'подача') ;
     document.getElementById('pvPrice').textContent = (price === '0' ? 'цена не указана' : Number(price).toLocaleString('ru-RU') + ' ₽');

@@ -6,7 +6,7 @@
 <title>Иван Петров — самосвал 20 м³, рейтинг 4,9 · Машрут</title>
 <meta name="description" content="Проверенный исполнитель: самосвал 20 м³ с водителем. 127 заказов, рейтинг 4,9, 98% без отмен.">
 <link rel="icon" href="logo-h-armenian.png">
-<link rel="stylesheet" href="styles.css?v=60">
+<link rel="stylesheet" href="styles.css?v=67">
 </head>
 <body>
 
@@ -33,6 +33,7 @@
       <div class="av-lg">И</div>
       <div>
         <h1>Иван Петров</h1>
+        <div id="fastBadge" hidden style="display:inline-flex;align-items:center;gap:6px;background:#eaf7ee;color:#1f7a3d;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;margin-top:10px">● Быстрая подача — может выехать сейчас</div>
         <div class="sub" id="specSub">Самосвал 20 м³ · Москва и область · на площадке с марта 2026</div>
         <div class="rt"><span class="star" style="font-size:16px">★★★★★</span> <b>4,9</b> <span class="muted">· 127 заказов</span></div>
         <div class="badges">
@@ -269,6 +270,11 @@ function extras(n){
   if (btn){
     if (price) btn.textContent = 'Заказать — от ' + price;
     else btn.textContent = 'Заказать — от 9 500 ₽';
+  }
+
+  if (new URLSearchParams(location.search).get('fast') === '1'){
+    var fb = document.getElementById('fastBadge');
+    if (fb) fb.hidden = false;
   }
 
   var box = document.getElementById('specsBox');
