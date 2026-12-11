@@ -1078,3 +1078,9 @@ footer .logo-img{height:50px;margin-top:0}
 @media(max-width:560px){
   .logo{min-width:46px;min-height:46px;display:flex;align-items:center;justify-content:center}
 }
+
+/* обязательные поля формы */
+.step-err{background:#fdecec;color:#b3261e;border-radius:10px;padding:10px 12px;font-size:13.5px;margin:14px 0}
+.photo-list{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.photo-tile{width:74px;height:74px;border-radius:10px;background:#fff3ea;color:#B35400;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}

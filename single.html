@@ -1086,6 +1086,12 @@ footer .logo-img{height:50px;margin-top:0}
   .logo{min-width:46px;min-height:46px;display:flex;align-items:center;justify-content:center}
 }
 
+/* обязательные поля формы */
+.step-err{background:#fdecec;color:#b3261e;border-radius:10px;padding:10px 12px;font-size:13.5px;margin:14px 0}
+.photo-list{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.photo-tile{width:74px;height:74px;border-radius:10px;background:#fff3ea;color:#B35400;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+
 /* SPA-обёртка */
 .ts-page[hidden]{display:none}
 </style>
@@ -1821,6 +1827,7 @@ document.getElementById('msg').addEventListener('keydown', function(e){
 
 
 
+      <div class="step-err" id="err1" hidden></div>
       <button class="btn btn-primary" onclick="go(2)">Дальше</button>
     </div>
 
@@ -2186,6 +2193,7 @@ document.getElementById('msg').addEventListener('keydown', function(e){
         </div>
       </div>
 
+      <div class="step-err" id="err2" hidden></div>
       <button class="btn btn-primary" onclick="go(3)">Дальше</button>
       <a class="back" onclick="go(1)">← Назад</a>
     </div>
@@ -2205,7 +2213,8 @@ document.getElementById('msg').addEventListener('keydown', function(e){
 
       <div class="field">
         <label>Фотографии машины</label>
-        <button type="button" class="drop">
+        <div id="photoList" class="photo-list"></div>
+        <button type="button" class="drop" onclick="addPhoto()" id="photoBtn">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
           <span class="drop-t">Прикрепить фото</span>
           <span class="drop-s">Можно снять на телефон прямо сейчас</span>
@@ -2217,6 +2226,7 @@ document.getElementById('msg').addEventListener('keydown', function(e){
 
       <div class="field">
         <label>Где ваша база</label>
+        <input class="inp2" id="baseAddr" type="text" placeholder="Город, улица" style="margin-top:0;margin-bottom:10px" autocomplete="off">
         <div class="basemap">
           <div class="bm-grid"></div>
           <div class="bm-radius" id="radiusCircle"></div>
@@ -2229,6 +2239,12 @@ document.getElementById('msg').addEventListener('keydown', function(e){
         </div>
 
         <div style="font-size:12px;color:var(--muted);margin-top:6px">Точный адрес клиент не видит — только расстояние до объекта.</div>
+      </div>
+
+      <div class="field">
+        <label for="telSeller">Телефон для связи</label>
+        <input class="inp2" id="telSeller" type="tel" style="margin-top:0" required>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">Клиент увидит его только после того, как выберет вас.</div>
       </div>
 
       <div class="field">
@@ -2248,6 +2264,7 @@ document.getElementById('msg').addEventListener('keydown', function(e){
         <div style="font-size:12px;color:var(--muted);margin-top:6px">Необязательно. Всё, что важно знать клиенту.</div>
       </div>
 
+      <div class="step-err" id="err3" hidden></div>
       <button class="btn btn-primary" onclick="go(4)">Опубликовать</button>
       <a class="back" onclick="go(2)">← Назад</a>
       <div class="legal">Проверим за пару часов. Пока проверяем — карточка видна, но помечена «На проверке».</div>
@@ -2333,43 +2350,6 @@ var SPEC = [
   ['грузовик',    'Грузоподъёмность',    '10 т']
 ];
 
-var TERMS = [
-  // тяжёлая и гусеничная техника — заказывают на дни, не на часы
-  [['экскаватор','сваебой','буров','дробилк'],
-   ['От 1 дня','От 3 дней','От 7 дней','От двух недель','От месяца'], 'Цена за сутки, ₽'],
-  // дорожная техника: едет сама, но медленно — берут на смену
-  [['каток','грейдер','асфальтоукладчик','фронтальн'],
-   ['От 3 часов','От 4 часов','От 8 часов'], 'Цена за час или смену, ₽'],
-  // бетононасос считают в часах, но берут сменой
-  [['бетононасос'],
-   ['От 3 часов','От 4 часов','От 8 часов'], 'Цена за час или смену, ₽'],
-  // машины с экипажем, работающие рейсами
-  [['самосвал','бункеровоз','ассенизатор','трал','низкорамник','фура','грузовик','бетономиксер','эвакуатор','подметальн','поливомоечн','негабарит','такелаж','рефрижератор'],
-   ['Рейс','Смена','Сутки'], 'Цена за рейс или смену, ₽'],
-  // небольшая техника и оборудование
-  // силовое оборудование — берут на объект надолго
-  [['генератор','световая','сварочн','мотопомпа','заправка'],
-   ['От месяца','От недели','От 1 дня'], 'Цена за месяц, ₽'],
-  [['погрузчик','вышк','компрессор','ремонт','колодц','скважин','спил','мульчер','асфальтоукладчик'],
-   ['От 1 часа','От 3 часов','От 7 часов','От 8 часов'], 'Цена за час, ₽'],
-  // бытовки, леса, контейнеры — берут на срок
-  [['бытовк','контейнер','биотуалет','леса','опалубк'],
-   ['От месяца','От недели','От суток'], 'Цена за месяц, ₽'],
-  // всё остальное
-  [[], ['Смена','Сутки'], 'Цена за смену, ₽']
-];
-
-function termsFor(t){
-  t = (t || '').toLowerCase();
-  for (var i = 0; i < TERMS.length; i++){
-    var keys = TERMS[i][0];
-    for (var k = 0; k < keys.length; k++){
-      if (t.indexOf(keys[k]) > -1) return TERMS[i];
-    }
-  }
-  return TERMS[TERMS.length - 1];
-}
-
 var MIN_RULES = [
   // погрузчик проверяем первым: «экскаватор-погрузчик» тоже содержит «экскаватор»
   [['погрузчик'], ['От 1 часа','От 3 часов','Смена','От 3 дней','От 7 дней','Более'], 'Смена'],
@@ -2404,7 +2384,6 @@ function minRule(t){
 
 function updateTerms(){
   var t = (TYPE || typeInput.value || '');
-  var r = termsFor(t);
   document.getElementById('priceLabel').textContent = 'Цена, ₽';
   var rule = minRule(t);
   var opts = rule ? rule[1] : null;
@@ -3082,7 +3061,65 @@ function geoLocate(){
   document.getElementById('radiusLabel').textContent = 'база определена · радиус ' + document.getElementById('radius').value + ' км';
 }
 
+var PHOTOS = 0;
+
+function addPhoto(){
+  PHOTOS++;
+  var list = document.getElementById('photoList');
+  if (list){
+    var t = document.createElement('div');
+    t.className = 'photo-tile';
+    t.textContent = 'фото ' + PHOTOS;
+    list.appendChild(t);
+  }
+  var btn = document.getElementById('photoBtn');
+  if (btn && PHOTOS >= 1){
+    btn.querySelector('.drop-t').textContent = 'Добавить ещё фото';
+  }
+}
+
+function showErr(id, msg){
+  var e = document.getElementById(id);
+  if (!e) return false;
+  e.textContent = msg;
+  e.hidden = false;
+  e.scrollIntoView({behavior:'smooth', block:'center'});
+  return false;
+}
+
+function check1(){
+  var t = (typeInput.value || '').trim();
+  if (!t) return showErr('err1', 'Укажите, что за техника или оборудование.');
+  if (!TYPE_MAP[t] && t !== 'Автопарк') return showErr('err1', 'Выберите вид из списка — свободный текст не подойдёт.');
+  document.getElementById('err1').hidden = true;
+  return true;
+}
+
+function check2(){
+  var spec = (document.getElementById('spec').value || '').trim();
+  var contSize = CONT_SIZE;
+  var price = (document.getElementById('price').value || '').trim();
+  if (isCont(typeInput.value) && !contSize) return showErr('err2', 'Выберите размер контейнера.');
+  if (!isCont(typeInput.value) && !spec) return showErr('err2', 'Заполните характеристику — объём, высоту или тоннаж.');
+  if (!price || Number(price) <= 0) return showErr('err2', 'Укажите цену.');
+  document.getElementById('err2').hidden = true;
+  return true;
+}
+
+function check3(){
+  var addr = (document.getElementById('baseAddr').value || '').trim();
+  var tel = (document.getElementById('telSeller').value || '').replace(/\D/g, '');
+  if (!PHOTOS) return showErr('err3', 'Добавьте хотя бы одно фото — без него карточку не покажем.');
+  if (!addr) return showErr('err3', 'Укажите, где ваша база: город и улицу.');
+  if (tel.length < 11) return showErr('err3', 'Укажите телефон полностью — по нему свяжутся.');
+  document.getElementById('err3').hidden = true;
+  return true;
+}
+
 function go(n){
+  if (n === 2 && !check1()) return;
+  if (n === 3 && !check2()) return;
+  if (n === 4 && !check3()) return;
   STEP = n;
   ['s1','s2','s3','s4'].forEach(function(id){
     document.getElementById(id).hidden = (id !== 's'+n);
@@ -4517,6 +4554,135 @@ function pickRole(r){
     if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
     var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
     if (!hits.length){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
     box.innerHTML = hits.map(function(d){
       var t = d.t, i = t.toLowerCase().indexOf(q);
       var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
