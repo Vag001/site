@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Добавить машину — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=80">
+<link rel="stylesheet" href="styles.css?v=81">
 </head>
 <body>
 
@@ -431,6 +431,14 @@
       <div class="lbl" style="margin-bottom:8px">Шаг 3 из 3</div>
       <h1>Фото</h1>
       <p class="sub">Одно-два фото — и карточка готова. Клиент выбирает глазами.</p>
+
+      <div class="field">
+        <label>Срок объявления</label>
+        <div class="adv-note">
+          <b>Месяц с автопродлением.</b> Объявление видно в каталоге и продлевается само.
+          Снять можно в любой момент в кабинете.
+        </div>
+      </div>
 
       <div class="field">
         <label class="consent" style="margin:0;align-items:flex-start">
@@ -1423,8 +1431,8 @@ function go(n){
     var dl = dumpList();
     var dumpStr = dl.length ? ('разгрузка ' + dl.join(' и ')) : '';
     document.getElementById('pvTitle').textContent = [t, dealStr, und, spec, pumpStr, craneStr, trailStr, bodyStr, liftStr, hopStr, manipStr, workStr, miniStr, contStr, drillStr, wellStr, fellStr, toiletStr, genStr, compStr, hddStr, diaStr, fuelStr, evacStr, dumpStr, attStr, comp, model].filter(Boolean).join(' · ');
-    document.getElementById('pvMeta').textContent = minVal + ' · радиус ' + document.getElementById('radius').value + ' км · оператор, топливо, ' +
-      (MOVE === 'trawl' ? ('перевозка, ' + dir) : 'подача') ;
+    var advStr = 'объявление на месяц, автопродление';
+    document.getElementById('pvMeta').textContent = minVal + ' · радиус ' + document.getElementById('radius').value + ' км · ' + advStr;
     document.getElementById('pvPrice').textContent = (price === '0' ? 'цена не указана' : Number(price).toLocaleString('ru-RU') + ' ₽');
     var cmt = document.getElementById('cmt').value.trim();
     var pvNote = document.getElementById('pvNote');
@@ -1433,6 +1441,7 @@ function go(n){
   window.scrollTo(0,0);
 }
 </script>
+<script src="phone.js?v=2"></script>
 <script src="auth.js?v=2"></script>
 <script src="location.js?v=3"></script>
 </body>

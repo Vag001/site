@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Оставить заявку — Машрут</title>
 <meta name="description" content="Оставьте заявку на технику, если свободной не нашлось. Укажите дату и адрес — подберём машину и позвоним.">
-<link rel="stylesheet" href="styles.css?v=80">
+<link rel="stylesheet" href="styles.css?v=81">
 </head>
 <body>
 
@@ -50,7 +50,7 @@
       </div>
 
       <div class="field">
-        <label for="date">Когда нужно</label>
+        <label for="date">Когда нужно <span style="color:#b3261e">*</span></label>
         <div class="row2">
           <div>
             <input class="inp2" id="date" type="date" style="margin-top:0">
@@ -218,6 +218,11 @@ function send(){
   }
 
   if (!what) return fail('Укажите вид техники — что нужно на объект.', 'what');
+
+  var dateVal = document.getElementById('date').value;
+  if (LIFE !== 'long' && !dateVal){
+    return fail('Укажите дату — исполнители смотрят, свободна ли техника в этот день.', 'date');
+  }
 
   var digits = (tel || '').replace(/\D/g, '');
   if (digits.length < 11) return fail('Укажите телефон полностью — по нему исполнитель свяжется с вами.', 'tel');
