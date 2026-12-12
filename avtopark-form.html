@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Добавить автопарк — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=81">
+<link rel="stylesheet" href="styles.css?v=83">
 </head>
 <body>
 
@@ -24,12 +24,15 @@
     <div id="s1">
       <div class="lbl" style="margin-bottom:8px">Шаг 1 из 3</div>
       <h1>Что за комплект</h1>
-      <p class="sub">Одна фирма — несколько машин под задачу. Клиент берёт весь комплект, а не по одной.</p>
+      <p class="sub">Одна фирма — несколько машин под задачу. Клиент берёт их одним заказом, а не ищет по одной.</p>
 
       <div class="field">
         <label for="pkTask">Для какой задачи</label>
-        <input class="inp2" id="pkTask" type="text" style="margin-top:0" autocomplete="off">
-        <div style="font-size:12px;color:var(--muted);margin-top:6px">Это же станет названием услуги автопарка.</div>
+        <div class="type-wrap">
+          <input class="inp2" id="pkTask" type="text" style="margin-top:0" autocomplete="off" placeholder="Вывоз грунта, асфальтирование, демонтаж…">
+          <div class="suggest" id="pkSugg" style="display:none"></div>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">Пишите так, как сказал бы клиент. Это же станет названием услуги.</div>
       </div>
 
       <button class="btn btn-primary" onclick="go(2)">Дальше</button>
@@ -37,31 +40,45 @@
 
     <div id="s2" hidden>
       <div class="lbl" style="margin-bottom:8px">Шаг 2 из 3</div>
-      <h1>Состав и цена</h1>
-      <p class="sub">Сколько каких машин входит в комплект. Клиент видит состав сразу.</p>
+      <h1>Какие машины и сколько стоит</h1>
+      <p class="sub">Перечислите машины, которые даёте вместе. Клиент возьмёт их одним заказом, а не будет искать по одной.</p>
 
       <div class="field">
-        <label>Состав комплекта</label>
+        <label>Машины в наборе</label>
         <div id="compRows" style="margin-top:10px"></div>
-        <div id="compEmpty" style="font-size:12.5px;color:var(--muted);margin-top:6px">Пока пусто — нажмите «Добавить машину».</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">Сколько машин и их характеристика: объём для самосвала, высота для вышки, тонны для крана.</div>
+        <div id="compEmpty" style="font-size:12.5px;color:var(--muted);margin-top:6px">Нужно минимум две машины — нажмите «Добавить машину».</div>
         <button type="button" class="btn btn-ghost" style="margin-top:8px" onclick="addRow()">+ Добавить машину</button>
       </div>
 
       <div class="field">
-        <label for="pkPrice">Цена за комплект</label>
-        <input class="inp2" id="pkPrice" type="number" style="margin-top:0">
+        <label for="pkTerm">Считаем за</label>
+        <select class="inp2" id="pkTerm" style="margin-top:0">
+          <option>Смена</option>
+          <option>Сутки</option>
+          <option>Неделя</option>
+          <option>Месяц</option>
+        </select>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">За какой срок берёте деньги. Цена ниже — за этот срок.</div>
       </div>
 
       <div class="field">
-        <label for="pkTerm">Минимальный срок</label>
-        <select class="inp2" id="pkTerm" style="margin-top:0">
-          <option>Смена</option>
-          <option>Несколько смен</option>
-          <option>Сутки</option>
-          <option>От 3 дней</option>
-        </select>
+        <label>Цена</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px" id="priceChips">
+          <button type="button" class="chip on" data-p2="fixed" onclick="setPriceMode('fixed')">Указать за смену</button>
+          <button type="button" class="chip" data-p2="ask" onclick="setPriceMode('ask')">Цена по запросу</button>
+        </div>
+
+        <div id="priceBox" style="margin-top:12px">
+          <input class="inp2" id="pkPrice" type="number" style="margin-top:0" placeholder="₽ за смену">
+        </div>
+
+        <div style="font-size:12px;color:var(--muted);margin-top:8px" id="priceHint">
+          Сколько стоит весь набор за смену — все машины вместе.
+        </div>
       </div>
 
+      <div class="step-err" id="pkErr2" hidden></div>
       <button class="btn btn-primary" onclick="go(3)">Дальше</button>
       <a class="back" onclick="go(1)">← Назад</a>
     </div>
@@ -124,9 +141,88 @@
 </main>
 
 <script>
+(function(){
+  var POOL = ['Вывоз грунта','Вывоз мусора','Асфальтирование двора','Демонтаж с вывозом',
+    'Земляные работы','Планировка участка','Разработка траншеи','Разработка котлована','Погрузка и разгрузка',
+    'Уборка территории','Монтаж конструкций','Подъём и монтаж','Перевозка техники',
+    'Доставка сыпучих','Ямочный ремонт'];
+
+  var inp = document.getElementById('pkTask');
+  var box = document.getElementById('pkSugg');
+  if (!inp || !box) return;
+
+  function norm(x){ return (x || '').toLowerCase().replace(/ё/g, 'е'); }
+
+  function render(){
+    var q = norm(inp.value).trim();
+    if (!q){ box.style.display = 'none'; return; }
+    var hits = POOL.filter(function(x){ return norm(x).indexOf(q) > -1; }).slice(0, 7);
+    if (!hits.length){
+      box.innerHTML = '<div class="sg-empty">Такой задачи нет в списке — пишите своими словами</div>';
+      box.style.display = 'block';
+      return;
+    }
+    box.innerHTML = hits.map(function(x){
+      return '<button type="button" class="sg-item" data-v="' + x + '">' + x + '</button>';
+    }).join('');
+    box.style.display = 'block';
+  }
+
+  inp.addEventListener('input', render);
+  inp.addEventListener('focus', render);
+  box.addEventListener('click', function(e){
+    var b = e.target.closest('[data-v]');
+    if (b){ inp.value = b.getAttribute('data-v'); box.style.display = 'none'; }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.style.display = 'none';
+  });
+})();
+</script>
+<script>
 var STEP = 1;
 
+var PRICE_MODE = 'fixed';
+
+function setPriceMode(v){
+  PRICE_MODE = v;
+  document.querySelectorAll('#priceChips .chip').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-p2') === v);
+  });
+  var box = document.getElementById('priceBox');
+  if (box) box.hidden = (v === 'ask');
+  var hint = document.getElementById('priceHint');
+  if (hint) hint.textContent = (v === 'ask')
+    ? 'Клиент пришлёт задачу, вы ответите ценой. Так бывает, когда объём заранее неизвестен.'
+    : 'Сколько стоит весь набор за смену — все машины вместе.';
+}
+
+function fleetCount(){
+  var total = 0;
+  document.querySelectorAll('.comp-row').forEach(function(r){
+    var q = parseInt(r.querySelector('.comp-qty').value, 10) || 0;
+    total += q;
+  });
+  return total;
+}
+
+function checkFleet2(){
+  var n = fleetCount();
+  var e = document.getElementById('pkErr2');
+  if (n < 2){
+    if (e){
+      e.textContent = 'В наборе должно быть минимум две машины — например, экскаватор и самосвал.';
+      e.hidden = false;
+      e.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+    return false;
+  }
+  if (e) e.hidden = true;
+  return true;
+}
+
 function go(n){
+  if (n === 3 && !checkFleet2()) return;
   STEP = n;
   ['s1','s2','s3','s4'].forEach(function(id){
     document.getElementById(id).hidden = (id !== 's' + n);
@@ -144,15 +240,46 @@ function rowHtml(){
   var opts = TYPES.map(function(t){ return '<option>' + t + '</option>'; }).join('');
   return '<div class="comp-row">' +
     '<select class="inp2 comp-type">' + opts + '</select>' +
-    '<input class="inp2 comp-qty" type="number" min="1" value="1">' +
+    '<input class="inp2 comp-qty" type="number" min="1" value="1" title="сколько машин">' +
+    '<input class="inp2 comp-spec" type="text" placeholder="объём">' +
     '<button type="button" class="icon-btn" onclick="this.parentNode.remove()">×</button>' +
   '</div>';
 }
 
 function addRow(){
-  document.getElementById('compRows').insertAdjacentHTML('beforeend', rowHtml());
+  var box2 = document.getElementById('compRows');
+  box2.insertAdjacentHTML('beforeend', rowHtml());
+  var rows = box2.querySelectorAll('.comp-row');
+  bindRow(rows[rows.length - 1]);
   var e = document.getElementById('compEmpty');
   if (e) e.hidden = true;
+}
+
+var SPEC_HINT = {
+  'Самосвал':'20 м³','Бетономиксер':'8 м³','Бункеровоз':'20 м³','Ассенизатор':'4 м³',
+  'Экскаватор':'1 м³','Экскаватор-погрузчик':'1 м³','Фронтальный погрузчик':'2,5 м³',
+  'Мини-погрузчик':'0,5 м³','Сваебой':'12 м','Вибропогружатель':'60 т',
+  'Буровая установка':'30 м','Горизонтальное бурение (ГНБ)':'40 м','Мульчер':'2 м',
+  'Каток':'2,5 м','Асфальтоукладчик':'4 м','Грейдер':'3,7 м','Бетононасос':'40 м',
+  'Автовышка':'22 м','Автокран':'25 т','Автоманипулятор':'10 т',
+  'Грузовик':'10 т','Фура':'20 т','Рефрижератор':'20 т','Негабарит':'40 т',
+  'Такелаж':'20 т','Трал':'60 т','Низкорамник':'30 т',
+  'Подметально-уборочная':'2 м','Поливомоечная':'6 м³','Эвакуатор':'5 т',
+  'Дизель-генератор':'30 кВт','Световая башня':'4 кВт','Компрессор':'10 бар',
+  'Сварочный агрегат':'300 А','Мотопомпа':'500 л/мин','Заправка топливом':'5000 л'
+};
+
+function specHintFor(type){
+  return SPEC_HINT[type] || 'характеристика';
+}
+
+function bindRow(row){
+  var sel = row.querySelector('.comp-type');
+  var spec = row.querySelector('.comp-spec');
+  if (!sel || !spec) return;
+  function upd(){ spec.placeholder = specHintFor(sel.value); }
+  sel.addEventListener('change', upd);
+  upd();
 }
 
 function compText(){
@@ -160,7 +287,9 @@ function compText(){
   document.querySelectorAll('.comp-row').forEach(function(r){
     var t = r.querySelector('.comp-type').value;
     var q = r.querySelector('.comp-qty').value || 1;
-    out.push(q + ' ' + t.toLowerCase());
+    var specEl = r.querySelector('.comp-spec');
+    var s = specEl ? specEl.value.trim() : '';
+    out.push(q + ' ' + t.toLowerCase() + (s ? ' (' + s + ')' : ''));
   });
   return out.join(' + ');
 }
@@ -171,8 +300,8 @@ function preview(){
   var term = document.getElementById('pkTerm').value;
   document.getElementById('pvH').textContent = name;
   document.getElementById('pvComp').textContent = compText() || 'состав не указан';
-  document.getElementById('pvDesc').textContent = 'Работаем: ' + term.toLowerCase() + '. Техника едет вместе, простой не оплачивается.';
-  document.getElementById('pvPrice').textContent = price ? Number(price).toLocaleString('ru-RU') + ' ₽' : 'цена по запросу';
+  document.getElementById('pvDesc').textContent = 'Цена за ' + term.toLowerCase() + '. Техника едет одной колонной.';
+  document.getElementById('pvPrice').textContent = (PRICE_MODE === 'ask' || !price) ? 'цена по запросу' : Number(price).toLocaleString('ru-RU') + ' ₽ / ' + term.toLowerCase();
 }
 
 </script>
