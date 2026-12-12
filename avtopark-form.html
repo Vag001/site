@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Добавить автопарк — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=83">
+<link rel="stylesheet" href="styles.css?v=86">
 </head>
 <body>
 
@@ -33,6 +33,11 @@
           <div class="suggest" id="pkSugg" style="display:none"></div>
         </div>
         <div style="font-size:12px;color:var(--muted);margin-top:6px">Пишите так, как сказал бы клиент. Это же станет названием услуги.</div>
+
+        <label style="display:block;margin-top:18px;font-size:13px;font-weight:650;color:var(--muted)">Виды работ</label>
+        <div style="font-size:12px;color:var(--muted);margin:4px 0 8px">Можно добавить несколько — клиент найдёт набор по любой работе.</div>
+        <div id="workRows"></div>
+        <button type="button" class="btn btn-ghost" style="margin-top:8px" onclick="addWorkRow()">+ Добавить вид работ</button>
       </div>
 
       <button class="btn btn-primary" onclick="go(2)">Дальше</button>
@@ -108,17 +113,28 @@
       </div>
 
       <div class="field">
-        <label>Как получает клиент</label>
-        <div style="margin-top:8px">
-          <label class="consent" style="margin:0 0 8px">
-            <input type="checkbox" class="pk-get" value="доставка" checked><span>Доставка техники</span>
-          </label>
-          <label class="consent" style="margin:0">
-            <input type="checkbox" class="pk-get" value="самовывоз"><span>Самовывоз</span>
-          </label>
-        </div>
+        <label for="pkAddr">Адрес базы</label>
+        <input class="inp2" id="pkAddr" type="text" style="margin-top:0" autocomplete="off" placeholder="Город, улица">
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">Отсюда считается радиус выезда.</div>
       </div>
 
+      <div class="field">
+        <label for="pkTel">Телефон для связи</label>
+        <input class="inp2" id="pkTel" type="tel" style="margin-top:0">
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">Клиент увидит его только после того, как выберет вас.</div>
+      </div>
+
+      <div class="field">
+        <label>Фото</label>
+        <button type="button" class="attach-btn" onclick="addMedia('Фото')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
+          <span>Прикрепить</span>
+        </button>
+        <div class="attach-hint">Подойдёт фото техники или ваш логотип</div>
+        <div class="media-list" id="mediaList"></div>
+      </div>
+
+      <div class="step-err" id="pkErr4" hidden></div>
       <button class="btn btn-primary" onclick="go(4)">Опубликовать</button>
       <a class="back" onclick="go(2)">← Назад</a>
     </div>
@@ -141,6 +157,89 @@
 </main>
 
 <script>
+var WORKS_POOL = ['Вывоз грунта','Вывоз мусора','Разработка котлована','Разработка траншеи',
+  'Планировка участка','Асфальтирование','Демонтаж','Погрузка и разгрузка','Доставка сыпучих',
+  'Перевозка техники','Уборка территории','Бетонные работы','Благоустройство','Земляные работы'];
+
+function workRowHtml(){
+  return '<div class="work-row">' +
+    '<div class="type-wrap" style="flex:1">' +
+      '<input class="inp2 work-input" type="text" placeholder="Вывоз грунта" autocomplete="off">' +
+      '<div class="suggest work-sugg" style="display:none"></div>' +
+    '</div>' +
+    '<button type="button" class="icon-btn" onclick="removeWorkRow(this)">×</button>' +
+  '</div>';
+}
+
+function bindWorkSuggest(row){
+  var inp = row.querySelector('.work-input');
+  var box = row.querySelector('.work-sugg');
+  if (!inp || !box) return;
+
+  function norm(x){ return (x || '').toLowerCase().replace(/ё/g, 'е'); }
+
+  function render(){
+    var q = norm(inp.value).trim();
+    if (!q){ box.style.display = 'none'; return; }
+    var used = worksList().map(norm);
+    var hits = WORKS_POOL.filter(function(x){
+      return norm(x).indexOf(q) > -1 && used.indexOf(norm(x)) === -1;
+    }).slice(0, 6);
+
+    if (!hits.length){
+      box.innerHTML = '<div class="sg-empty">Такой работы нет в списке — пишите своими словами</div>';
+    } else {
+      box.innerHTML = hits.map(function(x){
+        return '<button type="button" class="sg-item" data-v="' + x + '">' + x + '</button>';
+      }).join('');
+    }
+    box.style.display = 'block';
+  }
+
+  inp.addEventListener('input', render);
+  inp.addEventListener('focus', render);
+  box.addEventListener('click', function(e){
+    var b = e.target.closest('[data-v]');
+    if (b){ inp.value = b.getAttribute('data-v'); box.style.display = 'none'; syncTitle(); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.style.display = 'none';
+  });
+}
+
+function addWorkRow(){
+  var box = document.getElementById('workRows');
+  box.insertAdjacentHTML('beforeend', workRowHtml());
+  var rows = box.querySelectorAll('.work-row');
+  var row = rows[rows.length - 1];
+  row.querySelector('.work-input').addEventListener('input', syncTitle);
+  bindWorkSuggest(row);
+  row.querySelector('.work-input').focus();
+  syncTitle();
+}
+
+function removeWorkRow(btn){
+  btn.parentNode.remove();
+  syncTitle();
+}
+
+function worksList(){
+  var out = [];
+  document.querySelectorAll('.work-input').forEach(function(i){
+    var v = i.value.trim();
+    if (v) out.push(v);
+  });
+  return out;
+}
+
+function syncTitle(){
+  var t = document.getElementById('pkTask');
+  if (!t || t.dataset.touched) return;
+  t.value = worksList().join(', ');
+}
+
+addWorkRow();
+
 (function(){
   var POOL = ['Вывоз грунта','Вывоз мусора','Асфальтирование двора','Демонтаж с вывозом',
     'Земляные работы','Планировка участка','Разработка траншеи','Разработка котлована','Погрузка и разгрузка',
@@ -168,7 +267,7 @@
     box.style.display = 'block';
   }
 
-  inp.addEventListener('input', render);
+  inp.addEventListener('input', function(){ inp.dataset.touched = '1'; render(); });
   inp.addEventListener('focus', render);
   box.addEventListener('click', function(e){
     var b = e.target.closest('[data-v]');
@@ -181,6 +280,36 @@
 </script>
 <script>
 var STEP = 1;
+
+var MEDIA = [];
+
+function addMedia(kind){
+  MEDIA.push(kind);
+  var box = document.getElementById('mediaList');
+  if (!box) return;
+  box.innerHTML = MEDIA.map(function(m, i){
+    return '<span class="media-chip">' + m + ' ' + (i + 1) + '</span>';
+  }).join('');
+}
+
+function checkFleet4(){
+  var addr = (document.getElementById('pkAddr').value || '').trim();
+  var tel = (document.getElementById('pkTel').value || '').replace(/\D/g, '');
+  var price = (document.getElementById('pkPrice').value || '').trim();
+  var e = document.getElementById('pkErr4');
+
+  function fail(msg){
+    if (e){ e.textContent = msg; e.hidden = false; e.scrollIntoView({behavior:'smooth', block:'center'}); }
+    return false;
+  }
+
+  if (PRICE_MODE === 'fixed' && (!price || Number(price) <= 0)) return fail('Укажите цену за смену или выберите «Цена по запросу».');
+  if (!addr) return fail('Укажите адрес базы — от него считается радиус выезда.');
+  if (tel.length < 11) return fail('Укажите телефон полностью — по нему свяжутся клиенты.');
+  if (!MEDIA.length) return fail('Прикрепите логотип или фото техники — так набор заметнее.');
+  if (e) e.hidden = true;
+  return true;
+}
 
 var PRICE_MODE = 'fixed';
 
@@ -223,6 +352,7 @@ function checkFleet2(){
 
 function go(n){
   if (n === 3 && !checkFleet2()) return;
+  if (n === 4 && !checkFleet4()) return;
   STEP = n;
   ['s1','s2','s3','s4'].forEach(function(id){
     document.getElementById(id).hidden = (id !== 's' + n);
