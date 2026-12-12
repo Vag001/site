@@ -282,6 +282,90 @@ MAP = '''      <div class="ymap-wrap">
         <div class="map-hint">Точное место машины — после подтверждения заказа</div>
       </div>'''
 
+# ---------------------------------------------------------------- страница комплекта автопарка
+packs_json = json.dumps([
+    {"n": p[0], "c": p[1], "d": p[2], "p": p[3],
+     "city": "Химки", "radius": "до 40 км", "term": "смена",
+     "rating": "4,8", "orders": 64,
+     "tel": "+7 (495) 120-45-67", "mail": "zakaz@avtopark.ru",
+     "works": ["Вывоз грунта", "Разработка котлована", "Планировка участка"]}
+    for p in PACKAGES], ensure_ascii=False)
+
+pack_page = """<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Комплект техники — Машрут</title>
+<link rel="stylesheet" href="styles.css?v=93">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="logo"><img src="logo-full.png" alt="Машрут" class="logo-img"></div>
+    <div class="spacer"></div>
+    <a class="btn btn-ghost" href="usluga-avtopark.html">Все автопарки</a>
+    <a class="btn btn-primary order-btn" href="zapros.html">Заказать</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" style="padding-top:26px;max-width:760px">
+    <div id="packHead"></div>
+    <div id="packBody"></div>
+  </div>
+</main>
+
+<script>
+var PACKS = __PACKS__;
+var idx = 0;
+try {
+  var q = new URLSearchParams(location.search).get('p');
+  if (q !== null){ idx = Math.max(0, Math.min(PACKS.length - 1, Number(q) || 0)); }
+} catch(e){}
+
+var pk = PACKS[idx];
+
+document.title = pk.n + ' — Машрут';
+
+document.getElementById('packHead').innerHTML =
+  '<div class="lbl">Автопарк · ' + pk.city + ' · выезд ' + pk.radius + '</div>' +
+  '<h1 style="font-size:26px;margin-top:8px">' + pk.n + '</h1>' +
+  '<div class="meta" style="margin-top:6px">★ ' + pk.rating + ' · ' + pk.orders + ' заказов · цена за ' + pk.term + ' — ' + pk.p + '</div>';
+
+document.getElementById('packBody').innerHTML =
+  '<div class="pk-block"><h2>Что входит</h2><div class="pk-comp">' + pk.c + '</div></div>' +
+  '<div class="pk-block"><h2>Что делаем</h2><div class="pv-works">' +
+    pk.works.map(function(w){ return '<span class="pv-work">' + w + '</span>'; }).join('') +
+  '</div></div>' +
+  '<div class="pk-block"><h2>Условия</h2>' +
+    '<div class="specs">' +
+      '<div class="sp"><span>Цена</span><b>' + pk.p + ' за ' + pk.term + '</b></div>' +
+      '<div class="sp"><span>Минимальный заказ</span><b>' + pk.term + '</b></div>' +
+      '<div class="sp"><span>База</span><b>' + pk.city + '</b></div>' +
+      '<div class="sp"><span>Радиус выезда</span><b>' + pk.radius + '</b></div>' +
+    '</div>' +
+  '</div>' +
+  '<div class="pk-block"><h2>Контакты</h2>' +
+    '<div class="pk-tel">' +
+      '<a href="tel:+74951204567" class="pk-tel-link">' + pk.tel + '</a>' +
+      '<div class="pk-mail">' + pk.mail + '</div>' +
+      '<div class="pk-note">Диспетчер на связи с 8:00 до 20:00.</div>' +
+    '</div>' +
+    '<div class="pk-acts">' +
+      '<a class="btn btn-primary" href="chat.html?pack=' + idx + '&name=' + encodeURIComponent(pk.n) + '&comp=' + encodeURIComponent(pk.c) + '">Заказать этот автопарк</a>' +
+      '<a class="btn btn-ghost" href="chat.html">Написать в чат</a>' +
+    '</div>' +
+  '</div>';
+</script>
+<script src="phone.js?v=3"></script>
+<script src="location.js?v=3"></script>
+</body>
+</html>
+"""
+pack_page = pack_page.replace('__PACKS__', packs_json)
+open('avtopark-komplekt.html', 'w', encoding='utf-8').write(pack_page)
+
 # ---------------------------------------------------------------- поиск оборудования
 eq_items = [i for i in items if 'oborudovanie' in i['svc']]
 def _dist(m):
@@ -300,7 +384,7 @@ eq_page = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Оборудование — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=86">
+<link rel="stylesheet" href="styles.css?v=93">
 </head>
 <body>
 <header>
@@ -401,7 +485,7 @@ res.addEventListener('click', function(e){
 
 render();
 </script>
-<script src="phone.js?v=2"></script>
+<script src="phone.js?v=3"></script>
 <script src="location.js?v=3"></script>
 <script src="auth.js?v=2"></script>
 </body>
@@ -424,7 +508,7 @@ srochno_page = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Нужно сейчас — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=86">
+<link rel="stylesheet" href="styles.css?v=93">
 </head>
 <body>
 <header>
@@ -667,7 +751,7 @@ function startClock(){
   }, 1000);
 }
 </script>
-<script src="phone.js?v=2"></script>
+<script src="phone.js?v=3"></script>
 <script src="location.js?v=3"></script>
 </body>
 </html>
@@ -684,7 +768,7 @@ HEAD = '''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} — свободные машины и цены | Машрут</title>
 <meta name="description" content="{desc} Свободные машины с оператором по России, цены и даты.">
-<link rel="stylesheet" href="styles.css?v=86">
+<link rel="stylesheet" href="styles.css?v=93">
 </head>
 <body>
 
@@ -721,7 +805,7 @@ FOOT = '''
   </div>
 </footer>
 </body>
-<script src="phone.js?v=2"></script>
+<script src="phone.js?v=3"></script>
 <script src="location.js?v=3"></script>
 </html>
 '''
@@ -740,12 +824,12 @@ for sid, title, desc, ic, frm in SERVICES:
         city_switch = ""
     if sid == 'avtopark':
         cards = "\n".join(
-            f'''<article class="card pack">
+            f'''<article class="card pack" onclick="location.href='avtopark-komplekt.html?p={i}'" style="cursor:pointer">
           <div class="pack-h">{p[0]}</div>
           <div class="pack-comp">{p[1]}</div>
           <p class="pack-desc">{p[2]}</p>
-          <div class="pack-foot"><span class="pack-price">{p[3]}</span><a class="btn btn-primary" href="zapros.html">Оставить заявку</a></div>
-        </article>''' for p in PACKAGES)
+          <div class="pack-foot"><span class="pack-price">{p[3]}</span><a class="btn btn-primary" href="chat.html?pack={i}&name={quote(p[0])}&comp={quote(p[1])}" onclick="event.stopPropagation()">Заказать автопарк</a></div>
+        </article>''' for i, p in enumerate(PACKAGES))
         rows = "\n".join(
             f'          <tr><td>{p[0]}</td><td class="spec-cell">{p[1]}</td><td class="num">{p[3]}</td><td>смена</td></tr>'
             for p in PACKAGES)

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Добавить машину — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=86">
+<link rel="stylesheet" href="styles.css?v=93">
 </head>
 <body>
 
@@ -67,7 +67,7 @@
 
       <div class="field" id="specField">
         <label for="spec" id="specLabel">Главный параметр</label>
-        <input class="inp2" id="spec" style="margin-top:0">
+        <input class="inp2" id="spec" style="margin-top:0" autocomplete="off">
         <div style="font-size:12px;color:var(--muted);margin-top:6px" id="specHint">Подстроится под технику — ковш, кузов, высота или тонны.</div>
       </div>
 
@@ -258,6 +258,27 @@
         <div class="row2" style="margin-top:8px">
           <div><input class="inp2" id="hddFrom" type="text" inputmode="numeric" placeholder="от" style="margin-top:0" oninput="setDia()"></div>
           <div><input class="inp2" id="hddTo" type="text" inputmode="numeric" placeholder="до" style="margin-top:0" oninput="setDia()"></div>
+        </div>
+      </div>
+
+      <div class="field" id="lightBox" hidden>
+        <label>Высота мачты</label>
+        <input class="inp2" id="mastHeight" type="text" style="margin-top:0" autocomplete="off" oninput="setMast(this.value)">
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">На какую высоту поднимается освещение. От этого зависит, какую площадь осветит.</div>
+      </div>
+
+      <div class="field" id="weldBox" hidden>
+        <label>Какой ток</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px" id="weldChips">
+          <button type="button" class="chip" data-wl="Постоянный" onclick="setWeld('Постоянный')">Постоянный</button>
+          <button type="button" class="chip" data-wl="Переменный" onclick="setWeld('Переменный')">Переменный</button>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-top:8px">Постоянный ток варит ровнее, переменный проще и дешевле.</div>
+
+        <label style="display:block;margin-top:16px;font-size:13px;font-weight:650;color:var(--muted)">Питание</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px" id="weldPowerChips">
+          <button type="button" class="chip" data-wp="220 В" onclick="setWeldPower('220 В')">220 В</button>
+          <button type="button" class="chip" data-wp="380 В" onclick="setWeldPower('380 В')">380 В</button>
         </div>
       </div>
 
@@ -548,7 +569,7 @@ var SPEC = [
   ['поливомоечн', 'Объём цистерны',      '6 м³'],
   ['эвакуатор',   'Грузоподъёмность',    '5 т'],
   ['световая',    'Мощность',            '4 кВт'],
-  ['сварочн',     'Ток',                 '200 А'],
+  ['сварочн',     'Сила тока, А',        ''],
   ['мотопомпа',   'Производительность',  '500 л/мин'],
   ['заправка',    'Объём',               '1000 л'],
   ['бытовк',      'Размер',              '6 × 2,4 м'],
@@ -837,6 +858,27 @@ function setGen(v){
 
 function setComp(v){ COMP = (v || '').trim(); }
 
+var MAST = '';
+
+function setMast(v){ MAST = (v || '').trim(); }
+
+var WELD = '';
+var WELD_POWER = '';
+
+function setWeld(v){
+  WELD = v;
+  document.querySelectorAll('#weldChips .chip').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-wl') === v);
+  });
+}
+
+function setWeldPower(v){
+  WELD_POWER = v;
+  document.querySelectorAll('#weldPowerChips .chip').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-wp') === v);
+  });
+}
+
 var HDD = '';
 var DIA = '';
 
@@ -1074,9 +1116,25 @@ function show(id, on){
   if (el) el.hidden = !on;
 }
 
+function specPlaceholder(t){
+  t = (t || '').toLowerCase();
+  if (t.indexOf('сварочн') > -1) return 'сколько ампер, например 300';
+  if (t.indexOf('генератор') > -1) return 'мощность, например 30 кВт';
+  if (t.indexOf('компрессор') > -1) return 'производительность, например 5 м³/мин';
+  if (t.indexOf('мотопомпа') > -1) return 'например 500 л/мин';
+  if (t.indexOf('вышк') > -1) return 'высота, например 22 м';
+  if (t.indexOf('кран') > -1) return 'тоннаж, например 25 т';
+  if (t.indexOf('самосвал') > -1) return 'объём кузова, например 20 м³';
+  if (t.indexOf('экскаватор') > -1) return 'объём ковша, например 1 м³';
+  return 'объём, высота или тоннаж';
+}
+
 function updateSpec(){
   var v = (TYPE || (typeInput ? typeInput.value : '') || '');
   var r = specFor(v);
+
+  var specEl = document.getElementById('spec');
+  if (specEl) specEl.placeholder = specPlaceholder(v);
 
   show('compBox', isComp(v));
   show('contBox', isContLike(v));
@@ -1084,6 +1142,8 @@ function updateSpec(){
   show('wellBox', isWell(v));
   show('toiletBox', isToiletOnly(v));
   show('genBox', (v || '').toLowerCase().indexOf('генератор') > -1);
+  show('weldBox', (v || '').toLowerCase().indexOf('сварочн') > -1);
+  show('lightBox', (v || '').toLowerCase().indexOf('световая') > -1);
   show('hddBox', isHdd(v));
   show('fuelBox', isSelfPropelled(v));
   show('compBox2', (v || '').toLowerCase().indexOf('компрессор') > -1);
@@ -1408,6 +1468,13 @@ function go(n){
     var diaStr = (isHdd(t) && DIA) ? DIA : '';
     var fuelStr = isSelfPropelled(t) ? ('подача ' + RUN) : '';
     var compStr = COMP && (t || '').toLowerCase().indexOf('компрессор') > -1 ? (COMP + ' бар') : '';
+    var weldParts = [];
+    if ((t || '').toLowerCase().indexOf('сварочн') > -1){
+      if (WELD) weldParts.push(WELD.toLowerCase() + ' ток');
+      if (WELD_POWER) weldParts.push(WELD_POWER);
+    }
+    var weldStr = weldParts.join(', ');
+    var mastStr = (MAST && (t || '').toLowerCase().indexOf('световая') > -1) ? ('мачта ' + MAST) : '';
     var toiletStr = '';
     if (isToiletOnly(t) && TOILET){
       toiletStr = 'обслуживание ' + TOILET;
@@ -1430,7 +1497,7 @@ function go(n){
     var dealStr = dls.length ? dls.join(' и ') : '';
     var dl = dumpList();
     var dumpStr = dl.length ? ('разгрузка ' + dl.join(' и ')) : '';
-    document.getElementById('pvTitle').textContent = [t, dealStr, und, spec, pumpStr, craneStr, trailStr, bodyStr, liftStr, hopStr, manipStr, workStr, miniStr, contStr, drillStr, wellStr, fellStr, toiletStr, genStr, compStr, hddStr, diaStr, fuelStr, evacStr, dumpStr, attStr, comp, model].filter(Boolean).join(' · ');
+    document.getElementById('pvTitle').textContent = [t, dealStr, und, spec, pumpStr, craneStr, trailStr, bodyStr, liftStr, hopStr, manipStr, workStr, miniStr, contStr, drillStr, wellStr, fellStr, toiletStr, genStr, compStr, weldStr, mastStr, hddStr, diaStr, fuelStr, evacStr, dumpStr, attStr, comp, model].filter(Boolean).join(' · ');
     var advStr = 'объявление на месяц, автопродление';
     document.getElementById('pvMeta').textContent = minVal + ' · радиус ' + document.getElementById('radius').value + ' км · ' + advStr;
     document.getElementById('pvPrice').textContent = (price === '0' ? 'цена не указана' : Number(price).toLocaleString('ru-RU') + ' ₽');
@@ -1441,7 +1508,7 @@ function go(n){
   window.scrollTo(0,0);
 }
 </script>
-<script src="phone.js?v=2"></script>
+<script src="phone.js?v=3"></script>
 <script src="auth.js?v=2"></script>
 <script src="location.js?v=3"></script>
 </body>

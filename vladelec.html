@@ -6,7 +6,7 @@
 <title>Кабинет исполнителя — Машрут</title>
 <meta name="description" content="Кабинет исполнителя: мои машины, свободен или занят, входящие заявки и заработок.">
 <link rel="icon" href="logo-h-armenian.png">
-<link rel="stylesheet" href="styles.css?v=86">
+<link rel="stylesheet" href="styles.css?v=93">
 </head>
 <body>
 
@@ -42,15 +42,32 @@
   <section>
     <div class="wrap">
       <div class="sec-head" style="margin-bottom:22px">
-        <h2>
-        <div class="empty-state" id="emptyMach" hidden>
-          <div class="es-ico">🚜</div>
-          <div class="es-t">Здесь будет отображаться ваша техника</div>
-          <div class="es-s">Добавьте машину — клиенты увидят её в радиусе выезда и смогут оставить заявку.</div>
-          <a class="btn btn-primary" href="dobavit.html">Добавить машину</a>
+        <h2>Мой автопарк</h2>
+        <p>Комплект, который видят клиенты. Заявки на него приходят сюда же, во «Входящие».</p>
+      </div>
+
+      <div class="fleet-card">
+        <div>
+          <div class="fc-h">Вывоз грунта</div>
+          <div class="fc-comp">1 экскаватор (1 м³) + 8 самосвалов (20 м³)</div>
+          <div class="fc-meta">Химки · выезд до 40 км · 145 000 ₽ / смена</div>
         </div>
-Мои машины</h2>
+        <div class="fc-right">
+          <span class="pill">на проверке</span>
+          <a class="btn btn-ghost" href="avtopark-form.html">Изменить</a>
+        </div>
+      </div>
+
+      <div class="sec-head" style="margin:34px 0 22px">
+        <h2>Мои машины</h2>
         <p>Отметьте «занят», когда машина на объекте. По умолчанию она считается свободной — так не нужно каждый день подтверждать норму.</p>
+      </div>
+
+      <div class="empty-state" id="emptyMach" hidden>
+        <div class="es-ico">🚜</div>
+        <div class="es-t">Здесь будет отображаться ваша техника</div>
+        <div class="es-s">Добавьте машину — клиенты увидят её в радиусе выезда и смогут оставить заявку.</div>
+        <a class="btn btn-primary" href="dobavit.html">Добавить машину</a>
       </div>
 
       <div class="own">
@@ -119,6 +136,22 @@
   <section id="req" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head" style="margin-bottom:22px">
+        <h2>Уведомления</h2>
+        <p>Сюда приходят обращения клиентов — в приложении и в мессенджере.</p>
+      </div>
+
+      <div class="notice">
+        <div class="nt-ico">💬</div>
+        <div class="nt-body">
+          <div class="nt-h">Иван Петров хочет заказать ваш автопарк «Вывоз грунта»</div>
+          <div class="nt-meta">2 минуты назад · ул. Маршала Катукова, 24 · на 8 декабря</div>
+        </div>
+        <div class="nt-acts">
+          <a class="btn btn-primary btn-sm" href="chat.html?pack=0&name=%D0%92%D1%8B%D0%B2%D0%BE%D0%B7%20%D0%B3%D1%80%D1%83%D0%BD%D1%82%D0%B0&comp=1%20%D1%8D%D0%BA%D1%81%D0%BA%D0%B0%D0%B2%D0%B0%D1%82%D0%BE%D1%80%20%2B%208%20%D1%81%D0%B0%D0%BC%D0%BE%D1%81%D0%B2%D0%B0%D0%BB%D0%BE%D0%B2">Открыть чат</a>
+        </div>
+      </div>
+
+      <div class="sec-head" style="margin:34px 0 22px">
         <h2>Входящие заявки</h2>
         <p>Первая заявка уходит вам на 30 минут. Не ответили — уходит следующему.</p>
       </div>

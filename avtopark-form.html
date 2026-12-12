@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Добавить автопарк — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=86">
+<link rel="stylesheet" href="styles.css?v=93">
 </head>
 <body>
 
@@ -40,6 +40,7 @@
         <button type="button" class="btn btn-ghost" style="margin-top:8px" onclick="addWorkRow()">+ Добавить вид работ</button>
       </div>
 
+      <div class="step-err" id="pkErr1" hidden></div>
       <button class="btn btn-primary" onclick="go(2)">Дальше</button>
     </div>
 
@@ -125,6 +126,17 @@
       </div>
 
       <div class="field">
+        <label for="pkTel2">Второй телефон <span style="color:var(--muted);font-weight:500">— необязательно</span></label>
+        <input class="inp2" id="pkTel2" type="tel" style="margin-top:0">
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">Например, диспетчер или второй номер для срочных заявок.</div>
+      </div>
+
+      <div class="field">
+        <label for="pkEmail">Электронная почта <span style="color:var(--muted);font-weight:500">— необязательно</span></label>
+        <input class="inp2" id="pkEmail" type="email" style="margin-top:0" autocomplete="off" placeholder="для счёта и документов">
+      </div>
+
+      <div class="field">
         <label>Фото</label>
         <button type="button" class="attach-btn" onclick="addMedia('Фото')">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
@@ -141,16 +153,20 @@
 
     <div id="s4" hidden>
       <h1>Автопарк опубликован</h1>
-      <p class="sub">Так его увидят клиенты.</p>
+      <p class="sub">Так карточку увидят клиенты. Заявки будут приходить в кабинет.</p>
 
       <div class="card pack" style="margin:18px 0">
+        <div class="pv-media" id="pvMedia"></div>
         <div class="pack-h" id="pvH">Вывоз грунта</div>
+        <div class="pv-works" id="pvWorks"></div>
         <div class="pack-comp" id="pvComp">1 экскаватор + 8 самосвалов</div>
         <p class="pack-desc" id="pvDesc">Работаем сменами. Техника едет вместе, простой не оплачивается.</p>
+        <div class="pv-info" id="pvInfo"></div>
         <div class="pack-foot"><span class="pack-price" id="pvPrice">—</span><span class="pill">На проверке</span></div>
       </div>
 
-      <a class="btn btn-primary" href="usluga-avtopark.html" style="display:block;text-align:center">К автопарку</a>
+      <a class="btn btn-primary" href="vladelec.html" style="display:block;text-align:center">В кабинет — смотреть заявки</a>
+      <a class="back" href="usluga-avtopark.html" style="display:block;text-align:center;margin-top:12px">Посмотреть, как видят клиенты</a>
     </div>
 
   </div>
@@ -326,6 +342,24 @@ function setPriceMode(v){
     : 'Сколько стоит весь набор за смену — все машины вместе.';
 }
 
+function checkFleet1(){
+  var name = (document.getElementById('pkTask').value || '').trim();
+  var works = worksList();
+  var e = document.getElementById('pkErr1');
+
+  if (!name && !works.length){
+    if (e){
+      e.textContent = 'Укажите хотя бы одну задачу — например, «Вывоз грунта» или «Разработка котлована».';
+      e.hidden = false;
+      e.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+    return false;
+  }
+
+  if (e) e.hidden = true;
+  return true;
+}
+
 function fleetCount(){
   var total = 0;
   document.querySelectorAll('.comp-row').forEach(function(r){
@@ -350,7 +384,31 @@ function checkFleet2(){
   return true;
 }
 
+function currentStep(){
+  for (var i = 1; i <= 4; i++){
+    var el = document.getElementById('s' + i);
+    if (el && !el.hidden) return i;
+  }
+  return 1;
+}
+
+function onEnter(e){
+  if (e.key !== 'Enter') return;
+  var el = e.target;
+  if (!el) return;
+  var tag = (el.tagName || '').toLowerCase();
+  if (tag === 'textarea' || tag === 'button') return;
+  if (el.type === 'checkbox' || el.type === 'radio') return;
+
+  e.preventDefault();
+  var step = currentStep();
+  if (step < 4) go(step + 1);
+}
+
+document.addEventListener('keydown', onEnter, true);
+
 function go(n){
+  if (n === 2 && !checkFleet1()) return;
   if (n === 3 && !checkFleet2()) return;
   if (n === 4 && !checkFleet4()) return;
   STEP = n;
@@ -424,17 +482,49 @@ function compText(){
   return out.join(' + ');
 }
 
+function termAccusative(t){
+  var map = {'Смена':'смену','Сутки':'сутки','Неделя':'неделю','Месяц':'месяц'};
+  return map[t] || t.toLowerCase();
+}
+
 function preview(){
   var name = document.getElementById('pkTask').value.trim();
   var price = document.getElementById('pkPrice').value.trim();
   var term = document.getElementById('pkTerm').value;
   document.getElementById('pvH').textContent = name;
+
+  var w = worksList();
+  var wBox = document.getElementById('pvWorks');
+  if (wBox) wBox.innerHTML = w.map(function(x){ return '<span class="pv-work">' + x + '</span>'; }).join('');
+
+  var mBox = document.getElementById('pvMedia');
+  if (mBox){
+    mBox.innerHTML = MEDIA.length
+      ? '<div class="pv-photo-placeholder">' + MEDIA[0] + '<br><span>фото или логотип</span></div>'
+      : '<div class="pv-photo-placeholder empty">здесь будет ваше фото или логотип</div>';
+  }
+
+  var addr = (document.getElementById('pkAddr').value || '').trim();
+  var rad = document.getElementById('pkRadius');
+  var parts = [];
+  parts.push(addr ? ('база: ' + addr) : 'база не указана');
+  if (rad) parts.push('выезд ' + rad.value.toLowerCase());
+  var tel2 = (document.getElementById('pkTel2').value || '').trim();
+  var mail = (document.getElementById('pkEmail').value || '').trim();
+  if (tel2) parts.push('доп. тел. ' + tel2);
+  if (mail) parts.push(mail);
+
+  var iBox = document.getElementById('pvInfo');
+  if (iBox) iBox.textContent = parts.join(' · ');
   document.getElementById('pvComp').textContent = compText() || 'состав не указан';
-  document.getElementById('pvDesc').textContent = 'Цена за ' + term.toLowerCase() + '. Техника едет одной колонной.';
+  document.getElementById('pvDesc').textContent = (PRICE_MODE === 'ask')
+    ? 'Техника едет одной колонной, простой не оплачивается.'
+    : ('Цена за ' + termAccusative(term) + '. Техника едет одной колонной.');
   document.getElementById('pvPrice').textContent = (PRICE_MODE === 'ask' || !price) ? 'цена по запросу' : Number(price).toLocaleString('ru-RU') + ' ₽ / ' + term.toLowerCase();
 }
 
 </script>
+<script src="phone.js?v=3"></script>
 <script src="auth.js?v=2"></script>
 <script src="location.js?v=3"></script>
 </body>

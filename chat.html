@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Переписка по заявке — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=86">
+<link rel="stylesheet" href="styles.css?v=93">
 </head>
 <body>
 
@@ -23,9 +23,9 @@
 
     <div class="order-head">
       <div>
-        <div class="lbl">Заявка №1043 · вы взяли</div>
-        <h1 style="font-size:22px;margin-top:6px">Самосвал 20 м³ · вывоз грунта</h1>
-        <div class="meta">5 декабря, 8:00 · Строгино · 3 рейса</div>
+        <div class="lbl" id="chatLbl">Заявка №1043 · вы взяли</div>
+        <h1 style="font-size:22px;margin-top:6px" id="chatTitle">Самосвал 20 м³ · вывоз грунта</h1>
+        <div class="meta" id="chatMeta">5 декабря, 8:00 · Строгино · 3 рейса</div>
       </div>
       <span class="pill" id="chatStatus">обсуждаем цену</span>
     </div>
@@ -293,6 +293,48 @@ function send(){
 document.getElementById('msg').addEventListener('keydown', function(e){
   if (e.key === 'Enter') send();
 });
+
+(function(){
+  try {
+    var qs = new URLSearchParams(location.search);
+    var pack = qs.get('pack');
+    if (pack === null) return;
+
+    var name = qs.get('name') || 'Автопарк';
+    var comp = qs.get('comp') || '';
+
+    var lbl = document.getElementById('chatLbl');
+    if (lbl) lbl.textContent = 'Переговоры · автопарк';
+
+    var t = document.getElementById('chatTitle');
+    if (t) t.textContent = name;
+
+    var m = document.getElementById('chatMeta');
+    if (m) m.textContent = comp;
+
+    var st = document.getElementById('chatStatus');
+    if (st) st.textContent = 'обсуждаем заказ';
+
+    var box = document.querySelector('.chat-box');
+    if (box) box.innerHTML = '';
+
+    var sys = document.createElement('div');
+    sys.className = 'chat-sys';
+    sys.textContent = 'Вы обратились к автопарку «' + name + '». Опишите объект и дату — они ответят ценой и свободна ли техника.';
+    box.appendChild(sys);
+
+    var note = document.createElement('div');
+    note.className = 'chat-sys sys-note';
+    note.textContent = 'Автопарку отправлено уведомление: клиент хочет заказать «' + name + '».';
+    box.appendChild(note);
+
+    var bar = document.getElementById('priceBar');
+    if (bar) bar.hidden = true;
+
+    var f = document.getElementById('finishBox');
+    if (f) f.hidden = true;
+  } catch(e){}
+})();
 </script>
 <script src="auth.js?v=2"></script>
 <script src="location.js?v=3"></script>

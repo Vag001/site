@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Оставить заявку — Машрут</title>
 <meta name="description" content="Оставьте заявку на технику, если свободной не нашлось. Укажите дату и адрес — подберём машину и позвоним.">
-<link rel="stylesheet" href="styles.css?v=86">
+<link rel="stylesheet" href="styles.css?v=93">
 </head>
 <body>
 
@@ -24,8 +24,15 @@
   <div class="auth" style="max-width:520px">
 
     <div id="form">
-      <h1>Не нашли свободную машину?</h1>
-      <p class="sub">Опишите задачу — найдём технику под неё и позвоним. Если на эту дату машин нет, скажем сразу, а не через день.</p>
+      <div id="packInfo" hidden>
+        <div class="lbl" style="margin-bottom:6px">Заявка на автопарк</div>
+        <h1 id="packName" style="margin-bottom:8px">Вывоз грунта</h1>
+        <div class="pk-summary" id="packComp">1 экскаватор + 8 самосвалов</div>
+        <div class="pk-summary-price" id="packPrice"></div>
+      </div>
+
+      <h1 id="mainHead">Не нашли свободную машину?</h1>
+      <p class="sub" id="mainSub">Опишите задачу — найдём технику под неё и позвоним. Если на эту дату машин нет, скажем сразу, а не через день.</p>
 
       <div class="field">
         <label for="what">Вид техники</label>
@@ -150,7 +157,23 @@
 <script>
 (function(){
   try {
-    var w = new URLSearchParams(location.search).get('what');
+    var qs = new URLSearchParams(location.search);
+    var w = qs.get('what');
+    var packIdx = qs.get('pack');
+    if (packIdx !== null){
+      var info = document.getElementById('packInfo');
+      var head = document.getElementById('mainHead');
+      var sub = document.getElementById('mainSub');
+      if (info) info.hidden = false;
+      if (head) head.hidden = true;
+      if (sub) sub.hidden = true;
+      var nm = document.getElementById('packName');
+      if (nm && w) nm.textContent = w;
+      var cp = document.getElementById('packComp');
+      if (cp && qs.get('comp')) cp.textContent = qs.get('comp');
+      var pr = document.getElementById('packPrice');
+      if (pr && qs.get('price')) pr.textContent = 'от ' + qs.get('price') + ' за смену';
+    }
     if (w){
       var el = document.getElementById('what');
       if (el){ el.value = w; el.dispatchEvent(new Event('input')); }
@@ -335,7 +358,7 @@ document.addEventListener('keydown', function(e){
 });
 </script>
 
-<script src="phone.js?v=2"></script>
+<script src="phone.js?v=3"></script>
 <script src="auth.js?v=2"></script>
 <script src="location.js?v=3"></script>
 <script src="cities.js?v=2"></script>
