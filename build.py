@@ -23,8 +23,9 @@ DATA = [
  ("Самосвал 35 м³","кузов 35 м³","29 000 ₽","смена","14,7 км · максимальный кузов",["vyvoz","syphuchie"]),
  ("Автовышка 22 м","высота 22 м","21 000 ₽","смена","6,2 км · оператор в люльке",["podem"]),
  ("Автовышка 28 м","высота 28 м","26 000 ₽","смена","11,4 км · для высотных работ",["podem"]),
- ("Трал 60 т","60 т · длина 15 м","32 000 ₽","смена","24,0 км · низкорамный",["perevozka"]),
- ("Низкорамник 30 т","30 т · длина 11 м","21 000 ₽","смена","16,3 км · для мини-техники",["perevozka"]),
+ ("Длинномер 13 м","13 м · 20 т","18 000 ₽","рейс","6,4 км · борт, аппарели",["gruzoperevozki"]),
+ ("Трал 60 т","60 т · длина 15 м","32 000 ₽","смена","24,0 км · низкорамный",["gruzoperevozki"]),
+ ("Низкорамник 30 т","30 т · длина 11 м","21 000 ₽","смена","16,3 км · для мини-техники",["gruzoperevozki"]),
  ("Бункеровоз 20 м³","бункер 20 м³","14 000 ₽","рейс","7,8 км · вывоз мусора",["vyvoz"]),
  ("Мини-погрузчик 0,4 м³","г/п 0,9 т","16 000 ₽","смена","5,3 км · ковш и щётка",["pogruzka","zemlyanye"]),
  ("Экскаватор-погрузчик 1,3 м³","ковш 1,2 м³","21 000 ₽","смена","12,8 км · с гидромолотом",["pogruzka","zemlyanye"]),
@@ -41,7 +42,7 @@ DATA = [
  ("Грузовик 10 т","10 т · 48 м³","17 000 ₽","смена","7,8 км · 8,0 × 2,4 × 2,5 м · тент",["gruzoperevozki"]),
  ("Фура 20 т","20 т · 82 м³","28 000 ₽","смена","12,6 км · 13,6 × 2,45 × 2,7 м · тент",["gruzoperevozki"]),
  ("Автоманипулятор 10 т","10 т · стрела 8 м","21 000 ₽","смена","6,1 км · борт 6,2 м",["gruzoperevozki","pogruzka"]),
- ("Трал 40 т","40 т · длина 13 м","25 000 ₽","смена","19,5 км · низкорамный",["perevozka"]),
+ ("Трал 40 т","40 т · длина 13 м","25 000 ₽","смена","19,5 км · низкорамный",["gruzoperevozki"]),
  ("Рефрижератор 20 т","20 т · −18 °C","30 000 ₽","смена","13,9 км · 82 м³",["gruzoperevozki"]),
  ("Бетономиксер 8 м³","барабан 8 м³","от 45 000 ₽","рейс","12,3 км · доставка бетона",["gruzoperevozki"]),
  ("Бетономиксер 6 м³","барабан 6 м³","от 36 000 ₽","рейс","8,7 км · доставка бетона",["gruzoperevozki"]),
@@ -98,7 +99,6 @@ SERVICES = [
  ("vyvoz","Вывоз грунта и мусора","Самосвалы и бункеровозы. Вывоз по ОССиГ, талоны, полигоны.","truck","от 9 500 ₽"),
  ("syphuchie","Доставка сыпучих","Песок, щебень, ПГС, чернозём, керамзит. Самосвалом, на объект.","box","от 4 500 ₽"),
  ("gruzoperevozki","Грузоперевозки","От грузовика до фуры. Тент, борт, рефрижератор, манипулятор.","truck","от 6 500 ₽"),
- ("perevozka","Перевозка техники","Трал и низкорамник. Доставить технику на объект и увезти.","truck","от 25 000 ₽"),
  ("kommunal","Коммунальные работы","Ассенизатор, уборка, полив, эвакуатор.","tank","от 5 000 ₽"),
  ("oborudovanie","Оборудование","Генераторы, компрессоры, бытовки, контейнеры, леса, опалубка.","bolt","от 1 200 ₽"),
  ("spetraboty","Специальные работы","Колодцы, бурение, спил деревьев, ремонт техники.","hammer","от 6 000 ₽"),
@@ -914,6 +914,137 @@ for sid, title, desc, ic, frm in SERVICES:
 '''
     page = HEAD.format(title=title, desc=desc) + body + FOOT
     open(f'usluga-{sid}.html','w',encoding='utf-8').write(page)
+
+# ---------------------------------------------------------------- городские страницы
+CITIES = [("gorod.html","Казань"),("gorod-spb.html","Санкт-Петербург"),("gorod-ekb.html","Екатеринбург"),
+          ("gorod-krd.html","Краснодар"),("gorod-nsk.html","Новосибирск"),("kazan.html","Казань")]
+
+CITY_WHERE = {"Казань":"Казани","Санкт-Петербург":"Санкт-Петербурге",
+              "Екатеринбург":"Екатеринбурге","Краснодар":"Краснодаре","Новосибирск":"Новосибирске"}
+
+def city_page(fname, city):
+    span = '<span data-city>' + city + '</span>'
+    svc_rows = "".join(
+        f'<a class="feat" href="usluga-{sid}.html" style="text-decoration:none">'
+        f'<h3>{title}</h3><p>{desc}</p></a>'
+        for sid, title, desc, ic, frm in SERVICES)
+    cards = "".join(card(i, '') for i in items[:8])
+    html = f"""<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Техника с оператором — {city} — Машрут</title>
+<meta name="description" content="Заказать экскаватор, самосвал, вышку или кран. Цену называет владелец техники, вы выбираете по цене и рейтингу.">
+<link rel="icon" href="logo-h-armenian.png">
+<link rel="stylesheet" href="styles.css?v=94">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="logo"><img src="logo-full.png" alt="Машрут" class="logo-img"></div>
+    <div class="spacer"></div>
+    <button class="city-btn">{span} <i>▾</i></button>
+    <a class="phone" href="tel:+74950000000">+7 495 000-00-00</a>
+    <a class="btn btn-ghost auth-out" href="vhod.html">Войти</a>
+    <a class="btn btn-primary order-btn" href="zapros.html">Заказать</a>
+    <a class="btn btn-ghost auth-in" href="kabinet.html">Кабинет</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> {span} и область</div>
+        <h1>Техника с оператором — {span}</h1>
+        <p class="lead">Экскаваторы, самосвалы, вышки, краны, перевозки. Оператор включён, цену называет владелец техники — вы выбираете по цене и рейтингу.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="zapros.html">Оставить заявку</a>
+          <a class="btn btn-ghost" href="#services">Смотреть технику</a>
+        </div>
+      </div>
+      <div class="card preview">
+        <div class="thumb"><span class="spec">кузов 20 м³</span></div>
+        <h3 class="mt14">Самосвал 20 м³</h3>
+        <p class="muted mt8" style="font-size:14px">Владелец из города {span}. Цена, свободные даты и рейтинг — в карточке.</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Что можно заказать</h2>
+        <p>Одиннадцать услуг. Цену называет владелец техники — вы видите предложения и выбираете.</p>
+      </div>
+      <div class="grid3">{svc_rows}</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Свободные машины</h2>
+        <p>Часть каталога. Всё остальное — на странице услуги.</p>
+      </div>
+      <div class="machines" style="margin-top:8px">{cards}</div>
+      <p style="margin-top:20px"><a class="btn btn-ghost" href="index.html#services">Все услуги</a></p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="form-wrap">
+        <div>
+          <h2>Не нашли нужное?</h2>
+          <p>Опишите задачу — исполнители пришлют свои цены, вы выберете.</p>
+        </div>
+        <div>
+          <a class="btn btn-primary" href="zapros.html" style="display:block;text-align:center">Оставить заявку</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="logo" style="font-size:16px;margin-bottom:10px"><img src="logo-full.png" alt="Машрут" class="logo-img"></div>
+      <div>{span} · ежедневно 8:00–22:00</div>
+      <div style="margin-top:6px"><a href="tel:+74950000000">+7 495 000-00-00</a></div>
+    </div>
+    <div style="display:flex;gap:28px;flex-wrap:wrap">
+      <a href="index.html">Москва</a>
+      <a href="#">Оферта</a>
+      <a href="#">Политика данных</a>
+      <a href="dobavit.html">Стать исполнителем</a>
+    </div>
+  </div>
+</footer>
+
+<script src="phone.js?v=3"></script>
+<script src="auth.js?v=2"></script>
+<script src="location.js?v=3"></script>
+<script src="cities.js?v=2"></script>
+<script>
+(function(){{
+  var c = '';
+  try {{ c = new URLSearchParams(location.search).get('c') || ''; }} catch(e){{}}
+  if (!c) return;
+  document.querySelectorAll('[data-city]').forEach(function(el){{ el.textContent = c; }});
+  document.title = 'Техника с оператором — ' + c + ' — Машрут';
+}})();
+</script>
+</body>
+</html>
+"""
+    open(fname, 'w', encoding='utf-8').write(html)
+
+for _f, _c in CITIES:
+    city_page(_f, _c)
+print("городских страниц:", len(CITIES))
 
 # ---------------------------------------------------------------- index
 html = open('index.html', encoding='utf-8').read()

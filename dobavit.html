@@ -118,6 +118,32 @@
         </div>
       </div>
 
+      <div class="field" id="workModeBox" hidden>
+        <label>Как работаете</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px" id="wmChips">
+          <button type="button" class="chip" data-wm="city" onclick="setWm('city')">По городу и области</button>
+          <button type="button" class="chip" data-wm="route" onclick="setWm('route')">Рейс по маршруту</button>
+          <button type="button" class="chip" data-wm="any" onclick="setWm('any')">В любую сторону</button>
+        </div>
+
+        <div id="wmCity" hidden style="margin-top:12px">
+          <div style="font-size:12.5px;color:var(--muted)">Работаете по городу и области. Радиус выезда укажете на следующем шаге.</div>
+        </div>
+
+        <div id="wmRoute" hidden style="margin-top:12px">
+          <label for="routeFrom">Откуда</label>
+          <input class="inp2" id="routeFrom" type="text" style="margin-top:0" autocomplete="off" oninput="setRoute()">
+          <label for="routeTo" style="margin-top:12px">Куда</label>
+          <input class="inp2" id="routeTo" type="text" style="margin-top:0" autocomplete="off" oninput="setRoute()">
+          <label for="routeDate" style="margin-top:12px">Когда</label>
+          <input class="inp2" id="routeDate" type="date" style="margin-top:0" oninput="setRoute()">
+        </div>
+
+        <div id="wmAny" hidden style="margin-top:12px">
+          <div style="font-size:12.5px;color:var(--muted)">Готовы на любой межгород по России. Клиенты увидят вас при поиске рейса в любую сторону.</div>
+        </div>
+      </div>
+
       <div class="field" id="bodyBox" hidden>
         <label for="bodyT">Кузов</label>
         <input class="inp2" id="bodyT" type="text" placeholder="тент 6 × 2,4 × 2,4 м" style="margin-top:0" autocomplete="off" oninput="setBody(this.value)">
@@ -556,7 +582,7 @@ var MOVE = 'self';
 
 
 var TYPE_MAP = {"Самосвал": ["vyvoz", "syphuchie"], "Экскаватор": ["zemlyanye"], "Экскаватор-погрузчик": ["zemlyanye", "pogruzka"],
- "Фронтальный погрузчик": ["pogruzka", "zemlyanye"], "Мини-погрузчик": ["zemlyanye", "pogruzka"], "Сваебой": ["zemlyanye"], "Вибропогружатель": ["zemlyanye"], "Буровая установка": ["zemlyanye"], "Мульчер": ["zemlyanye"], "Каток": ["dorozhnye"], "Асфальтоукладчик": ["dorozhnye"], "Грейдер": ["dorozhnye"], "Бетононасос": ["dorozhnye"], "Бетономиксер": ["gruzoperevozki"], "Автовышка": ["podem"], "Автокран": ["podem"], "Автоманипулятор": ["gruzoperevozki", "pogruzka"], "Бункеровоз": ["vyvoz"], "Грузовик": ["gruzoperevozki"], "Фура": ["gruzoperevozki"], "Рефрижератор": ["gruzoperevozki"], "Негабарит": ["gruzoperevozki"], "Такелаж": ["gruzoperevozki"], "Трал": ["perevozka"], "Низкорамник": ["perevozka"], "Ассенизатор": ["kommunal"], "Подметально-уборочная": ["kommunal"], "Поливомоечная": ["kommunal"], "Эвакуатор": ["kommunal"], "Дизель-генератор": ["oborudovanie"], "Световая башня": ["oborudovanie"], "Компрессор": ["oborudovanie"], "Сварочный агрегат": ["oborudovanie"], "Мотопомпа": ["oborudovanie"], "Заправка топливом": ["oborudovanie"], "Бытовка": ["oborudovanie"], "Морской контейнер (под склад)": ["oborudovanie"], "Биотуалет": ["oborudovanie"], "Ёмкость для воды/топливо": ["oborudovanie"], "Строительные леса": ["oborudovanie"], "Опалубка": ["oborudovanie"], "Чистка колодцев": ["spetraboty"], "Бурение скважин": ["spetraboty"], "Горизонтальное бурение (ГНБ)": ["zemlyanye"], "Спил деревьев": ["spetraboty"], "Ремонт техники": ["spetraboty"]};
+ "Фронтальный погрузчик": ["pogruzka", "zemlyanye"], "Мини-погрузчик": ["zemlyanye", "pogruzka"], "Сваебой": ["zemlyanye"], "Вибропогружатель": ["zemlyanye"], "Буровая установка": ["zemlyanye"], "Мульчер": ["zemlyanye"], "Каток": ["dorozhnye"], "Асфальтоукладчик": ["dorozhnye"], "Грейдер": ["dorozhnye"], "Бетононасос": ["dorozhnye"], "Бетономиксер": ["gruzoperevozki"], "Автовышка": ["podem"], "Автокран": ["podem"], "Автоманипулятор": ["gruzoperevozki", "pogruzka"], "Бункеровоз": ["vyvoz"], "Грузовик": ["gruzoperevozki"], "Фура": ["gruzoperevozki"], "Рефрижератор": ["gruzoperevozki"], "Негабарит": ["gruzoperevozki"], "Такелаж": ["gruzoperevozki"], "Трал": ["gruzoperevozki"], "Длинномер": ["gruzoperevozki"], "Низкорамник": ["gruzoperevozki"], "Ассенизатор": ["kommunal"], "Подметально-уборочная": ["kommunal"], "Поливомоечная": ["kommunal"], "Эвакуатор": ["kommunal"], "Дизель-генератор": ["oborudovanie"], "Световая башня": ["oborudovanie"], "Компрессор": ["oborudovanie"], "Сварочный агрегат": ["oborudovanie"], "Мотопомпа": ["oborudovanie"], "Заправка топливом": ["oborudovanie"], "Бытовка": ["oborudovanie"], "Морской контейнер (под склад)": ["oborudovanie"], "Биотуалет": ["oborudovanie"], "Ёмкость для воды/топливо": ["oborudovanie"], "Строительные леса": ["oborudovanie"], "Опалубка": ["oborudovanie"], "Чистка колодцев": ["spetraboty"], "Бурение скважин": ["spetraboty"], "Горизонтальное бурение (ГНБ)": ["zemlyanye"], "Спил деревьев": ["spetraboty"], "Ремонт техники": ["spetraboty"]};
 
 var SPEC = [
   ['мини-погрузчик','Объём ковша',       '0,5 м³'],
@@ -592,6 +618,7 @@ var SPEC = [
   ['ассенизатор', 'Объём бочки',         '4 м³'],
   ['каток',       'Масса',               '10 т'],
   ['трал',        'Грузоподъёмность',    '60 т'],
+  ['длинномер',   'Грузоподъёмность',    '20 т'],
   ['низкорамник', 'Грузоподъёмность',    '30 т'],
   ['бетононасос', 'Производительность',  '60 м³/час'],
   ['бетономиксер','Объём барабана',      '8 м³'],
@@ -616,7 +643,7 @@ var MIN_RULES = [
   [['самосвал','бетономиксер','бункеровоз','ассенизатор'], ['Рейс','Смена','Сутки'], 'Смена'],
   [['буров'], ['Смена','Сутки'], 'Смена'],
   [['экскаватор','сваебой','вибропогружатель'], ['От 1 дня','От 3 дней','От 7 дней','От 2 недель','Более'], 'От 1 дня'],
-  [['фура','рефрижератор','негабарит','такелаж'], ['Рейс','Смена','Сутки'], 'Рейс'],
+  [['фура','рефрижератор','негабарит','такелаж','длинномер'], ['Рейс','Смена','Сутки'], 'Рейс'],
   [['грузовик'], ['Рейс','Смена','Сутки'], 'Смена'],
   [['трал','низкорамник'], ['Рейс','Смена','Сутки'], 'Смена'],
   [['эвакуатор'], ['Рейс','Смена'], 'Рейс'],
@@ -739,7 +766,7 @@ function refreshDelivery(){
 
 var SELF = ['бетономиксер','бетононасос','экскаватор-погрузчик','самосвал','автокран','автовышка','автоманипулятор','бункеровоз','ассенизатор',
   'грузовик','фура','рефрижератор','эвакуатор','трал','низкорамник','негабарит',
-  'такелаж','поливомоечная','подметально-уборочная','скважин'];
+  'такелаж','длинномер','поливомоечная','подметально-уборочная','скважин'];
 
 // оборудование привозят и увозят в цене — отдельно спрашивать нечего
 var INCLUDED = ['ремонт','компрессор','генератор','мотопомпа','бытовка','контейнер','леса','опалубк',
@@ -857,6 +884,31 @@ function setGen(v){
 }
 
 function setComp(v){ COMP = (v || '').trim(); }
+
+var WM = '';
+
+function isFreight(t){
+  t = (t || '').toLowerCase();
+  var k = ['грузовик','фура','рефрижератор','негабарит','такелаж','длинномер'];
+  for (var i = 0; i < k.length; i++){ if (t.indexOf(k[i]) > -1) return true; }
+  return false;
+}
+
+function setWm(v){
+  WM = v;
+  document.querySelectorAll('#wmChips .chip').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-wm') === v);
+  });
+  var a = document.getElementById('wmCity');
+  var b2 = document.getElementById('wmRoute');
+  var c = document.getElementById('wmAny');
+  if (a) a.hidden = (v !== 'city');
+  if (b2) b2.hidden = (v !== 'route');
+  if (c) c.hidden = (v !== 'any');
+}
+
+function setCityRad(v){ CITY_RAD = v || '100'; }
+function setRoute(){}
 
 var MAST = '';
 
@@ -1167,6 +1219,8 @@ function updateSpec(){
   show('workBox', isLift(v));
   if (!isLift(v)) LIFT = '';
   show('bodyBox', isTruck(v));
+  show('workModeBox', isFreight(v));
+  if (!isFreight(v)) WM = '';
   show('repairBox', isRepair(v));
   show('evacBox', isEvac(v));
   show('dumpBox', isDump(v));
@@ -1204,6 +1258,32 @@ function hideSugg(){ box.style.display = 'none'; }
 var SCOPE = '';
 try { SCOPE = (new URLSearchParams(location.search).get('scope') || ''); } catch(e){}
 
+var SVC_TITLES = {
+  zemlyanye: 'Земляные работы',
+  pogruzka: 'Погрузка и разгрузка',
+  dorozhnye: 'Дорожные и бетонные работы',
+  podem: 'Подъём и монтаж',
+  vyvoz: 'Вывоз грунта и мусора',
+  syphuchie: 'Доставка сыпучих',
+  gruzoperevozki: 'Грузоперевозки',
+  kommunal: 'Коммунальные работы',
+  oborudovanie: 'Оборудование',
+  spetraboty: 'Специальные работы',
+  avtopark: 'Автопарк'
+};
+
+function typesOfService(title){
+  var out = [];
+  var q = (title || '').toLowerCase();
+  Object.keys(TYPE_MAP).forEach(function(t){
+    var svcs = TYPE_MAP[t];
+    for (var i = 0; i < svcs.length; i++){
+      if ((SVC_TITLES[svcs[i]] || '').toLowerCase().indexOf(q) > -1) { out.push(t); break; }
+    }
+  });
+  return out;
+}
+
 function renderSugg(){
   var norm = function(s){ return (s || '').toLowerCase().replace(/ё/g, 'е'); };
   var q = norm(typeInput.value).trim();
@@ -1226,6 +1306,23 @@ function renderSugg(){
       box.innerHTML = '<div class="sg-empty">Не нашли — так и напишите, добавим вручную</div>';
     }
   } else {
+    var svcHit = '';
+    Object.keys(SVC_TITLES).forEach(function(id){
+      var title = SVC_TITLES[id];
+      if (norm(title).indexOf(q) > -1) svcHit = title;
+    });
+
+    if (svcHit){
+      var inSvc = typesOfService(svcHit);
+      var htmlSvc = '<div class="sg-group">' + svcHit + '</div>' +
+        inSvc.map(function(x){
+          return '<button type="button" class="sg-item" data-v="' + x.replace(/"/g,'&quot;') + '">' + x + '</button>';
+        }).join('');
+      box.innerHTML = htmlSvc;
+      box.style.display = 'block';
+      return;
+    }
+
     var tech = found.filter(function(x){ return EQUIPMENT.indexOf(x) === -1; });
     var eq   = found.filter(function(x){ return EQUIPMENT.indexOf(x) > -1; });
     function items(list){
@@ -1475,6 +1572,17 @@ function go(n){
     }
     var weldStr = weldParts.join(', ');
     var mastStr = (MAST && (t || '').toLowerCase().indexOf('световая') > -1) ? ('мачта ' + MAST) : '';
+    var wmStr = '';
+    if (isFreight(t) && WM){
+      if (WM === 'city') wmStr = 'по городу и области';
+      else if (WM === 'route'){
+        var rf = (document.getElementById('routeFrom').value || '').trim();
+        var rt = (document.getElementById('routeTo').value || '').trim();
+        var rd = document.getElementById('routeDate').value;
+        wmStr = 'рейс ' + (rf && rt ? (rf + ' → ' + rt) : 'по маршруту') + (rd ? ', ' + rd.split('-').reverse().join('.') : '');
+      }
+      else wmStr = 'в любую сторону по России';
+    }
     var toiletStr = '';
     if (isToiletOnly(t) && TOILET){
       toiletStr = 'обслуживание ' + TOILET;
@@ -1497,7 +1605,7 @@ function go(n){
     var dealStr = dls.length ? dls.join(' и ') : '';
     var dl = dumpList();
     var dumpStr = dl.length ? ('разгрузка ' + dl.join(' и ')) : '';
-    document.getElementById('pvTitle').textContent = [t, dealStr, und, spec, pumpStr, craneStr, trailStr, bodyStr, liftStr, hopStr, manipStr, workStr, miniStr, contStr, drillStr, wellStr, fellStr, toiletStr, genStr, compStr, weldStr, mastStr, hddStr, diaStr, fuelStr, evacStr, dumpStr, attStr, comp, model].filter(Boolean).join(' · ');
+    document.getElementById('pvTitle').textContent = [t, dealStr, und, spec, pumpStr, craneStr, trailStr, bodyStr, liftStr, hopStr, manipStr, workStr, miniStr, contStr, drillStr, wellStr, fellStr, toiletStr, genStr, compStr, weldStr, mastStr, wmStr, hddStr, diaStr, fuelStr, evacStr, dumpStr, attStr, comp, model].filter(Boolean).join(' · ');
     var advStr = 'объявление на месяц, автопродление';
     document.getElementById('pvMeta').textContent = minVal + ' · радиус ' + document.getElementById('radius').value + ' км · ' + advStr;
     document.getElementById('pvPrice').textContent = (price === '0' ? 'цена не указана' : Number(price).toLocaleString('ru-RU') + ' ₽');

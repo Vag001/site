@@ -51,7 +51,7 @@
     var m = document.createElement('div');
     m.className = 'modal city-modal';
 
-    var html = '<h3>Выберите город</h3><p>Где есть машины — можно заказать сразу. Где нет — оставим заявку и откроем город, когда наберётся спрос.</p>';
+    var html = '<h3>Выберите город</h3><p>Покажем технику и исполнителей в вашем городе.</p>';
 
     DATA.forEach(function(reg){
       html += '<details class="reg"><summary>' + reg.d + ' округ <span>' + reg.c.length + '</span></summary><div class="city-list">';
