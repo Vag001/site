@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Добавить машину — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=93">
+<link rel="stylesheet" href="styles.css?v=102">
 </head>
 <body>
 
@@ -508,8 +508,14 @@
       
 
       <div class="field">
+        <label for="sellerCity">Город</label>
+        <input class="inp2" id="sellerCity" type="text" list="cityList" placeholder="Начните вводить город" style="margin-top:0" autocomplete="off">
+        <datalist id="cityList"></datalist>
+      </div>
+
+      <div class="field">
         <label>Где ваша база</label>
-        <input class="inp2" id="baseAddr" type="text" placeholder="Город, улица" style="margin-top:0;margin-bottom:10px" autocomplete="off">
+        <input class="inp2" id="baseAddr" type="text" placeholder="Улица" style="margin-top:0;margin-bottom:10px" autocomplete="off">
         <div class="basemap">
           <div class="bm-grid"></div>
           <div class="bm-radius" id="radiusCircle"></div>
@@ -1451,7 +1457,27 @@ function setRadius(){
 })();
 
 function geoLocate(){
-  document.getElementById('radiusLabel').textContent = 'база определена · радиус ' + document.getElementById('radius').value + ' км';
+  var lbl = document.getElementById('radiusLabel');
+  if (!navigator.geolocation){
+    if (lbl) lbl.textContent = 'геолокация недоступна — укажите город вручную';
+    return;
+  }
+  if (lbl) lbl.textContent = 'определяем местоположение…';
+
+  navigator.geolocation.getCurrentPosition(function(pos){
+    var res = window.nearestCity ? window.nearestCity(pos.coords.latitude, pos.coords.longitude) : null;
+    if (!res){
+      if (lbl) lbl.textContent = 'не удалось определить город — укажите вручную';
+      return;
+    }
+    var cityEl = document.getElementById('sellerCity');
+    if (cityEl && !cityEl.value.trim()){
+      cityEl.value = res.city.n;
+    }
+    if (lbl) lbl.textContent = 'определено: ' + res.city.n + ' · радиус ' + document.getElementById('radius').value + ' км';
+  }, function(){
+    if (lbl) lbl.textContent = 'не получилось — разрешите доступ или укажите город вручную';
+  }, {timeout: 8000});
 }
 
 var PHOTOS = 0;
@@ -1503,7 +1529,10 @@ function check3(){
   var addr = (document.getElementById('baseAddr').value || '').trim();
   var tel = (document.getElementById('telSeller').value || '').replace(/\D/g, '');
   if (!PHOTOS) return showErr('err3', 'Добавьте хотя бы одно фото — без него карточку не покажем.');
-  if (!addr) return showErr('err3', 'Укажите, где ваша база: город и улицу.');
+  var cityEl = document.getElementById('sellerCity');
+  var city = (cityEl ? cityEl.value : '').trim();
+  if (!city) return showErr('err3', 'Укажите город — по нему клиенты будут вас находить.');
+  if (!addr) return showErr('err3', 'Укажите улицу базы или поставьте точку на карте.');
   if (tel.length < 11) return showErr('err3', 'Укажите телефон полностью — по нему свяжутся.');
   document.getElementById('err3').hidden = true;
   return true;
@@ -1616,8 +1645,17 @@ function go(n){
   window.scrollTo(0,0);
 }
 </script>
+<script src="citydata.js"></script>
+<script src="cities.js?v=4"></script>
 <script src="phone.js?v=3"></script>
 <script src="auth.js?v=2"></script>
-<script src="location.js?v=3"></script>
+<script src="location.js?v=4"></script>
+<script>
+(function(){
+  var dl = document.getElementById('cityList');
+  if (!dl || !window.CITIES) return;
+  dl.innerHTML = window.CITIES.map(function(c){ return '<option value="' + c.n + '">'; }).join('');
+})();
+</script>
 </body>
 </html>

@@ -1,46 +1,14 @@
-/* Выбор города: федеральные округа -> города */
+/* Выбор города: плоский список с поиском, данные из citydata.js */
 (function(){
-  var DATA = [
-    { d: 'Центральный', c: [
-      ['Москва и область','index.html',1], ['Воронеж'], ['Тула'], ['Ярославль'], ['Рязань'],
-      ['Липецк'], ['Тверь'], ['Калуга'], ['Брянск'], ['Курск'], ['Орёл'], ['Владимир'],
-      ['Иваново'], ['Кострома'], ['Смоленск'], ['Тамбов'], ['Белгород'], ['Балашиха'],
-      ['Химки'], ['Мытищи'], ['Подольск']
-    ]},
-    { d: 'Северо-Западный', c: [
-      ['Санкт-Петербург'], ['Калининград'], ['Мурманск'], ['Архангельск'], ['Вологда'],
-      ['Псков'], ['Великий Новгород'], ['Петрозаводск'], ['Сыктывкар'], ['Череповец']
-    ]},
-    { d: 'Южный', c: [
-      ['Ростов-на-Дону'], ['Краснодар'], ['Волгоград'], ['Астрахань'], ['Сочи'],
-      ['Новороссийск'], ['Таганрог'], ['Шахты']
-    ]},
-    { d: 'Северо-Кавказский', c: [
-      ['Ставрополь'], ['Пятигорск'], ['Махачкала'], ['Владикавказ'], ['Грозный'],
-      ['Нальчик'], ['Черкесск'], ['Майкоп']
-    ]},
-    { d: 'Приволжский', c: [
-      ['Казань'], ['Нижний Новгород'], ['Самара'], ['Уфа'], ['Пермь'], ['Саратов'],
-      ['Ижевск'], ['Оренбург'], ['Пенза'], ['Киров'], ['Чебоксары'], ['Тольятти'],
-      ['Ульяновск'], ['Набережные Челны']
-    ]},
-    { d: 'Уральский', c: [
-      ['Екатеринбург'], ['Челябинск'], ['Тюмень'], ['Курган'], ['Магнитогорск'],
-      ['Нижний Тагил'], ['Сургут']
-    ]},
-    { d: 'Сибирский', c: [
-      ['Новосибирск'], ['Красноярск'], ['Омск'], ['Томск'], ['Кемерово'], ['Барнаул'],
-      ['Иркутск'], ['Новокузнецк']
-    ]},
-    { d: 'Дальневосточный', c: [
-      ['Владивосток'], ['Хабаровск'], ['Якутск'], ['Южно-Сахалинск'], ['Благовещенск'],
-      ['Петропавловск-Камчатский'], ['Комсомольск-на-Амуре']
-    ]}
-  ];
+  function list(){
+    if (window.CITIES && window.CITIES.length) return window.CITIES;
+    if (window.CITY_LIST) return window.CITY_LIST.map(function(n){ return { n: n }; });
+    return [];
+  }
 
-  function url(name, direct){
-    if (direct) return direct;
-    return 'gorod.html?c=' + encodeURIComponent(name);
+  function url(c){
+    if (c.n === 'Москва') return 'index.html';
+    return 'gorod.html?c=' + encodeURIComponent(c.n);
   }
 
   function openPicker(){
@@ -51,23 +19,37 @@
     var m = document.createElement('div');
     m.className = 'modal city-modal';
 
-    var html = '<h3>Выберите город</h3><p>Покажем технику и исполнителей в вашем городе.</p>';
+    m.innerHTML =
+      '<h3>Выберите город</h3>' +
+      '<p>Покажем технику и исполнителей в вашем городе.</p>' +
+      '<input class="inp2 city-search" id="citySearch" type="search" placeholder="Начните вводить: Новосибирск, Омск…" autocomplete="off" style="margin-top:0">' +
+      '<div class="city-list" id="cityListFlat"></div>' +
+      '<div class="acts" style="margin-top:16px"><button class="btn btn-ghost" id="tsCityClose" type="button" style="flex:1">Закрыть</button></div>';
 
-    DATA.forEach(function(reg){
-      html += '<details class="reg"><summary>' + reg.d + ' округ <span>' + reg.c.length + '</span></summary><div class="city-list">';
-      reg.c.forEach(function(row){
-        var name = row[0], direct = row[1];
-        html += '<a href="' + url(name, direct) + '">' + name
-             + (direct ? '<b>работает</b>' : '') + '</a>';
-      });
-      html += '</div></details>';
-    });
-
-    html += '<div class="acts" style="margin-top:16px"><button class="btn btn-ghost" id="tsCityClose" type="button" style="flex:1">Закрыть</button></div>';
-
-    m.innerHTML = html;
     bg.appendChild(m);
     document.body.appendChild(bg);
+
+    var listEl = document.getElementById('cityListFlat');
+    var inp = document.getElementById('citySearch');
+    var all = list();
+
+    function norm(x){ return (x || '').toLowerCase().replace(/ё/g, 'е'); }
+
+    function render(){
+      var q = norm(inp.value).trim();
+      var items = all.filter(function(c){ return !q || norm(c.n).indexOf(q) > -1; });
+      if (!items.length){
+        listEl.innerHTML = '<div class="city-empty">Такого города нет в списке. Оставьте заявку — подберём технику и скажем, когда появится.</div>';
+        return;
+      }
+      listEl.innerHTML = items.slice(0, 80).map(function(c){
+        return '<a href="' + url(c) + '">' + c.n + (c.r ? '<span>' + c.r + '</span>' : '') + '</a>';
+      }).join('');
+    }
+
+    inp.addEventListener('input', render);
+    render();
+    inp.focus();
 
     function close(){ bg.remove(); }
     document.getElementById('tsCityClose').addEventListener('click', close);

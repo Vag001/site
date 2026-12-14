@@ -1170,3 +1170,44 @@ footer .logo-img{height:50px;margin-top:0}
 .nt-meta{font-size:12.5px;color:var(--muted);margin-top:4px}
 .nt-acts{flex:0 0 auto}
 .sys-note{background:#fff7f0;color:#7a3a05;border-color:#ffdcc2;font-size:12.5px}
+
+/* полоса навигации под шапкой */
+.topnav{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nav-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px}
+.nav-row::-webkit-scrollbar{display:none}
+.nav-row a{flex:0 0 auto;text-decoration:none;color:#3f3a36;font-size:13px;font-weight:650;
+  padding:8px 12px;border-radius:999px;white-space:nowrap}
+.nav-row a:hover{background:#f6f3ef;color:#B35400}
+@media(max-width:760px){.nav-row a{font-size:12.5px;padding:7px 10px}}
+
+/* плоский список городов */
+.city-modal .city-list{max-height:340px;overflow-y:auto;margin-top:14px;display:grid;gap:2px}
+.city-modal .city-list a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;
+  color:var(--ink);font-size:14px}
+.city-modal .city-list a:hover{background:#f6f3ef;color:#B35400}
+.city-modal .city-search{width:100%}
+.city-empty{font-size:13px;color:var(--muted);padding:8px 2px}
+
+/* регион в списке городов */
+.city-modal .city-list a span{font-size:11.5px;color:var(--muted);margin-left:8px}
+
+/* большая карта в заявке */
+.basemap.map-full{position:fixed;left:12px;right:12px;top:12px;bottom:12px;height:auto!important;
+  z-index:80;border-radius:16px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.map-tools{margin-top:10px}
+.map-lines{margin-top:12px;background:#faf8f6;border-radius:10px;padding:10px 12px}
+.ml-row{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:4px 0}
+.ml-row span{color:var(--muted)}
+.ml-row b{text-align:right}
+
+/* закрытие большой карты */
+.map-close{display:none;position:absolute;top:12px;right:12px;z-index:5;background:#fff;border:none;
+  border-radius:50%;width:36px;height:36px;font-size:16px;cursor:pointer;box-shadow:0 6px 18px -8px rgba(0,0,0,.4)}
+.basemap.map-full .map-close{display:block}
+
+/* зум карты */
+.bm-inner{position:absolute;inset:0;transform-origin:50% 50%;transition:transform .18s ease;will-change:transform}
+.map-zoom{position:absolute;left:12px;bottom:12px;z-index:4;display:flex;flex-direction:column;gap:6px}
+.map-zoom button{width:34px;height:34px;border-radius:10px;border:none;background:#fff;font-size:18px;
+  line-height:1;cursor:pointer;box-shadow:0 6px 16px -8px rgba(0,0,0,.4);color:#141414}
+.map-zoom button:active{transform:scale(.96)}

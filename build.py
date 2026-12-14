@@ -139,9 +139,21 @@ def machine_icon(svc_id):
 
 random.seed(11)
 items = []
+MACHINE_CITY = {
+    "Автоманипулятор 10 т": "Южно-Сахалинск",
+    "Самосвал 20 м³": "Санкт-Петербург",
+    "Экскаватор-погрузчик 1 м³": "Новосибирск",
+    "Автовышка 22 м": "Казань",
+    "Фура 20 т": "Екатеринбург",
+    "Каток": "Краснодар",
+    "Длинномер 13 м": "Ростов-на-Дону",
+    "Биотуалет": "Омск",
+}
+
 for name, spec, price, unit, meta, svcs in DATA:
     items.append({
         "name": name, "svc": svcs, "spec": spec, "price": price, "unit": unit, "meta": meta,
+        "city": MACHINE_CITY.get(name, "Москва"),
         "fast": bool(re.match(r"\s*([0-9]+(?:[,.][0-9]+)?)", meta or "") and float(re.match(r"\s*([0-9]+(?:[,.][0-9]+)?)", meta).group(1).replace(",", ".")) <= 5),
         "att": ATT.get(name, []),
         "rating": round(random.uniform(4.5, 5.0), 1),
@@ -216,12 +228,12 @@ def card(it, svc_id):
     att = ''
     if it["att"]:
         att = '\n          <div class="att">' + ''.join(f'<span>{a}</span>' for a in it["att"]) + '</div>'
-    return f'''        <article class="card machine" data-mode="{CITY_MODE.get(it["name"], 'both')}" onclick="location.href='ispolnitel.html?m={quote(it["name"])}&p={quote(it["price"])}{fastq}'">
+    return f'''        <article class="card machine" data-city="{it["city"]}" data-mode="{CITY_MODE.get(it["name"], 'both')}" onclick="location.href='ispolnitel.html?m={quote(it["name"])}&p={quote(it["price"])}{fastq}'">
           <div class="thumb"><span class="spec">{it["spec"]}</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">{it["icon"]}</svg>
           </div>
           <h3>{it["name"]}</h3>{fastbadge}
-          <div class="meta">{it["meta"]}</div>{att}
+          <div class="meta">{it["city"]} · {it["meta"]}</div>{att}
           <div class="rate"><span class="star">★★★★★</span> <b>{r}</b> · {it["orders"]} заказов</div>{deliv}{mint}
           <div class="line">
             <span class="badge"><span class="dot"></span> {it["status"]}</span>
@@ -297,7 +309,7 @@ pack_page = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Комплект техники — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=93">
+<link rel="stylesheet" href="styles.css?v=102">
 </head>
 <body>
 <header>
@@ -359,7 +371,7 @@ document.getElementById('packBody').innerHTML =
   '</div>';
 </script>
 <script src="phone.js?v=3"></script>
-<script src="location.js?v=3"></script>
+<script src="location.js?v=4"></script>
 </body>
 </html>
 """
@@ -384,7 +396,7 @@ eq_page = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Оборудование — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=93">
+<link rel="stylesheet" href="styles.css?v=102">
 </head>
 <body>
 <header>
@@ -486,7 +498,7 @@ res.addEventListener('click', function(e){
 render();
 </script>
 <script src="phone.js?v=3"></script>
-<script src="location.js?v=3"></script>
+<script src="location.js?v=4"></script>
 <script src="auth.js?v=2"></script>
 </body>
 </html>
@@ -508,7 +520,7 @@ srochno_page = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Нужно сейчас — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=93">
+<link rel="stylesheet" href="styles.css?v=102">
 </head>
 <body>
 <header>
@@ -752,7 +764,7 @@ function startClock(){
 }
 </script>
 <script src="phone.js?v=3"></script>
-<script src="location.js?v=3"></script>
+<script src="location.js?v=4"></script>
 </body>
 </html>
 """
@@ -768,7 +780,7 @@ HEAD = '''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} — свободные машины и цены | Машрут</title>
 <meta name="description" content="{desc} Свободные машины с оператором по России, цены и даты.">
-<link rel="stylesheet" href="styles.css?v=93">
+<link rel="stylesheet" href="styles.css?v=102">
 </head>
 <body>
 
@@ -806,7 +818,7 @@ FOOT = '''
 </footer>
 </body>
 <script src="phone.js?v=3"></script>
-<script src="location.js?v=3"></script>
+<script src="location.js?v=4"></script>
 </html>
 '''
 
@@ -928,7 +940,7 @@ def city_page(fname, city):
         f'<a class="feat" href="usluga-{sid}.html" style="text-decoration:none">'
         f'<h3>{title}</h3><p>{desc}</p></a>'
         for sid, title, desc, ic, frm in SERVICES)
-    cards = "".join(card(i, '') for i in items[:8])
+    cards = ''.join(card(i, '') for i in items)
     html = f"""<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -937,7 +949,7 @@ def city_page(fname, city):
 <title>Техника с оператором — {city} — Машрут</title>
 <meta name="description" content="Заказать экскаватор, самосвал, вышку или кран. Цену называет владелец техники, вы выбираете по цене и рейтингу.">
 <link rel="icon" href="logo-h-armenian.png">
-<link rel="stylesheet" href="styles.css?v=94">
+<link rel="stylesheet" href="styles.css?v=102">
 </head>
 <body>
 <header>
@@ -1026,14 +1038,24 @@ def city_page(fname, city):
 
 <script src="phone.js?v=3"></script>
 <script src="auth.js?v=2"></script>
-<script src="location.js?v=3"></script>
-<script src="cities.js?v=2"></script>
+<script src="location.js?v=4"></script>
+<script src="cities.js?v=3"></script>
 <script>
 (function(){{
   var c = '';
   try {{ c = new URLSearchParams(location.search).get('c') || ''; }} catch(e){{}}
   if (!c) return;
   document.querySelectorAll('[data-city]').forEach(function(el){{ el.textContent = c; }});
+  var shown = 0;
+  document.querySelectorAll('.machines .card').forEach(function(card){{
+    var ok = card.getAttribute('data-city') === c;
+    card.hidden = !ok;
+    if (ok) shown++;
+  }});
+  var wrap = document.querySelector('.machines');
+  if (wrap && shown === 0){{
+    wrap.insertAdjacentHTML('afterend', '<div class="city-empty">В этом городе пока нет машин. Оставьте заявку — найдём технику и скажем, когда появится.</div>');
+  }}
   document.title = 'Техника с оператором — ' + c + ' — Машрут';
 }})();
 </script>
@@ -1169,8 +1191,18 @@ if 'svcSearch' in html:
 
 services_block = services_block.replace('__SUGGEST__', json.dumps(SUGGEST, ensure_ascii=False))
 html = html.replace('__SUGGEST__', json.dumps(SUGGEST, ensure_ascii=False))
+def _plural(n, one, few, many):
+    n = abs(n) % 100
+    if 11 <= n <= 14: return many
+    n = n % 10
+    if n == 1: return one
+    if 2 <= n <= 4: return few
+    return many
+
 html = html.replace('__MACHINES_COUNT__', str(len(items)))
 html = html.replace('__SERVICES_COUNT__', str(len(SERVICES)))
+html = html.replace(str(len(items)) + ' машин ·', str(len(items)) + ' ' + _plural(len(items), 'машина', 'машины', 'машин') + ' ·')
+html = html.replace(str(len(SERVICES)) + ' услуг', str(len(SERVICES)) + ' ' + _plural(len(SERVICES), 'услуга', 'услуги', 'услуг'))
 open('index.html','w',encoding='utf-8').write(html)
 json.dump({"services":[{"id":s[0],"title":s[1],"desc":s[2]} for s in SERVICES],
            "machines":items}, open('services.json','w',encoding='utf-8'), ensure_ascii=False, indent=1)
