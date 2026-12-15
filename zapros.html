@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Оставить заявку — Машрут</title>
 <meta name="description" content="Оставьте заявку на технику, если свободной не нашлось. Укажите дату и адрес — подберём машину и позвоним.">
-<link rel="stylesheet" href="styles.css?v=102">
+<link rel="stylesheet" href="styles.css?v=103">
 </head>
 <body>
 
@@ -89,7 +89,22 @@
             <input class="inp2" id="addrFrom" type="text" placeholder="Город, улица, дом" style="margin-top:0" autocomplete="off">
             <div style="height:12px"></div>
           </div>
-          <label class="consent" style="margin:0 0 12px" id="atPlaceWrap" hidden>
+          <div id="cargoDims">
+            <label>Размер кузова</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px" id="sizeChips">
+              <button type="button" class="chip" data-size="S" onclick="setSize('S')">S · до 3 м</button>
+              <button type="button" class="chip" data-size="M" onclick="setSize('M')">M · 6 м</button>
+              <button type="button" class="chip" data-size="L" onclick="setSize('L')">L · 8 м</button>
+              <button type="button" class="chip" data-size="XL" onclick="setSize('XL')">XL · 13,6 м</button>
+            </div>
+            <div id="sizeHint" style="font-size:12px;color:var(--muted);margin-top:6px">Не знаете точно — выберите примерно, владелец уточнит.</div>
+          </div>
+
+          <label class="consent" style="margin:12px 0 0">
+            <input type="checkbox" id="needLift" onchange="setDims()"><span>Нужен гидроборт</span>
+          </label>
+
+          <label class="consent" style="margin:12px 0" id="atPlaceWrap" hidden>
             <input type="checkbox" id="atPlace" onchange="setAtPlace()"><span>По месту — никуда не везти</span>
           </label>
         </div>
@@ -329,6 +344,12 @@ function send(){
   if (window.__reqPoint) parts.push('Точка на карте: указана');
   if (window.__reqPointB) parts.push('Вторая точка на карте: указана');
   if (window.__atPlace) parts.push('По месту — никуда не везти');
+  var lift = document.getElementById('needLift');
+  if (lift && lift.checked && !window.__atPlace) parts.push('Нужен гидроборт');
+  if (!window.__atPlace && window.__size && SIZES[window.__size]){
+    var sz = SIZES[window.__size];
+    parts.push('Кузов: ' + window.__size + ' · ' + sz.len + ' · до ' + sz.ton);
+  }
   var af = document.getElementById('addrFrom');
   if (af && af.value.trim() && !document.getElementById('cargoBox').hidden) parts.push('Забрать: ' + af.value.trim());
   var durOn = document.querySelector('#dur button.on');
@@ -348,6 +369,25 @@ function send(){
 </script>
 
 <script>
+var SIZES = {
+  S:  { len: 'до 3 м',    ton: '1,5 т', name: 'газель' },
+  M:  { len: '6 м',       ton: '5 т',   name: 'грузовик' },
+  L:  { len: '8 м',       ton: '10 т',  name: 'большой грузовик' },
+  XL: { len: '13,6 м',    ton: '20 т',  name: 'фура' }
+};
+
+function setSize(v){
+  window.__size = v;
+  document.querySelectorAll('#sizeChips .chip').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-size') === v);
+  });
+  var s = SIZES[v];
+  var hint = document.getElementById('sizeHint');
+  if (hint && s) hint.textContent = s.name + ' · кузов ' + s.len + ' · до ' + s.ton;
+}
+
+function setDims(){ window.__dimsChanged = true; }
+
 function setAtPlace(){
   var chk = document.getElementById('atPlace');
   var on = !!(chk && chk.checked);
@@ -358,6 +398,8 @@ function setAtPlace(){
   window.__atPlace = on;
 
   if (fromWrap) fromWrap.hidden = on;
+  var dimsWrap2 = document.getElementById('cargoDims');
+  if (dimsWrap2) dimsWrap2.hidden = on;
   if (lbl) lbl.textContent = on ? 'Адрес объекта' : (window.__reqCargo ? 'Куда привезти' : 'Адрес объекта');
 
   if (on){
@@ -409,6 +451,9 @@ function checkDeal(){
   if (cb) cb.hidden = !cargo;
 
   var isDump = (inp.value || '').toLowerCase().indexOf('самосвал') > -1 || (inp.value || '').toLowerCase().indexOf('манипулятор') > -1 || (inp.value || '').toLowerCase().indexOf('эвакуатор') > -1;
+  var dimsWrap = document.getElementById('cargoDims');
+  if (dimsWrap) dimsWrap.hidden = false;
+
   var atWrap = document.getElementById('atPlaceWrap');
   if (atWrap) atWrap.hidden = !isDump;
   if (!isDump){

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Добавить машину — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=102">
+<link rel="stylesheet" href="styles.css?v=103">
 </head>
 <body>
 
@@ -148,6 +148,9 @@
         <label for="bodyT">Кузов</label>
         <input class="inp2" id="bodyT" type="text" placeholder="тент 6 × 2,4 × 2,4 м" style="margin-top:0" autocomplete="off" oninput="setBody(this.value)">
         <div style="font-size:12px;color:var(--muted);margin-top:6px">Тип и размеры: борт, тент, изотерм, рефрижератор.</div>
+        <label class="consent" style="margin:12px 0 0">
+          <input type="checkbox" id="tailLift" onchange="setBody(document.getElementById('bodyT').value)"><span>Есть гидроборт</span>
+        </label>
       </div>
 
       <div class="field" id="sweepBox" hidden>
@@ -1569,6 +1572,8 @@ function go(n){
     var craneStr = (CRANE_H && isCrane(t)) ? ('вылет ' + CRANE_H + ' м') : '';
     var trailStr = (TRAIL_L && isTrail(t)) ? ('площадка ' + TRAIL_L + ' м') : '';
     var bodyStr = (BODY && isTruck(t)) ? BODY : '';
+    var liftEl = document.getElementById('tailLift');
+    if (isTruck(t) && liftEl && liftEl.checked) bodyStr = (bodyStr ? bodyStr + ', ' : '') + 'гидроборт';
     var liftStr = (LIFT && isLift(t)) ? ('люлька ' + LIFT) : '';
     var hopStr = (HOPPER && isSweeper(t)) ? ('бункер ' + HOPPER) : '';
     var manipStr = (MANIP && isManip(t)) ? ('кузов ' + MANIP) : '';

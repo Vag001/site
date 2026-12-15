@@ -1211,3 +1211,8 @@ footer .logo-img{height:50px;margin-top:0}
 .map-zoom button{width:34px;height:34px;border-radius:10px;border:none;background:#fff;font-size:18px;
   line-height:1;cursor:pointer;box-shadow:0 6px 16px -8px rgba(0,0,0,.4);color:#141414}
 .map-zoom button:active{transform:scale(.96)}
+
+/* машина в отклике */
+.of-car{font-size:13px;color:var(--muted);margin-top:8px}
+.of-car a{color:#B35400;text-decoration:none;font-weight:650}
+.of-car a:hover{text-decoration:underline}

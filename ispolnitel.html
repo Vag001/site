@@ -6,7 +6,7 @@
 <title>Иван Петров — самосвал 20 м³, рейтинг 4,9 · Машрут</title>
 <meta name="description" content="Проверенный исполнитель: самосвал 20 м³ с водителем. 127 заказов, рейтинг 4,9, 98% без отмен.">
 <link rel="icon" href="logo-h-armenian.png">
-<link rel="stylesheet" href="styles.css?v=102">
+<link rel="stylesheet" href="styles.css?v=103">
 </head>
 <body>
 
@@ -253,6 +253,11 @@ function extras(n){
   if (n.indexOf('кран')>-1 || n.indexOf('манипулятор')>-1) out.push(['Вылет стрелы','18 м']);
   if (n.indexOf('манипулятор')>-1) out.push(['Размер кузова','6 × 2,4 м']);
   if (n.indexOf('самосвал')>-1) out.push(['Разгрузка','назад и в бок']);
+  if (n.indexOf('грузовик 1,5')>-1) out.push(['Кузов','3,0 × 2,0 × 2,0 м']);
+  else if (n.indexOf('грузовик 5')>-1) out.push(['Кузов','6,2 × 2,3 × 2,3 м']);
+  else if (n.indexOf('грузовик 10')>-1) out.push(['Кузов','8,0 × 2,4 × 2,5 м']);
+  else if (n.indexOf('фура')>-1) out.push(['Кузов','13,6 × 2,45 × 2,7 м']);
+  else if (n.indexOf('рефрижератор')>-1) out.push(['Кузов','13,6 × 2,45 × 2,7 м']);
   if (n.indexOf('фура')>-1 || n.indexOf('грузовик')>-1 || n.indexOf('рефрижератор')>-1)
     out.push(['Тип кузова','тент, борт']);
   if (n.indexOf('контейнер')>-1) out.push(['Состояние','новое и б/у']);

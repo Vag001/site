@@ -43,7 +43,7 @@ DATA = [
  ("Фура 20 т","20 т · 82 м³","28 000 ₽","смена","12,6 км · 13,6 × 2,45 × 2,7 м · тент",["gruzoperevozki"]),
  ("Автоманипулятор 10 т","10 т · стрела 8 м","21 000 ₽","смена","6,1 км · борт 6,2 м",["gruzoperevozki","pogruzka"]),
  ("Трал 40 т","40 т · длина 13 м","25 000 ₽","смена","19,5 км · низкорамный",["gruzoperevozki"]),
- ("Рефрижератор 20 т","20 т · −18 °C","30 000 ₽","смена","13,9 км · 82 м³",["gruzoperevozki"]),
+ ("Рефрижератор 20 т","20 т · −18 °C","30 000 ₽","смена","13,9 км · 13,6 × 2,45 × 2,7 м",["gruzoperevozki"]),
  ("Бетономиксер 8 м³","барабан 8 м³","от 45 000 ₽","рейс","12,3 км · доставка бетона",["gruzoperevozki"]),
  ("Бетономиксер 6 м³","барабан 6 м³","от 36 000 ₽","рейс","8,7 км · доставка бетона",["gruzoperevozki"]),
  ("Негабарит","до 40 т","по запросу","рейс","17,0 км · с разрешениями",["gruzoperevozki"]),
@@ -309,7 +309,7 @@ pack_page = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Комплект техники — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=102">
+<link rel="stylesheet" href="styles.css?v=103">
 </head>
 <body>
 <header>
@@ -396,7 +396,7 @@ eq_page = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Оборудование — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=102">
+<link rel="stylesheet" href="styles.css?v=103">
 </head>
 <body>
 <header>
@@ -520,7 +520,7 @@ srochno_page = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Нужно сейчас — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=102">
+<link rel="stylesheet" href="styles.css?v=103">
 </head>
 <body>
 <header>
@@ -780,7 +780,7 @@ HEAD = '''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} — свободные машины и цены | Машрут</title>
 <meta name="description" content="{desc} Свободные машины с оператором по России, цены и даты.">
-<link rel="stylesheet" href="styles.css?v=102">
+<link rel="stylesheet" href="styles.css?v=103">
 </head>
 <body>
 
@@ -949,7 +949,7 @@ def city_page(fname, city):
 <title>Техника с оператором — {city} — Машрут</title>
 <meta name="description" content="Заказать экскаватор, самосвал, вышку или кран. Цену называет владелец техники, вы выбираете по цене и рейтингу.">
 <link rel="icon" href="logo-h-armenian.png">
-<link rel="stylesheet" href="styles.css?v=102">
+<link rel="stylesheet" href="styles.css?v=103">
 </head>
 <body>
 <header>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Отклики на заявку — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=102">
+<link rel="stylesheet" href="styles.css?v=103">
 </head>
 <body>
 
@@ -24,8 +24,8 @@
     <div class="order-head">
       <div>
         <div class="lbl">Заявка №1044 · <span id="ofCount">3 отклика</span></div>
-        <h1 style="font-size:22px;margin-top:6px">Самосвал 20 м³ · вывоз грунта</h1>
-        <div class="meta">8 декабря, 8:00 · Строгино · 3 рейса</div>
+        <h1 style="font-size:22px;margin-top:6px" id="ofTitle">Самосвал 20 м³ · вывоз грунта</h1>
+        <div class="meta" id="ofMeta">8 декабря, 8:00 · Строгино · 3 рейса</div>
       </div>
       <span class="pill hot">ждёт выбора до 18:00</span>
     </div>
@@ -51,16 +51,43 @@
 <script>
 var OFFERS = [
   {n:'Иван Петров', r:4.9, o:127, p:17500, d:2.4, t:'подача за 2 часа',
+   car:'Самосвал 20 м³', carSpec:'2021 г. · кузов 20 м³ · 25 т',
    note:'Машина свободна, могу быть к 7:40. Пропуск оформлю сам.', best:'дешевле всех'},
   {n:'Александр Ким', r:4.8, o:64, p:19000, d:1.2, t:'подача за 1 час',
+   car:'Самосвал 15 м³', carSpec:'2019 г. · кузов 15 м³ · 20 т',
    note:'Свободен с утра, ближе всех — 1,2 км до объекта.'},
   {n:'Сергей Волков', r:4.6, o:21, p:21500, d:8.5, t:'подача за 3 часа',
+   car:'Самосвал 25 м³', carSpec:'2022 г. · кузов 25 м³ · 30 т',
    note:'Возьму, если не найдёте ближе. Могу с двумя рейсами вместо трёх.'}
 ];
 
 var SORT = 'price';
 
 function money(n){ return n.toLocaleString('ru-RU') + ' ₽'; }
+
+var TRUCK_OFFERS = [
+  {n:'Иван Петров', r:4.9, o:127, p:12500, d:2.4, t:'подача за 1 час',
+   car:'Грузовик 5 т', carSpec:'2019 г. · кузов 6,2 × 2,3 × 2,3 м · 32 м³ · 5 т',
+   note:'Свободен с утра, подамся к 10:00.', best:'дешевле всех'},
+  {n:'Александр Ким', r:4.8, o:64, p:13500, d:1.2, t:'подача за 1 час',
+   car:'Грузовик 10 т', carSpec:'2021 г. · кузов 8,0 × 2,4 × 2,5 м · 48 м³ · 10 т',
+   note:'Возьму с гидробортом, если нужно.'},
+  {n:'Сергей Волков', r:4.6, o:21, p:15000, d:8.5, t:'подача за 2 часа',
+   car:'Грузовик 5 т', carSpec:'2020 г. · кузов 6,0 × 2,3 × 2,3 м · 30 м³ · 5 т',
+   note:'Ближе к вечеру свободен, могу после 14:00.'}
+];
+
+(function(){
+  var q = '';
+  try { q = (new URLSearchParams(location.search).get('what') || '').toLowerCase(); } catch(e){}
+  if (q.indexOf('грузовик') === -1) return;
+  OFFERS.length = 0;
+  TRUCK_OFFERS.forEach(function(o){ OFFERS.push(o); });
+  var t = document.getElementById('ofTitle');
+  if (t) t.textContent = 'Грузовик 5 т · перевозка';
+  var m = document.getElementById('ofMeta');
+  if (m) m.textContent = '15 декабря, 10:00 · Рязань → Москва · 5 т · 32 м³';
+})();
 
 function render(){
   var list = OFFERS.slice().sort(function(a, b){
@@ -81,6 +108,7 @@ function render(){
       +   '</div>'
       +   '<div class="of-price">' + money(o.p) + '</div>'
       + '</div>'
+      + (o.car ? '<div class="of-car">Машина: <a href="ispolnitel.html?m=' + encodeURIComponent(o.car) + '&p=' + o.p + '">' + o.car + '</a>' + (o.carSpec ? ' · ' + o.carSpec : '') + ' →</div>' : '')
       + '<div class="of-note">' + o.note + '</div>'
       + '<div class="of-btns">'
       +   '<button class="btn btn-primary" data-name="' + o.n + '" data-price="' + o.p + '">Выбрать</button>'

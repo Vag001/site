@@ -1219,6 +1219,11 @@ footer .logo-img{height:50px;margin-top:0}
   line-height:1;cursor:pointer;box-shadow:0 6px 16px -8px rgba(0,0,0,.4);color:#141414}
 .map-zoom button:active{transform:scale(.96)}
 
+/* машина в отклике */
+.of-car{font-size:13px;color:var(--muted);margin-top:8px}
+.of-car a{color:#B35400;text-decoration:none;font-weight:650}
+.of-car a:hover{text-decoration:underline}
+
 /* SPA-обёртка */
 .ts-page[hidden]{display:none}
 </style>
@@ -2508,6 +2513,9 @@ document.getElementById('msg').addEventListener('keydown', function(e){
         <label for="bodyT">Кузов</label>
         <input class="inp2" id="bodyT" type="text" placeholder="тент 6 × 2,4 × 2,4 м" style="margin-top:0" autocomplete="off" oninput="setBody(this.value)">
         <div style="font-size:12px;color:var(--muted);margin-top:6px">Тип и размеры: борт, тент, изотерм, рефрижератор.</div>
+        <label class="consent" style="margin:12px 0 0">
+          <input type="checkbox" id="tailLift" onchange="setBody(document.getElementById('bodyT').value)"><span>Есть гидроборт</span>
+        </label>
       </div>
 
       <div class="field" id="sweepBox" hidden>
@@ -3929,6 +3937,8 @@ function go(n){
     var craneStr = (CRANE_H && isCrane(t)) ? ('вылет ' + CRANE_H + ' м') : '';
     var trailStr = (TRAIL_L && isTrail(t)) ? ('площадка ' + TRAIL_L + ' м') : '';
     var bodyStr = (BODY && isTruck(t)) ? BODY : '';
+    var liftEl = document.getElementById('tailLift');
+    if (isTruck(t) && liftEl && liftEl.checked) bodyStr = (bodyStr ? bodyStr + ', ' : '') + 'гидроборт';
     var liftStr = (LIFT && isLift(t)) ? ('люлька ' + LIFT) : '';
     var hopStr = (HOPPER && isSweeper(t)) ? ('бункер ' + HOPPER) : '';
     var manipStr = (MANIP && isManip(t)) ? ('кузов ' + MANIP) : '';
@@ -4512,7 +4522,7 @@ function go(n){
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
           <h3>Рефрижератор 20 т</h3>
-          <div class="meta">Москва · 13,9 км · 82 м³</div>
+          <div class="meta">Москва · 13,9 км · 13,6 × 2,45 × 2,7 м</div>
           <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 22 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
@@ -5365,7 +5375,7 @@ function go(n){
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
           <h3>Рефрижератор 20 т</h3>
-          <div class="meta">Москва · 13,9 км · 82 м³</div>
+          <div class="meta">Москва · 13,9 км · 13,6 × 2,45 × 2,7 м</div>
           <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 22 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
@@ -6218,7 +6228,7 @@ function go(n){
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
           <h3>Рефрижератор 20 т</h3>
-          <div class="meta">Москва · 13,9 км · 82 м³</div>
+          <div class="meta">Москва · 13,9 км · 13,6 × 2,45 × 2,7 м</div>
           <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 22 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
@@ -7071,7 +7081,7 @@ function go(n){
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
           <h3>Рефрижератор 20 т</h3>
-          <div class="meta">Москва · 13,9 км · 82 м³</div>
+          <div class="meta">Москва · 13,9 км · 13,6 × 2,45 × 2,7 м</div>
           <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 22 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
@@ -7924,7 +7934,7 @@ function go(n){
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
           <h3>Рефрижератор 20 т</h3>
-          <div class="meta">Москва · 13,9 км · 82 м³</div>
+          <div class="meta">Москва · 13,9 км · 13,6 × 2,45 × 2,7 м</div>
           <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 22 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
@@ -16472,6 +16482,393 @@ function heroGo(){
 }
 </script>
 
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+
+<script>
+(function(){
+  var inp = document.getElementById('heroSearch');
+  var box = document.getElementById('heroSugg');
+  if (!inp || !box) return;
+  function data(){ return window.TS_SUGGEST || []; }
+  function esc(x){ return x.replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q){ box.classList.remove('show'); box.innerHTML = ''; return; }
+    var hits = data().filter(function(d){ return d.t.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!hits.length){
+      box.innerHTML = '<a href="zapros.html?what=' + encodeURIComponent(inp.value.trim()) + '">'
+        + '<span>Оставить заявку — подберём вручную</span><span class="kind">Заявка</span></a>';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = hits.map(function(d){
+      var t = d.t, i = t.toLowerCase().indexOf(q);
+      var html = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+      return '<a href="' + d.u + '"><span>' + html + '</span><span class="kind">' + d.k + '</span></a>';
+    }).join('');
+    box.classList.add('show');
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); heroGo(); }
+    if (e.key === 'Escape'){ box.classList.remove('show'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!box.contains(e.target) && e.target !== inp) box.classList.remove('show');
+  });
+})();
+function heroGo(){
+  var q = (document.getElementById('heroSearch').value || '').trim();
+  var t = document.getElementById('svc' + 'Search');
+  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
+  var sec = document.getElementById('services');
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
 <script>
 (function(){
   var inp = document.getElementById('svcSearch');
@@ -16816,6 +17213,11 @@ function extras(n){
   if (n.indexOf('кран')>-1 || n.indexOf('манипулятор')>-1) out.push(['Вылет стрелы','18 м']);
   if (n.indexOf('манипулятор')>-1) out.push(['Размер кузова','6 × 2,4 м']);
   if (n.indexOf('самосвал')>-1) out.push(['Разгрузка','назад и в бок']);
+  if (n.indexOf('грузовик 1,5')>-1) out.push(['Кузов','3,0 × 2,0 × 2,0 м']);
+  else if (n.indexOf('грузовик 5')>-1) out.push(['Кузов','6,2 × 2,3 × 2,3 м']);
+  else if (n.indexOf('грузовик 10')>-1) out.push(['Кузов','8,0 × 2,4 × 2,5 м']);
+  else if (n.indexOf('фура')>-1) out.push(['Кузов','13,6 × 2,45 × 2,7 м']);
+  else if (n.indexOf('рефрижератор')>-1) out.push(['Кузов','13,6 × 2,45 × 2,7 м']);
   if (n.indexOf('фура')>-1 || n.indexOf('грузовик')>-1 || n.indexOf('рефрижератор')>-1)
     out.push(['Тип кузова','тент, борт']);
   if (n.indexOf('контейнер')>-1) out.push(['Состояние','новое и б/у']);
@@ -17596,7 +17998,7 @@ function setState(btn, mode){
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
           <h3>Рефрижератор 20 т</h3>
-          <div class="meta">Москва · 13,9 км · 82 м³</div>
+          <div class="meta">Москва · 13,9 км · 13,6 × 2,45 × 2,7 м</div>
           <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 22 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
@@ -18404,8 +18806,8 @@ render();
     <div class="order-head">
       <div>
         <div class="lbl">Заявка №1044 · <span id="ofCount">3 отклика</span></div>
-        <h1 style="font-size:22px;margin-top:6px">Самосвал 20 м³ · вывоз грунта</h1>
-        <div class="meta">8 декабря, 8:00 · Строгино · 3 рейса</div>
+        <h1 style="font-size:22px;margin-top:6px" id="ofTitle">Самосвал 20 м³ · вывоз грунта</h1>
+        <div class="meta" id="ofMeta">8 декабря, 8:00 · Строгино · 3 рейса</div>
       </div>
       <span class="pill hot">ждёт выбора до 18:00</span>
     </div>
@@ -18431,16 +18833,43 @@ render();
 <script>
 var OFFERS = [
   {n:'Иван Петров', r:4.9, o:127, p:17500, d:2.4, t:'подача за 2 часа',
+   car:'Самосвал 20 м³', carSpec:'2021 г. · кузов 20 м³ · 25 т',
    note:'Машина свободна, могу быть к 7:40. Пропуск оформлю сам.', best:'дешевле всех'},
   {n:'Александр Ким', r:4.8, o:64, p:19000, d:1.2, t:'подача за 1 час',
+   car:'Самосвал 15 м³', carSpec:'2019 г. · кузов 15 м³ · 20 т',
    note:'Свободен с утра, ближе всех — 1,2 км до объекта.'},
   {n:'Сергей Волков', r:4.6, o:21, p:21500, d:8.5, t:'подача за 3 часа',
+   car:'Самосвал 25 м³', carSpec:'2022 г. · кузов 25 м³ · 30 т',
    note:'Возьму, если не найдёте ближе. Могу с двумя рейсами вместо трёх.'}
 ];
 
 var SORT = 'price';
 
 function money(n){ return n.toLocaleString('ru-RU') + ' ₽'; }
+
+var TRUCK_OFFERS = [
+  {n:'Иван Петров', r:4.9, o:127, p:12500, d:2.4, t:'подача за 1 час',
+   car:'Грузовик 5 т', carSpec:'2019 г. · кузов 6,2 × 2,3 × 2,3 м · 32 м³ · 5 т',
+   note:'Свободен с утра, подамся к 10:00.', best:'дешевле всех'},
+  {n:'Александр Ким', r:4.8, o:64, p:13500, d:1.2, t:'подача за 1 час',
+   car:'Грузовик 10 т', carSpec:'2021 г. · кузов 8,0 × 2,4 × 2,5 м · 48 м³ · 10 т',
+   note:'Возьму с гидробортом, если нужно.'},
+  {n:'Сергей Волков', r:4.6, o:21, p:15000, d:8.5, t:'подача за 2 часа',
+   car:'Грузовик 5 т', carSpec:'2020 г. · кузов 6,0 × 2,3 × 2,3 м · 30 м³ · 5 т',
+   note:'Ближе к вечеру свободен, могу после 14:00.'}
+];
+
+(function(){
+  var q = '';
+  try { q = (new URLSearchParams(location.search).get('what') || '').toLowerCase(); } catch(e){}
+  if (q.indexOf('грузовик') === -1) return;
+  OFFERS.length = 0;
+  TRUCK_OFFERS.forEach(function(o){ OFFERS.push(o); });
+  var t = document.getElementById('ofTitle');
+  if (t) t.textContent = 'Грузовик 5 т · перевозка';
+  var m = document.getElementById('ofMeta');
+  if (m) m.textContent = '15 декабря, 10:00 · Рязань → Москва · 5 т · 32 м³';
+})();
 
 function render(){
   var list = OFFERS.slice().sort(function(a, b){
@@ -18461,6 +18890,7 @@ function render(){
       +   '</div>'
       +   '<div class="of-price">' + money(o.p) + '</div>'
       + '</div>'
+      + (o.car ? '<div class="of-car">Машина: <a href="ispolnitel.html?m=' + encodeURIComponent(o.car) + '&p=' + o.p + '">' + o.car + '</a>' + (o.carSpec ? ' · ' + o.carSpec : '') + ' →</div>' : '')
       + '<div class="of-note">' + o.note + '</div>'
       + '<div class="of-btns">'
       +   '<button class="btn btn-primary" data-name="' + o.n + '" data-price="' + o.p + '">Выбрать</button>'
@@ -19285,7 +19715,7 @@ function startClock(){
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
           <h3>Рефрижератор 20 т</h3>
-          <div class="meta">Москва · 13,9 км · 82 м³</div>
+          <div class="meta">Москва · 13,9 км · 13,6 × 2,45 × 2,7 м</div>
           <div class="rate"><span class="star">★★★★★</span> <b>5,0</b> · 22 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
@@ -22002,7 +22432,22 @@ document.addEventListener('keydown', function(e){
             <input class="inp2" id="addrFrom" type="text" placeholder="Город, улица, дом" style="margin-top:0" autocomplete="off">
             <div style="height:12px"></div>
           </div>
-          <label class="consent" style="margin:0 0 12px" id="atPlaceWrap" hidden>
+          <div id="cargoDims">
+            <label>Размер кузова</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px" id="sizeChips">
+              <button type="button" class="chip" data-size="S" onclick="setSize('S')">S · до 3 м</button>
+              <button type="button" class="chip" data-size="M" onclick="setSize('M')">M · 6 м</button>
+              <button type="button" class="chip" data-size="L" onclick="setSize('L')">L · 8 м</button>
+              <button type="button" class="chip" data-size="XL" onclick="setSize('XL')">XL · 13,6 м</button>
+            </div>
+            <div id="sizeHint" style="font-size:12px;color:var(--muted);margin-top:6px">Не знаете точно — выберите примерно, владелец уточнит.</div>
+          </div>
+
+          <label class="consent" style="margin:12px 0 0">
+            <input type="checkbox" id="needLift" onchange="setDims()"><span>Нужен гидроборт</span>
+          </label>
+
+          <label class="consent" style="margin:12px 0" id="atPlaceWrap" hidden>
             <input type="checkbox" id="atPlace" onchange="setAtPlace()"><span>По месту — никуда не везти</span>
           </label>
         </div>
@@ -22242,6 +22687,12 @@ function send(){
   if (window.__reqPoint) parts.push('Точка на карте: указана');
   if (window.__reqPointB) parts.push('Вторая точка на карте: указана');
   if (window.__atPlace) parts.push('По месту — никуда не везти');
+  var lift = document.getElementById('needLift');
+  if (lift && lift.checked && !window.__atPlace) parts.push('Нужен гидроборт');
+  if (!window.__atPlace && window.__size && SIZES[window.__size]){
+    var sz = SIZES[window.__size];
+    parts.push('Кузов: ' + window.__size + ' · ' + sz.len + ' · до ' + sz.ton);
+  }
   var af = document.getElementById('addrFrom');
   if (af && af.value.trim() && !document.getElementById('cargoBox').hidden) parts.push('Забрать: ' + af.value.trim());
   var durOn = document.querySelector('#dur button.on');
@@ -22261,6 +22712,25 @@ function send(){
 </script>
 
 <script>
+var SIZES = {
+  S:  { len: 'до 3 м',    ton: '1,5 т', name: 'газель' },
+  M:  { len: '6 м',       ton: '5 т',   name: 'грузовик' },
+  L:  { len: '8 м',       ton: '10 т',  name: 'большой грузовик' },
+  XL: { len: '13,6 м',    ton: '20 т',  name: 'фура' }
+};
+
+function setSize(v){
+  window.__size = v;
+  document.querySelectorAll('#sizeChips .chip').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-size') === v);
+  });
+  var s = SIZES[v];
+  var hint = document.getElementById('sizeHint');
+  if (hint && s) hint.textContent = s.name + ' · кузов ' + s.len + ' · до ' + s.ton;
+}
+
+function setDims(){ window.__dimsChanged = true; }
+
 function setAtPlace(){
   var chk = document.getElementById('atPlace');
   var on = !!(chk && chk.checked);
@@ -22271,6 +22741,8 @@ function setAtPlace(){
   window.__atPlace = on;
 
   if (fromWrap) fromWrap.hidden = on;
+  var dimsWrap2 = document.getElementById('cargoDims');
+  if (dimsWrap2) dimsWrap2.hidden = on;
   if (lbl) lbl.textContent = on ? 'Адрес объекта' : (window.__reqCargo ? 'Куда привезти' : 'Адрес объекта');
 
   if (on){
@@ -22322,6 +22794,9 @@ function checkDeal(){
   if (cb) cb.hidden = !cargo;
 
   var isDump = (inp.value || '').toLowerCase().indexOf('самосвал') > -1 || (inp.value || '').toLowerCase().indexOf('манипулятор') > -1 || (inp.value || '').toLowerCase().indexOf('эвакуатор') > -1;
+  var dimsWrap = document.getElementById('cargoDims');
+  if (dimsWrap) dimsWrap.hidden = false;
+
   var atWrap = document.getElementById('atPlaceWrap');
   if (atWrap) atWrap.hidden = !isDump;
   if (!isDump){
