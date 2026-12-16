@@ -132,11 +132,26 @@
 
         <div id="wmRoute" hidden style="margin-top:12px">
           <label for="routeFrom">Откуда</label>
-          <input class="inp2" id="routeFrom" type="text" style="margin-top:0" autocomplete="off" oninput="setRoute()">
+          <input class="inp2" id="routeFrom" type="text" list="cityList2" style="margin-top:0" autocomplete="off" oninput="setRoute()">
           <label for="routeTo" style="margin-top:12px">Куда</label>
-          <input class="inp2" id="routeTo" type="text" style="margin-top:0" autocomplete="off" oninput="setRoute()">
+          <input class="inp2" id="routeTo" type="text" list="cityList2" style="margin-top:0" autocomplete="off" oninput="setRoute()">
+          <datalist id="cityList2"></datalist>
           <label for="routeDate" style="margin-top:12px">Когда</label>
           <input class="inp2" id="routeDate" type="date" style="margin-top:0" oninput="setRoute()">
+
+          <div class="basemap" id="routeMap" style="height:220px;margin-top:12px;cursor:crosshair">
+            <canvas id="routeCanvas" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+            <div class="bm-label" id="routeMapLabel" style="pointer-events:none">нажмите на город — откуда</div>
+            <div class="map-zoom">
+              <button type="button" onclick="zoomRoute(event, 0.5)">+</button>
+              <button type="button" onclick="zoomRoute(event, -0.5)">−</button>
+            </div>
+            <button type="button" class="map-close" id="routeClose" onclick="closeRouteMap(event)">✕</button>
+          </div>
+          <div class="map-tools">
+            <button type="button" class="map-open" id="routeFullBtn" onclick="toggleRouteMap()">⤢ Открыть карту</button>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px">Первый клик — откуда, второй — куда. Можно и вписать город в поля.</div>
         </div>
 
         <div id="wmAny" hidden style="margin-top:12px">
@@ -148,6 +163,15 @@
         <label for="bodyT">Кузов</label>
         <input class="inp2" id="bodyT" type="text" placeholder="тент 6 × 2,4 × 2,4 м" style="margin-top:0" autocomplete="off" oninput="setBody(this.value)">
         <div style="font-size:12px;color:var(--muted);margin-top:6px">Тип и размеры: борт, тент, изотерм, рефрижератор.</div>
+        <label style="margin-top:14px;display:block">Размер кузова</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px" id="bodySizes">
+          <button type="button" class="chip" data-bs="S" onclick="setBodySize('S')">S · до 3 м</button>
+          <button type="button" class="chip" data-bs="M" onclick="setBodySize('M')">M · 6 м</button>
+          <button type="button" class="chip" data-bs="L" onclick="setBodySize('L')">L · 8 м</button>
+          <button type="button" class="chip" data-bs="XL" onclick="setBodySize('XL')">XL · 13,6 м</button>
+        </div>
+        <div id="bodySizeHint" style="font-size:12px;color:var(--muted);margin-top:6px">Грузовой класс — по длине кузова.</div>
+
         <label class="consent" style="margin:12px 0 0">
           <input type="checkbox" id="tailLift" onchange="setBody(document.getElementById('bodyT').value)"><span>Есть гидроборт</span>
         </label>
@@ -482,7 +506,7 @@
       <h1>Фото</h1>
       <p class="sub">Одно-два фото — и карточка готова. Клиент выбирает глазами.</p>
 
-      <div class="field">
+      <div class="field" id="advBox">
         <label>Срок объявления</label>
         <div class="adv-note">
           <b>Месяц с автопродлением.</b> Объявление видно в каталоге и продлевается само.
@@ -913,11 +937,130 @@ function setWm(v){
   var c = document.getElementById('wmAny');
   if (a) a.hidden = (v !== 'city');
   if (b2) b2.hidden = (v !== 'route');
+  if (v === 'route') setTimeout(drawRouteMap, 0);
+  setRoute();
   if (c) c.hidden = (v !== 'any');
 }
 
 function setCityRad(v){ CITY_RAD = v || '100'; }
-function setRoute(){}
+var RM_A = null, RM_B = null;
+
+var ROUTE_Z = 1;
+
+function routeProj(lon, lat, w, h){
+  var nx = (lon - 19) / (191 - 19);
+  var ny = (82 - lat) / (82 - 41);
+  return {
+    x: w / 2 + (nx - 0.5) * w * ROUTE_Z,
+    y: h / 2 + (ny - 0.5) * h * ROUTE_Z
+  };
+}
+
+function zoomRoute(ev, delta){
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  ROUTE_Z = Math.max(1, Math.min(3, ROUTE_Z + delta));
+  drawRouteMap();
+}
+
+function toggleRouteMap(){
+  var m = document.getElementById('routeMap');
+  var b = document.getElementById('routeFullBtn');
+  var on = m.classList.toggle('map-full');
+  if (b) b.textContent = on ? '✕ Закрыть карту' : '⤢ Открыть карту';
+  setTimeout(drawRouteMap, 0);
+}
+
+function closeRouteMap(ev){
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  var m = document.getElementById('routeMap');
+  var b = document.getElementById('routeFullBtn');
+  m.classList.remove('map-full');
+  if (b) b.textContent = '⤢ Открыть карту';
+  setTimeout(drawRouteMap, 0);
+}
+
+function drawRouteMap(){
+  var c = document.getElementById('routeCanvas');
+  var box = document.getElementById('routeMap');
+  if (!c || !box || !window.CITIES) return;
+  var w = box.clientWidth, h = box.clientHeight;
+  if (!w || !h) return;
+
+  var dpr = window.devicePixelRatio || 1;
+  c.width = Math.round(w * dpr);
+  c.height = Math.round(h * dpr);
+  var ctx = c.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+
+  window.CITIES.forEach(function(city){
+    var p = routeProj(city.lon, city.lat, w, h);
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 1.2, 0, 6.3);
+    ctx.fillStyle = '#b9b2a9';
+    ctx.fill();
+  });
+
+  function mark(city, color){
+    if (!city) return;
+    var p = routeProj(city.lon, city.lat, w, h);
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 4.5, 0, 6.3);
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+  mark(RM_A, '#FF6B00');
+  mark(RM_B, '#141414');
+}
+
+function routeClick(e){
+  if (!window.CITIES) return;
+  var box = document.getElementById('routeMap');
+  var r = box.getBoundingClientRect();
+  var x = e.clientX - r.left, y = e.clientY - r.top;
+  var w = r.width, h = r.height;
+
+  var best = null, bd = Infinity;
+  window.CITIES.forEach(function(city){
+    var p = routeProj(city.lon, city.lat, w, h);
+    var d = (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y);
+    if (d < bd){ bd = d; best = city; }
+  });
+
+  if (!best) return;
+
+  if (RM_A && !RM_B){
+    RM_B = best;
+    document.getElementById('routeTo').value = best.n;
+  } else {
+    RM_A = best;
+    RM_B = null;
+    document.getElementById('routeFrom').value = best.n;
+    document.getElementById('routeTo').value = '';
+  }
+
+  var lab = document.getElementById('routeMapLabel');
+  if (lab) lab.textContent = RM_A && RM_B ? ('маршрут: ' + RM_A.n + ' → ' + RM_B.n) : ('откуда: ' + best.n + ' — нажмите, чтобы выбрать куда');
+
+  drawRouteMap();
+  setRoute();
+}
+
+(function(){
+  var m = document.getElementById('routeMap');
+  if (m) m.addEventListener('click', routeClick);
+  window.addEventListener('resize', drawRouteMap);
+})();
+
+function setRoute(){
+  var box = document.getElementById('advBox');
+  if (!box) return;
+  var route = WM === 'route';
+  var rf = (document.getElementById('routeFrom').value || '').trim();
+  var rt = (document.getElementById('routeTo').value || '').trim();
+  var rd = document.getElementById('routeDate').value;
+  box.hidden = route && !!(rf && rt && rd);
+}
 
 var MAST = '';
 
@@ -1089,6 +1232,24 @@ function setLift(v){ LIFT = (v || '').trim(); }
 function isLift(t){ return (t || '').toLowerCase().indexOf('вышк') > -1; }
 
 var BODY = '';
+var BODY_SIZE = '';
+var BODY_SIZES = {
+  S:  { len: 'до 3 м',  ton: '1,5 т', name: 'газель' },
+  M:  { len: '6 м',     ton: '5 т',   name: 'грузовик' },
+  L:  { len: '8 м',     ton: '10 т',  name: 'большой грузовик' },
+  XL: { len: '13,6 м',  ton: '20 т',  name: 'фура' }
+};
+
+function setBodySize(v){
+  BODY_SIZE = v;
+  document.querySelectorAll('#bodySizes .chip').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-bs') === v);
+  });
+  var s = BODY_SIZES[v];
+  var hint = document.getElementById('bodySizeHint');
+  if (hint && s) hint.textContent = s.name + ' · кузов ' + s.len + ' · до ' + s.ton;
+  setBody(document.getElementById('bodyT').value);
+}
 
 function setBody(v){ BODY = (v || '').trim(); }
 
@@ -1572,6 +1733,10 @@ function go(n){
     var craneStr = (CRANE_H && isCrane(t)) ? ('вылет ' + CRANE_H + ' м') : '';
     var trailStr = (TRAIL_L && isTrail(t)) ? ('площадка ' + TRAIL_L + ' м') : '';
     var bodyStr = (BODY && isTruck(t)) ? BODY : '';
+    if (isTruck(t) && BODY_SIZE && BODY_SIZES[BODY_SIZE]){
+      var bs = BODY_SIZES[BODY_SIZE];
+      bodyStr = (bodyStr ? bodyStr + ' · ' : '') + 'кузов ' + BODY_SIZE + ' · ' + bs.len;
+    }
     var liftEl = document.getElementById('tailLift');
     if (isTruck(t) && liftEl && liftEl.checked) bodyStr = (bodyStr ? bodyStr + ', ' : '') + 'гидроборт';
     var liftStr = (LIFT && isLift(t)) ? ('люлька ' + LIFT) : '';
@@ -1640,7 +1805,7 @@ function go(n){
     var dl = dumpList();
     var dumpStr = dl.length ? ('разгрузка ' + dl.join(' и ')) : '';
     document.getElementById('pvTitle').textContent = [t, dealStr, und, spec, pumpStr, craneStr, trailStr, bodyStr, liftStr, hopStr, manipStr, workStr, miniStr, contStr, drillStr, wellStr, fellStr, toiletStr, genStr, compStr, weldStr, mastStr, wmStr, hddStr, diaStr, fuelStr, evacStr, dumpStr, attStr, comp, model].filter(Boolean).join(' · ');
-    var advStr = 'объявление на месяц, автопродление';
+    var advStr = (document.getElementById('advBox') && document.getElementById('advBox').hidden) ? '' : 'объявление на месяц, автопродление';
     document.getElementById('pvMeta').textContent = minVal + ' · радиус ' + document.getElementById('radius').value + ' км · ' + advStr;
     document.getElementById('pvPrice').textContent = (price === '0' ? 'цена не указана' : Number(price).toLocaleString('ru-RU') + ' ₽');
     var cmt = document.getElementById('cmt').value.trim();
