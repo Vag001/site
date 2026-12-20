@@ -844,7 +844,7 @@
   var c = '';
   try { c = new URLSearchParams(location.search).get('c') || ''; } catch(e){}
   if (!c) return;
-  document.querySelectorAll('[data-city]').forEach(function(el){ el.textContent = c; });
+  document.querySelectorAll('span[data-city]').forEach(function(el){ el.textContent = c; });
   var shown = 0;
   document.querySelectorAll('.machines .card').forEach(function(card){
     var ok = card.getAttribute('data-city') === c;

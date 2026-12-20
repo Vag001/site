@@ -1440,7 +1440,7 @@ footer .logo-img{height:50px;margin-top:0}
 </footer>
 
 <script src="citydata.js?v=2"></script>
-<script src="cities.js?v=6"></script>
+<script src="cities.js?v=7"></script>
 
 </div>
 <div class="ts-page" id="p-avtopark-form" hidden>
@@ -1966,7 +1966,7 @@ function preview(){
 <script src="auth.js?v=2"></script>
 <script src="location.js?v=4"></script>
 <script src="citydata.js?v=2"></script>
-<script src="cities.js?v=6"></script>
+<script src="cities.js?v=7"></script>
 
 </div>
 <div class="ts-page" id="p-avtopark-komplekt" hidden>
@@ -2367,7 +2367,7 @@ document.getElementById('msg').addEventListener('keydown', function(e){
 <script src="auth.js?v=2"></script>
 <script src="location.js?v=4"></script>
 <script src="citydata.js?v=2"></script>
-<script src="cities.js?v=6"></script>
+<script src="cities.js?v=7"></script>
 
 </div>
 <div class="ts-page" id="p-dobavit" hidden>
@@ -4182,7 +4182,7 @@ function go(n){
 }
 </script>
 <script src="citydata.js?v=2"></script>
-<script src="cities.js?v=6"></script>
+<script src="cities.js?v=7"></script>
 <script src="phone.js?v=3"></script>
 <script src="auth.js?v=2"></script>
 <script src="location.js?v=4"></script>
@@ -5032,7 +5032,7 @@ function go(n){
   var c = '';
   try { c = new URLSearchParams(location.search).get('c') || ''; } catch(e){}
   if (!c) return;
-  document.querySelectorAll('[data-city]').forEach(function(el){ el.textContent = c; });
+  document.querySelectorAll('span[data-city]').forEach(function(el){ el.textContent = c; });
   var shown = 0;
   document.querySelectorAll('.machines .card').forEach(function(card){
     var ok = card.getAttribute('data-city') === c;
@@ -5885,7 +5885,7 @@ function go(n){
   var c = '';
   try { c = new URLSearchParams(location.search).get('c') || ''; } catch(e){}
   if (!c) return;
-  document.querySelectorAll('[data-city]').forEach(function(el){ el.textContent = c; });
+  document.querySelectorAll('span[data-city]').forEach(function(el){ el.textContent = c; });
   var shown = 0;
   document.querySelectorAll('.machines .card').forEach(function(card){
     var ok = card.getAttribute('data-city') === c;
@@ -6738,7 +6738,7 @@ function go(n){
   var c = '';
   try { c = new URLSearchParams(location.search).get('c') || ''; } catch(e){}
   if (!c) return;
-  document.querySelectorAll('[data-city]').forEach(function(el){ el.textContent = c; });
+  document.querySelectorAll('span[data-city]').forEach(function(el){ el.textContent = c; });
   var shown = 0;
   document.querySelectorAll('.machines .card').forEach(function(card){
     var ok = card.getAttribute('data-city') === c;
@@ -7591,7 +7591,7 @@ function go(n){
   var c = '';
   try { c = new URLSearchParams(location.search).get('c') || ''; } catch(e){}
   if (!c) return;
-  document.querySelectorAll('[data-city]').forEach(function(el){ el.textContent = c; });
+  document.querySelectorAll('span[data-city]').forEach(function(el){ el.textContent = c; });
   var shown = 0;
   document.querySelectorAll('.machines .card').forEach(function(card){
     var ok = card.getAttribute('data-city') === c;
@@ -8444,7 +8444,7 @@ function go(n){
   var c = '';
   try { c = new URLSearchParams(location.search).get('c') || ''; } catch(e){}
   if (!c) return;
-  document.querySelectorAll('[data-city]').forEach(function(el){ el.textContent = c; });
+  document.querySelectorAll('span[data-city]').forEach(function(el){ el.textContent = c; });
   var shown = 0;
   document.querySelectorAll('.machines .card').forEach(function(card){
     var ok = card.getAttribute('data-city') === c;
@@ -9023,7 +9023,7 @@ document.querySelectorAll('.region-chip').forEach(function(c){
 
 
 <script src="citydata.js?v=2"></script>
-<script src="cities.js?v=6"></script>
+<script src="cities.js?v=7"></script>
 
 
 
@@ -9067,6 +9067,12 @@ function pickRole(r){
   try { localStorage.setItem('ts_role', r); } catch(e){}
 }
 </script>
+
+
+
+
+
+
 
 
 
@@ -9551,7 +9557,7 @@ function extras(n){
 <script src="auth.js?v=2"></script>
 <script src="location.js?v=4"></script>
 <script src="citydata.js?v=2"></script>
-<script src="cities.js?v=6"></script>
+<script src="cities.js?v=7"></script>
 
 </div>
 <div class="ts-page" id="p-kabinet" hidden>
@@ -9760,7 +9766,7 @@ function setState(btn, mode){
 <script src="auth.js?v=2"></script>
 <script src="location.js?v=4"></script>
 <script src="citydata.js?v=2"></script>
-<script src="cities.js?v=6"></script>
+<script src="cities.js?v=7"></script>
 
 </div>
 <div class="ts-page" id="p-kazan" hidden>
@@ -10600,7 +10606,7 @@ function setState(btn, mode){
   var c = '';
   try { c = new URLSearchParams(location.search).get('c') || ''; } catch(e){}
   if (!c) return;
-  document.querySelectorAll('[data-city]').forEach(function(el){ el.textContent = c; });
+  document.querySelectorAll('span[data-city]').forEach(function(el){ el.textContent = c; });
   var shown = 0;
   document.querySelectorAll('.machines .card').forEach(function(card){
     var ok = card.getAttribute('data-city') === c;
@@ -10688,7 +10694,7 @@ function send(what){
 <script src="auth.js?v=2"></script>
 <script src="location.js?v=4"></script>
 <script src="citydata.js?v=2"></script>
-<script src="cities.js?v=6"></script>
+<script src="cities.js?v=7"></script>
 
 </div>
 <div class="ts-page" id="p-max" hidden>
@@ -10810,7 +10816,7 @@ function send(what){
 </footer>
 
 <script src="citydata.js?v=2"></script>
-<script src="cities.js?v=6"></script>
+<script src="cities.js?v=7"></script>
 
 </div>
 <div class="ts-page" id="p-moizayavki" hidden>
@@ -10927,7 +10933,7 @@ function send(what){
 <script src="auth.js?v=2"></script>
 <script src="location.js?v=4"></script>
 <script src="citydata.js?v=2"></script>
-<script src="cities.js?v=6"></script>
+<script src="cities.js?v=7"></script>
 <script>
 (function(){
   var empty = new URLSearchParams(location.search).get('empty') === '1';
@@ -11267,7 +11273,7 @@ render();
 <script src="auth.js?v=2"></script>
 <script src="location.js?v=4"></script>
 <script src="citydata.js?v=2"></script>
-<script src="cities.js?v=6"></script>
+<script src="cities.js?v=7"></script>
 
 </div>
 <div class="ts-page" id="p-poisk" hidden>
@@ -12058,7 +12064,7 @@ render();
 <script src="auth.js?v=2"></script>
 <script src="location.js?v=4"></script>
 <script src="citydata.js?v=2"></script>
-<script src="cities.js?v=6"></script>
+<script src="cities.js?v=7"></script>
 <script>
 (function(){
   var inp = document.getElementById('qInput');
@@ -16128,7 +16134,7 @@ document.getElementById('last').addEventListener('keydown', function(e){ if (e.k
 <script src="auth.js?v=2"></script>
 <script src="location.js?v=4"></script>
 <script src="citydata.js?v=2"></script>
-<script src="cities.js?v=6"></script>
+<script src="cities.js?v=7"></script>
 
 </div>
 <div class="ts-page" id="p-vladelec" hidden>
@@ -16366,7 +16372,7 @@ function decline(id){
 <script src="auth.js?v=2"></script>
 <script src="location.js?v=4"></script>
 <script src="citydata.js?v=2"></script>
-<script src="cities.js?v=6"></script>
+<script src="cities.js?v=7"></script>
 <script>
 (function(){
   if (new URLSearchParams(location.search).get('empty') !== '1') return;
@@ -16699,7 +16705,7 @@ document.addEventListener('keydown', function(e){
 <script src="auth.js?v=2"></script>
 <script src="location.js?v=4"></script>
 <script src="citydata.js?v=2"></script>
-<script src="cities.js?v=6"></script>
+<script src="cities.js?v=7"></script>
 
 </div>
 <div class="ts-page" id="p-zapros" hidden>
@@ -17296,7 +17302,7 @@ document.addEventListener('keydown', function(e){
 <script src="auth.js?v=2"></script>
 <script src="location.js?v=4"></script>
 <script src="citydata.js?v=2"></script>
-<script src="cities.js?v=6"></script>
+<script src="cities.js?v=7"></script>
 
 </div>
 <div class="ts-page" id="p-zayavka" hidden>
@@ -17460,7 +17466,7 @@ setState(2, null);
 <script src="auth.js?v=2"></script>
 <script src="location.js?v=4"></script>
 <script src="citydata.js?v=2"></script>
-<script src="cities.js?v=6"></script>
+<script src="cities.js?v=7"></script>
 
 </div>
 <div class="ts-page" id="p-zayavki" hidden>
@@ -17860,7 +17866,7 @@ function filterReq(){
 <script src="auth.js?v=2"></script>
 <script src="location.js?v=4"></script>
 <script src="citydata.js?v=2"></script>
-<script src="cities.js?v=6"></script>
+<script src="cities.js?v=7"></script>
 <script>try{ filterReq(); }catch(e){}</script>
 <script>
 (function(){
@@ -18033,7 +18039,7 @@ function filterReq(){
       c = 'Москва';
       try { localStorage.setItem('ts_city', c); } catch(e){}
     }
-    document.querySelectorAll('[data-city]').forEach(function(el){ el.textContent = c; });
+    document.querySelectorAll('span[data-city]').forEach(function(el){ el.textContent = c; });
 
     // карта Яндекс на страницах услуг — центр по выбранному городу
     var co = cityCoords(c);

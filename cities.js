@@ -30,7 +30,7 @@
       c = 'Москва';
       try { localStorage.setItem('ts_city', c); } catch(e){}
     }
-    document.querySelectorAll('[data-city]').forEach(function(el){ el.textContent = c; });
+    document.querySelectorAll('span[data-city]').forEach(function(el){ el.textContent = c; });
 
     // карта Яндекс на страницах услуг — центр по выбранному городу
     var co = cityCoords(c);

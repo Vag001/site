@@ -825,7 +825,7 @@ FOOT = '''
 <script src="phone.js?v=3"></script>
 <script src="location.js?v=4"></script>
 <script src="citydata.js?v=2"></script>
-<script src="cities.js?v=6"></script>
+<script src="cities.js?v=7"></script>
 </html>
 '''
 
@@ -1086,7 +1086,7 @@ def poisk_page():
 <script src="auth.js?v=2"></script>
 <script src="location.js?v=4"></script>
 <script src="citydata.js?v=2"></script>
-<script src="cities.js?v=6"></script>
+<script src="cities.js?v=7"></script>
 <script>
 (function(){{
   var inp = document.getElementById('qInput');
@@ -1248,7 +1248,7 @@ def city_page(fname, city):
   var c = '';
   try {{ c = new URLSearchParams(location.search).get('c') || ''; }} catch(e){{}}
   if (!c) return;
-  document.querySelectorAll('[data-city]').forEach(function(el){{ el.textContent = c; }});
+  document.querySelectorAll('span[data-city]').forEach(function(el){{ el.textContent = c; }});
   var shown = 0;
   document.querySelectorAll('.machines .card').forEach(function(card){{
     var ok = card.getAttribute('data-city') === c;
