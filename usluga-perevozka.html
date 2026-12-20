@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Перевозка техники — свободные машины и цены | Машрут</title>
 <meta name="description" content="Трал и низкорамник. Доставить технику на объект и увезти. Свободные машины с оператором по России, цены и даты.">
-<link rel="stylesheet" href="styles.css?v=93">
+<link rel="stylesheet" href="styles.css?v=104">
 </head>
 <body>
 
@@ -37,38 +37,48 @@
         <iframe class="ymap" src="https://yandex.ru/map-widget/v1/?ll=37.6173%2C55.7558&z=11" loading="lazy" title="Карта свободных машин"></iframe>
         <div class="map-hint">Точное место машины — после подтверждения заказа</div>
       </div>      
+      <div id="radiusRow" class="radius-row" hidden style="margin-bottom:20px">
+        <span>Радиус поиска</span>
+        <select id="radSel" class="inp2" style="margin-top:0;margin-left:8px;max-width:160px">
+          <option value="50">50 км</option>
+          <option value="100" selected>100 км</option>
+          <option value="200">200 км</option>
+          <option value="500">500 км</option>
+          <option value="99999">Вся Россия</option>
+        </select>
+      </div>
       <div class="grid3" id="cardsBox">
-        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%A2%D1%80%D0%B0%D0%BB%2060%20%D1%82&p=32%20000%20%E2%82%BD'">
+        <article class="card machine" data-name="Трал 60 т" data-city="Москва" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%A2%D1%80%D0%B0%D0%BB%2060%20%D1%82&p=32%20000%20%E2%82%BD'">
           <div class="thumb"><span class="spec">60 т · длина 15 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
           <h3>Трал 60 т</h3>
-          <div class="meta">24,0 км · низкорамный</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 16 заказов</div>
+          <div class="meta">Москва · 24,0 км · низкорамный</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 46 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">32 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
-        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%9D%D0%B8%D0%B7%D0%BA%D0%BE%D1%80%D0%B0%D0%BC%D0%BD%D0%B8%D0%BA%2030%20%D1%82&p=21%20000%20%E2%82%BD'">
+        <article class="card machine" data-name="Низкорамник 30 т" data-city="Москва" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%9D%D0%B8%D0%B7%D0%BA%D0%BE%D1%80%D0%B0%D0%BC%D0%BD%D0%B8%D0%BA%2030%20%D1%82&p=21%20000%20%E2%82%BD'">
           <div class="thumb"><span class="spec">30 т · длина 11 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
           <h3>Низкорамник 30 т</h3>
-          <div class="meta">16,3 км · для мини-техники</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 46 заказов</div>
+          <div class="meta">Москва · 16,3 км · для мини-техники</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,9</b> · 71 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">21 000 ₽<span class="per">/ смена</span></span>
           </div>
         </article>
-        <article class="card machine" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%A2%D1%80%D0%B0%D0%BB%2040%20%D1%82&p=25%20000%20%E2%82%BD'">
+        <article class="card machine" data-name="Трал 40 т" data-city="Москва" data-mode="both" onclick="location.href='ispolnitel.html?m=%D0%A2%D1%80%D0%B0%D0%BB%2040%20%D1%82&p=25%20000%20%E2%82%BD'">
           <div class="thumb"><span class="spec">40 т · длина 13 м</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/></svg>
           </div>
           <h3>Трал 40 т</h3>
-          <div class="meta">19,5 км · низкорамный</div>
-          <div class="rate"><span class="star">★★★★★</span> <b>4,8</b> · 30 заказов</div>
+          <div class="meta">Москва · 19,5 км · низкорамный</div>
+          <div class="rate"><span class="star">★★★★★</span> <b>4,7</b> · 30 заказов</div>
           <div class="line">
             <span class="badge"><span class="dot"></span> свободен</span>
             <span class="price-sm">25 000 ₽<span class="per">/ смена</span></span>
@@ -80,18 +90,101 @@
       (function(){
         var box = document.getElementById('cardsBox');
         if (!box) return;
+
+        var CITY = '';
+        var RADIUS = 100;
+
+        function readCity(){
+          try { return localStorage.getItem('ts_city') || ''; } catch(e){ return ''; }
+        }
+
+        function coordOf(name){
+          var list = window.CITIES || [];
+          for (var i = 0; i < list.length; i++){ if (list[i].n === name) return list[i]; }
+          return null;
+        }
+
+        function km(a, b){
+          if (!a || !b) return 99999;
+          var R = 6371, rad = Math.PI / 180;
+          var dLat = (b.lat - a.lat) * rad, dLon = (b.lon - a.lon) * rad;
+          var x = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.sin(dLon/2)*Math.sin(dLon/2);
+          return 2 * R * Math.atan2(Math.sqrt(x), Math.sqrt(1-x));
+        }
+
+        var radSel = document.getElementById('radSel');
+        if (radSel) radSel.addEventListener('change', function(){ RADIUS = Number(this.value) || 100; apply(); });
+
         var btns = document.querySelectorAll('#citySwitch button');
+        var mode = 'all';
+
+        function apply(){
+          CITY = readCity();
+          var row = document.getElementById('radiusRow');
+          if (row) row.hidden = !CITY;
+
+          var shown = 0;
+          box.querySelectorAll('.card.machine').forEach(function(c){
+            var m = c.getAttribute('data-mode');
+            var cty = c.getAttribute('data-city');
+            var okMode = (mode === 'all' || m === mode || m === 'both');
+            var okCity = true;
+            if (CITY) okCity = (RADIUS >= 99999) ? true : (km(coordOf(CITY), coordOf(cty)) <= RADIUS);
+            var ok = okMode && okCity;
+            c.style.display = ok ? '' : 'none';
+            if (ok) shown++;
+          });
+
+          document.querySelectorAll('table tbody tr').forEach(function(r){
+            var n = r.getAttribute('data-name');
+            var c = n ? box.querySelector('.card[data-name="' + n + '"]') : null;
+            if (c) r.style.display = (c.style.display === 'none') ? 'none' : '';
+          });
+
+          var note = document.querySelector('.note');
+          if (note){
+            var where = '';
+            if (CITY) where = RADIUS >= 99999 ? (' · ' + CITY) : (' · до ' + RADIUS + ' км от ' + CITY);
+            note.textContent = 'Свободных машин: ' + shown + where + ' · с оператором · документы включены';
+          }
+
+          var msg = document.getElementById('svcNoCity');
+          if (shown === 0){
+            if (!msg){
+              msg = document.createElement('div');
+              msg.id = 'svcNoCity';
+              msg.className = 'city-empty';
+              msg.style.marginTop = '16px';
+              msg.innerHTML = 'В этом городе пока нет машин. <a href="zapros.html">Оставьте заявку</a> — найдём под задачу.';
+              box.parentNode.insertBefore(msg, box.nextSibling);
+            }
+            msg.hidden = false;
+            msg.innerHTML = CITY
+              ? ('В городе ' + CITY + ' пока нет машин. <a href="zapros.html">Оставьте заявку</a> — подберём вручную. <a href="#" id="svcShowAll" style="margin-left:8px">Показать все города</a>')
+              : 'Ничего не нашлось. <a href="zapros.html">Оставьте заявку</a> — подберём вручную.';
+            var all = document.getElementById('svcShowAll');
+            if (all) all.addEventListener('click', function(ev){
+              ev.preventDefault();
+              try { localStorage.removeItem('ts_city'); } catch(e){}
+              location.reload();
+            });
+          } else if (msg){
+            msg.hidden = true;
+          }
+        }
+
         btns.forEach(function(b){
           b.addEventListener('click', function(){
             btns.forEach(function(x){ x.classList.remove('on'); });
             b.classList.add('on');
-            var mode = b.getAttribute('data-mode');
-            box.querySelectorAll('.card.machine').forEach(function(c){
-              var m = c.getAttribute('data-mode');
-              c.style.display = (mode === 'all' || m === mode || m === 'both') ? '' : 'none';
-            });
+            mode = b.getAttribute('data-mode') || 'all';
+            apply();
           });
         });
+
+        apply();
+        document.addEventListener('DOMContentLoaded', apply);
+        window.addEventListener('load', apply);
       })();
       </script>
 
@@ -108,9 +201,9 @@
       <table>
         <thead><tr><th>Машина</th><th>Размер / объём</th><th>Цена</th><th>За</th></tr></thead>
         <tbody>
-          <tr><td>Трал 60 т</td><td class="spec-cell">60 т · длина 15 м</td><td class="num">32 000 ₽</td><td>смена</td></tr>
-          <tr><td>Низкорамник 30 т</td><td class="spec-cell">30 т · длина 11 м</td><td class="num">21 000 ₽</td><td>смена</td></tr>
-          <tr><td>Трал 40 т</td><td class="spec-cell">40 т · длина 13 м</td><td class="num">25 000 ₽</td><td>смена</td></tr>
+          <tr data-name="Трал 60 т"><td>Трал 60 т</td><td class="spec-cell">60 т · длина 15 м</td><td class="num">32 000 ₽</td><td>смена</td></tr>
+          <tr data-name="Низкорамник 30 т"><td>Низкорамник 30 т</td><td class="spec-cell">30 т · длина 11 м</td><td class="num">21 000 ₽</td><td>смена</td></tr>
+          <tr data-name="Трал 40 т"><td>Трал 40 т</td><td class="spec-cell">40 т · длина 13 м</td><td class="num">25 000 ₽</td><td>смена</td></tr>
         </tbody>
       </table>
       <p class="note">Простой по вине заказчика свыше 30 минут — по часовой ставке.</p>
@@ -155,5 +248,7 @@
 </footer>
 </body>
 <script src="phone.js?v=3"></script>
-<script src="location.js?v=3"></script>
+<script src="location.js?v=4"></script>
+<script src="citydata.js?v=2"></script>
+<script src="cities.js?v=5"></script>
 </html>

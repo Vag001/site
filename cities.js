@@ -11,6 +11,20 @@
     return 'gorod.html?c=' + encodeURIComponent(c.n);
   }
 
+  function remember(c){
+    try { localStorage.setItem('ts_city', c.n); } catch(e){}
+  }
+
+  function paintCity(){
+    var c = '';
+    try { c = localStorage.getItem('ts_city') || ''; } catch(e){}
+    if (!c){
+      c = 'Москва';
+      try { localStorage.setItem('ts_city', c); } catch(e){}
+    }
+    document.querySelectorAll('[data-city]').forEach(function(el){ el.textContent = c; });
+  }
+
   function openPicker(){
     if (document.getElementById('tsCities')) return;
     var bg = document.createElement('div');
@@ -43,8 +57,22 @@
         return;
       }
       listEl.innerHTML = items.slice(0, 80).map(function(c){
-        return '<a href="' + url(c) + '">' + c.n + (c.r ? '<span>' + c.r + '</span>' : '') + '</a>';
+        return '<a href="' + url(c) + '" data-city-pick="' + c.n + '">' + c.n + (c.r ? '<span>' + c.r + '</span>' : '') + '</a>';
       }).join('');
+      listEl.querySelectorAll('[data-city-pick]').forEach(function(a){
+        a.addEventListener('click', function(e){
+          var name = a.getAttribute('data-city-pick');
+          remember({ n: name });
+          var path = location.pathname;
+          var onCityPage = /gorod(-[a-z]+)?\.html$/.test(path);
+          if (onCityPage && name !== 'Москва'){
+            return; // перейдём на страницу города
+          }
+          e.preventDefault();
+          if (onCityPage) location.href = 'index.html';
+          else location.reload();
+        });
+      });
     }
 
     inp.addEventListener('input', render);
@@ -55,6 +83,8 @@
     document.getElementById('tsCityClose').addEventListener('click', close);
     bg.addEventListener('click', function(e){ if (e.target === bg) close(); });
   }
+
+  paintCity();
 
   document.querySelectorAll('.city-btn').forEach(function(b){
     b.addEventListener('click', openPicker);

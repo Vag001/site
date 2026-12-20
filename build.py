@@ -24,8 +24,8 @@ DATA = [
  ("Автовышка 22 м","высота 22 м","21 000 ₽","смена","6,2 км · оператор в люльке",["podem"]),
  ("Автовышка 28 м","высота 28 м","26 000 ₽","смена","11,4 км · для высотных работ",["podem"]),
  ("Длинномер 13 м","13 м · 20 т","18 000 ₽","рейс","6,4 км · борт, аппарели",["gruzoperevozki"]),
- ("Трал 60 т","60 т · длина 15 м","32 000 ₽","смена","24,0 км · низкорамный",["gruzoperevozki"]),
- ("Низкорамник 30 т","30 т · длина 11 м","21 000 ₽","смена","16,3 км · для мини-техники",["gruzoperevozki"]),
+ ("Трал 60 т","60 т · длина 15 м","32 000 ₽","смена","24,0 км · низкорамный",["gruzoperevozki","perevozka"]),
+ ("Низкорамник 30 т","30 т · длина 11 м","21 000 ₽","смена","16,3 км · для мини-техники",["gruzoperevozki","perevozka"]),
  ("Бункеровоз 20 м³","бункер 20 м³","14 000 ₽","рейс","7,8 км · вывоз мусора",["vyvoz"]),
  ("Мини-погрузчик 0,4 м³","г/п 0,9 т","16 000 ₽","смена","5,3 км · ковш и щётка",["pogruzka","zemlyanye"]),
  ("Экскаватор-погрузчик 1,3 м³","ковш 1,2 м³","21 000 ₽","смена","12,8 км · с гидромолотом",["pogruzka","zemlyanye"]),
@@ -42,7 +42,7 @@ DATA = [
  ("Грузовик 10 т","10 т · 48 м³","17 000 ₽","смена","7,8 км · 8,0 × 2,4 × 2,5 м · тент",["gruzoperevozki"]),
  ("Фура 20 т","20 т · 82 м³","28 000 ₽","смена","12,6 км · 13,6 × 2,45 × 2,7 м · тент",["gruzoperevozki"]),
  ("Автоманипулятор 10 т","10 т · стрела 8 м","21 000 ₽","смена","6,1 км · борт 6,2 м",["gruzoperevozki","pogruzka"]),
- ("Трал 40 т","40 т · длина 13 м","25 000 ₽","смена","19,5 км · низкорамный",["gruzoperevozki"]),
+ ("Трал 40 т","40 т · длина 13 м","25 000 ₽","смена","19,5 км · низкорамный",["gruzoperevozki","perevozka"]),
  ("Рефрижератор 20 т","20 т · −18 °C","30 000 ₽","смена","13,9 км · 13,6 × 2,45 × 2,7 м",["gruzoperevozki"]),
  ("Бетономиксер 8 м³","барабан 8 м³","от 45 000 ₽","рейс","12,3 км · доставка бетона",["gruzoperevozki"]),
  ("Бетономиксер 6 м³","барабан 6 м³","от 36 000 ₽","рейс","8,7 км · доставка бетона",["gruzoperevozki"]),
@@ -98,6 +98,7 @@ SERVICES = [
  ("podem","Подъём и монтаж","Автовышки и автокраны с оператором. Монтаж, фасады, освещение.","crane","от 17 000 ₽"),
  ("vyvoz","Вывоз грунта и мусора","Самосвалы и бункеровозы. Вывоз по ОССиГ, талоны, полигоны.","truck","от 9 500 ₽"),
  ("syphuchie","Доставка сыпучих","Песок, щебень, ПГС, чернозём, керамзит. Самосвалом, на объект.","box","от 4 500 ₽"),
+ ("perevozka","Перевозка техники","Трал и низкорамник. Доставить технику на объект и увезти.","truck","от 25 000 ₽"),
  ("gruzoperevozki","Грузоперевозки","От грузовика до фуры. Тент, борт, рефрижератор, манипулятор.","truck","от 6 500 ₽"),
  ("kommunal","Коммунальные работы","Ассенизатор, уборка, полив, эвакуатор.","tank","от 5 000 ₽"),
  ("oborudovanie","Оборудование","Генераторы, компрессоры, бытовки, контейнеры, леса, опалубка.","bolt","от 1 200 ₽"),
@@ -228,7 +229,7 @@ def card(it, svc_id):
     att = ''
     if it["att"]:
         att = '\n          <div class="att">' + ''.join(f'<span>{a}</span>' for a in it["att"]) + '</div>'
-    return f'''        <article class="card machine" data-city="{it["city"]}" data-mode="{CITY_MODE.get(it["name"], 'both')}" onclick="location.href='ispolnitel.html?m={quote(it["name"])}&p={quote(it["price"])}{fastq}'">
+    return f'''        <article class="card machine" data-name="{it["name"]}" data-city="{it["city"]}" data-mode="{CITY_MODE.get(it["name"], 'both')}" onclick="location.href='ispolnitel.html?m={quote(it["name"])}&p={quote(it["price"])}{fastq}'">
           <div class="thumb"><span class="spec">{it["spec"]}</span>
             <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">{it["icon"]}</svg>
           </div>
@@ -260,7 +261,8 @@ SUGGEST = []
 for sid, title, desc, ic, frm in SERVICES:
     SUGGEST.append({"t": title, "k": "Услуга", "u": f"usluga-{sid}.html"})
 for it in items:
-    SUGGEST.append({"t": it["name"], "k": "Машина", "u": f"usluga-{it['svc'][0]}.html"})
+    _fq = '&fast=1' if it.get("fast") else ''
+    SUGGEST.append({"t": it["name"], "k": "Машина", "u": f"ispolnitel.html?m={quote(it['name'])}&p={quote(it['price'])}{_fq}"})
 
 services_block = '''  <!-- MACHINES -->
   <section id="services">
@@ -309,7 +311,7 @@ pack_page = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Комплект техники — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=103">
+<link rel="stylesheet" href="styles.css?v=104">
 </head>
 <body>
 <header>
@@ -387,7 +389,7 @@ def _dist(m):
 
 eq_json = json.dumps([
     {"n": i["name"], "s": i["spec"], "p": i["price"], "u": i["unit"],
-     "d": _dist(i["meta"]), "m": i["meta"]}
+     "d": _dist(i["meta"]), "m": i["meta"], "city": i["city"]}
     for i in eq_items], ensure_ascii=False)
 
 eq_page = """<!DOCTYPE html>
@@ -396,7 +398,7 @@ eq_page = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Оборудование — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=103">
+<link rel="stylesheet" href="styles.css?v=104">
 </head>
 <body>
 <header>
@@ -473,6 +475,9 @@ function render(){
     return (it.n + ' ' + it.s).toLowerCase().replace(/ё/g, 'е').indexOf(q) !== -1;
   });
   hit = hit.filter(function(it){ return it.d <= RADIUS; });
+  var CITY = '';
+  try { CITY = localStorage.getItem('ts_city') || ''; } catch(e){}
+  if (CITY) hit = hit.filter(function(it){ return it.city === CITY; });
   hit.sort(function(a, b){ return a.d - b.d; });
   res.innerHTML = hit.length
     ? '<div class="eq-cap">' + (RADIUS > 1000 ? 'По всей РФ · ближе к вам сверху' : 'Ближе всего · до ' + RADIUS + ' км') + '</div>' + hit.map(card).join('')
@@ -520,7 +525,7 @@ srochno_page = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Нужно сейчас — Машрут</title>
-<link rel="stylesheet" href="styles.css?v=103">
+<link rel="stylesheet" href="styles.css?v=104">
 </head>
 <body>
 <header>
@@ -780,7 +785,7 @@ HEAD = '''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} — свободные машины и цены | Машрут</title>
 <meta name="description" content="{desc} Свободные машины с оператором по России, цены и даты.">
-<link rel="stylesheet" href="styles.css?v=103">
+<link rel="stylesheet" href="styles.css?v=104">
 </head>
 <body>
 
@@ -819,21 +824,34 @@ FOOT = '''
 </body>
 <script src="phone.js?v=3"></script>
 <script src="location.js?v=4"></script>
+<script src="citydata.js?v=2"></script>
+<script src="cities.js?v=5"></script>
 </html>
 '''
 
 for sid, title, desc, ic, frm in SERVICES:
     ms = [i for i in items if sid in i["svc"]]
     cards = "\n".join(card(i, sid) for i in ms)
+    radius_row = """
+      <div id="radiusRow" class="radius-row" hidden style="margin-bottom:20px">
+        <span>Радиус поиска</span>
+        <select id="radSel" class="inp2" style="margin-top:0;margin-left:8px;max-width:160px">
+          <option value="50">50 км</option>
+          <option value="100" selected>100 км</option>
+          <option value="200">200 км</option>
+          <option value="500">500 км</option>
+          <option value="99999">Вся Россия</option>
+        </select>
+      </div>"""
     if sid == 'gruzoperevozki':
         city_switch = """
       <div class="seg" id="citySwitch" style="margin-bottom:20px;max-width:420px">
         <button class="on" data-mode="all">Все</button>
         <button data-mode="city">По городу</button>
         <button data-mode="intercity">Между городами</button>
-      </div>"""
+      </div>""" + radius_row
     else:
-        city_switch = ""
+        city_switch = radius_row
     if sid == 'avtopark':
         cards = "\n".join(
             f'''<article class="card pack" onclick="location.href='avtopark-komplekt.html?p={i}'" style="cursor:pointer">
@@ -847,7 +865,7 @@ for sid, title, desc, ic, frm in SERVICES:
             for p in PACKAGES)
     else:
         rows = "\n".join(
-            f'          <tr><td>{i["name"]}</td><td class="spec-cell">{i["spec"]}</td><td class="num">{i["price"]}</td><td>{i["unit"]}</td></tr>'
+            f'          <tr data-name="{i["name"]}"><td>{i["name"]}</td><td class="spec-cell">{i["spec"]}</td><td class="num">{i["price"]}</td><td>{i["unit"]}</td></tr>'
             for i in ms)
     body = f'''
 <main>
@@ -870,18 +888,101 @@ for sid, title, desc, ic, frm in SERVICES:
       (function(){{
         var box = document.getElementById('cardsBox');
         if (!box) return;
+
+        var CITY = '';
+        var RADIUS = 100;
+
+        function readCity(){{
+          try {{ return localStorage.getItem('ts_city') || ''; }} catch(e){{ return ''; }}
+        }}
+
+        function coordOf(name){{
+          var list = window.CITIES || [];
+          for (var i = 0; i < list.length; i++){{ if (list[i].n === name) return list[i]; }}
+          return null;
+        }}
+
+        function km(a, b){{
+          if (!a || !b) return 99999;
+          var R = 6371, rad = Math.PI / 180;
+          var dLat = (b.lat - a.lat) * rad, dLon = (b.lon - a.lon) * rad;
+          var x = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.sin(dLon/2)*Math.sin(dLon/2);
+          return 2 * R * Math.atan2(Math.sqrt(x), Math.sqrt(1-x));
+        }}
+
+        var radSel = document.getElementById('radSel');
+        if (radSel) radSel.addEventListener('change', function(){{ RADIUS = Number(this.value) || 100; apply(); }});
+
         var btns = document.querySelectorAll('#citySwitch button');
+        var mode = 'all';
+
+        function apply(){{
+          CITY = readCity();
+          var row = document.getElementById('radiusRow');
+          if (row) row.hidden = !CITY;
+
+          var shown = 0;
+          box.querySelectorAll('.card.machine').forEach(function(c){{
+            var m = c.getAttribute('data-mode');
+            var cty = c.getAttribute('data-city');
+            var okMode = (mode === 'all' || m === mode || m === 'both');
+            var okCity = true;
+            if (CITY) okCity = (RADIUS >= 99999) ? true : (km(coordOf(CITY), coordOf(cty)) <= RADIUS);
+            var ok = okMode && okCity;
+            c.style.display = ok ? '' : 'none';
+            if (ok) shown++;
+          }});
+
+          document.querySelectorAll('table tbody tr').forEach(function(r){{
+            var n = r.getAttribute('data-name');
+            var c = n ? box.querySelector('.card[data-name="' + n + '"]') : null;
+            if (c) r.style.display = (c.style.display === 'none') ? 'none' : '';
+          }});
+
+          var note = document.querySelector('.note');
+          if (note){{
+            var where = '';
+            if (CITY) where = RADIUS >= 99999 ? (' · ' + CITY) : (' · до ' + RADIUS + ' км от ' + CITY);
+            note.textContent = 'Свободных машин: ' + shown + where + ' · с оператором · документы включены';
+          }}
+
+          var msg = document.getElementById('svcNoCity');
+          if (shown === 0){{
+            if (!msg){{
+              msg = document.createElement('div');
+              msg.id = 'svcNoCity';
+              msg.className = 'city-empty';
+              msg.style.marginTop = '16px';
+              msg.innerHTML = 'В этом городе пока нет машин. <a href="zapros.html">Оставьте заявку</a> — найдём под задачу.';
+              box.parentNode.insertBefore(msg, box.nextSibling);
+            }}
+            msg.hidden = false;
+            msg.innerHTML = CITY
+              ? ('В городе ' + CITY + ' пока нет машин. <a href="zapros.html">Оставьте заявку</a> — подберём вручную. <a href="#" id="svcShowAll" style="margin-left:8px">Показать все города</a>')
+              : 'Ничего не нашлось. <a href="zapros.html">Оставьте заявку</a> — подберём вручную.';
+            var all = document.getElementById('svcShowAll');
+            if (all) all.addEventListener('click', function(ev){{
+              ev.preventDefault();
+              try {{ localStorage.removeItem('ts_city'); }} catch(e){{}}
+              location.reload();
+            }});
+          }} else if (msg){{
+            msg.hidden = true;
+          }}
+        }}
+
         btns.forEach(function(b){{
           b.addEventListener('click', function(){{
             btns.forEach(function(x){{ x.classList.remove('on'); }});
             b.classList.add('on');
-            var mode = b.getAttribute('data-mode');
-            box.querySelectorAll('.card.machine').forEach(function(c){{
-              var m = c.getAttribute('data-mode');
-              c.style.display = (mode === 'all' || m === mode || m === 'both') ? '' : 'none';
-            }});
+            mode = b.getAttribute('data-mode') || 'all';
+            apply();
           }});
         }});
+
+        apply();
+        document.addEventListener('DOMContentLoaded', apply);
+        window.addEventListener('load', apply);
       }})();
       </script>
 
@@ -927,6 +1028,108 @@ for sid, title, desc, ic, frm in SERVICES:
     page = HEAD.format(title=title, desc=desc) + body + FOOT
     open(f'usluga-{sid}.html','w',encoding='utf-8').write(page)
 
+# ---------------------------------------------------------------- поиск
+def poisk_page():
+    cards = "".join(card(i, '') for i in items)
+    html = f"""<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поиск — Машрут</title>
+<meta name="description" content="Поиск техники и услуг на площадке.">
+<link rel="icon" href="logo-h-armenian.png">
+<link rel="stylesheet" href="styles.css?v=104">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="logo"><img src="logo-full.png" alt="Машрут" class="logo-img"></div>
+    <div class="spacer"></div>
+    <button class="city-btn"><span data-city>Москва</span> <i>▾</i></button>
+    <a class="phone" href="tel:+74950000000">+7 495 000-00-00</a>
+    <a class="btn btn-ghost auth-out" href="vhod.html">Войти</a>
+    <a class="btn btn-primary" href="zapros.html">Заказать</a>
+    <a class="btn btn-ghost auth-in" href="kabinet.html">Кабинет</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" style="padding-top:26px">
+    <h1 style="font-size:28px">Поиск</h1>
+    <div class="hero-search" style="margin-top:16px">
+      <input id="qInput" type="search" placeholder="Что нужно? Трал, вышка, генератор…" autocomplete="off" class="inp2" style="margin-top:0">
+    </div>
+    <div id="qInfo" class="meta" style="margin-top:12px"></div>
+    <div class="machines" style="margin-top:16px" id="results">{cards}</div>
+    <div id="qEmpty" class="city-empty" hidden style="margin-top:16px">
+      Ничего не нашлось. <a href="zapros.html">Оставьте заявку</a> — подберём вручную.
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="logo" style="font-size:16px;margin-bottom:10px"><img src="logo-full.png" alt="Машрут" class="logo-img"></div>
+      <div>Работаем по всей России · ежедневно 8:00–22:00</div>
+    </div>
+    <div style="display:flex;gap:28px;flex-wrap:wrap">
+      <a href="index.html">На главную</a>
+      <a href="#">Оферта</a>
+      <a href="#">Политика данных</a>
+    </div>
+  </div>
+</footer>
+
+<script src="phone.js?v=3"></script>
+<script src="auth.js?v=2"></script>
+<script src="location.js?v=4"></script>
+<script src="citydata.js?v=2"></script>
+<script src="cities.js?v=5"></script>
+<script>
+(function(){{
+  var inp = document.getElementById('qInput');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#results .card'));
+  var info = document.getElementById('qInfo');
+  var empty = document.getElementById('qEmpty');
+
+  var CITY = '';
+  try {{ CITY = localStorage.getItem('ts_city') || ''; }} catch(e){{}}
+
+  function norm(x){{ return (x || '').toLowerCase().replace(/ё/g, 'е'); }}
+
+  function apply(q){{
+    q = norm((q || '').trim());
+    inp.value = q;
+    var shown = 0;
+    cards.forEach(function(c){{
+      var ok = (!q || norm(c.getAttribute('data-name')).indexOf(q) > -1)
+            && (!CITY || c.getAttribute('data-city') === CITY);
+      c.hidden = !ok;
+      if (ok) shown++;
+    }});
+    var where = CITY ? ('в городе ' + CITY) : 'по всей России';
+    info.textContent = q ? ('Найдено: ' + shown + ' ' + where + ' · запрос «' + inp.value + '»')
+                         : ('Машины ' + where);
+    empty.hidden = shown !== 0;
+    document.title = q ? ('Поиск: ' + inp.value + ' — Машрут') : 'Поиск — Машрут';
+  }}
+
+  var start = '';
+  try {{ start = new URLSearchParams(location.search).get('q') || ''; }} catch(e){{}}
+  apply(start);
+
+  inp.addEventListener('input', function(){{ apply(inp.value); }});
+}})();
+</script>
+</body>
+</html>
+"""
+    open('poisk.html', 'w', encoding='utf-8').write(html)
+
+poisk_page()
+
 # ---------------------------------------------------------------- городские страницы
 CITIES = [("gorod.html","Казань"),("gorod-spb.html","Санкт-Петербург"),("gorod-ekb.html","Екатеринбург"),
           ("gorod-krd.html","Краснодар"),("gorod-nsk.html","Новосибирск"),("kazan.html","Казань")]
@@ -949,7 +1152,7 @@ def city_page(fname, city):
 <title>Техника с оператором — {city} — Машрут</title>
 <meta name="description" content="Заказать экскаватор, самосвал, вышку или кран. Цену называет владелец техники, вы выбираете по цене и рейтингу.">
 <link rel="icon" href="logo-h-armenian.png">
-<link rel="stylesheet" href="styles.css?v=103">
+<link rel="stylesheet" href="styles.css?v=104">
 </head>
 <body>
 <header>
@@ -1177,15 +1380,13 @@ HERO_JS = """
 })();
 function heroGo(){
   var q = (document.getElementById('heroSearch').value || '').trim();
-  var t = document.getElementById('svc' + 'Search');
-  if (t){ t.value = q; t.dispatchEvent(new Event('input')); }
-  var sec = document.getElementById('services');
-  if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+  if (!q) return;
+  location.href = 'poisk.html?q=' + encodeURIComponent(q);
 }
 </script>
 """
 
-html = re.sub(r"<script>(?:(?!</script>).)*?svcSearch(?:(?!</script>).)*?</script>\n?", "", html, flags=re.S)
+html = re.sub(r"<script>(?:(?!</script>).)*?(?:svcSearch|function heroGo)(?:(?!</script>).)*?</script>\n?", "", html, flags=re.S)
 if 'svcSearch' in html:
     html = html.replace('</body>', SEARCH_JS + HERO_JS + '</body>', 1)
 
