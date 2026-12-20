@@ -795,7 +795,7 @@ HEAD = '''<!DOCTYPE html>
       <img src="logo-full.png" alt="Машрут" class="logo-img">
     </div>
     <div class="spacer"></div>
-    <button class="city-btn">Москва <i>▾</i></button>
+    <button class="city-btn"><span data-city>Москва</span> <i>▾</i></button>
     <a class="phone" href="tel:+74950000000">+7 495 000-00-00</a>
     <a class="btn btn-ghost auth-out" href="vhod.html">Войти</a>
     <a class="btn btn-primary order-btn" href="index.html#form">Заказать</a>
@@ -825,7 +825,7 @@ FOOT = '''
 <script src="phone.js?v=3"></script>
 <script src="location.js?v=4"></script>
 <script src="citydata.js?v=2"></script>
-<script src="cities.js?v=5"></script>
+<script src="cities.js?v=6"></script>
 </html>
 '''
 
@@ -1086,7 +1086,7 @@ def poisk_page():
 <script src="auth.js?v=2"></script>
 <script src="location.js?v=4"></script>
 <script src="citydata.js?v=2"></script>
-<script src="cities.js?v=5"></script>
+<script src="cities.js?v=6"></script>
 <script>
 (function(){{
   var inp = document.getElementById('qInput');

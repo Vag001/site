@@ -15,6 +15,14 @@
     try { localStorage.setItem('ts_city', c.n); } catch(e){}
   }
 
+  function cityCoords(name){
+    var list = window.CITIES || [];
+    for (var i = 0; i < list.length; i++){
+      if (list[i].n === name) return list[i];
+    }
+    return null;
+  }
+
   function paintCity(){
     var c = '';
     try { c = localStorage.getItem('ts_city') || ''; } catch(e){}
@@ -23,6 +31,16 @@
       try { localStorage.setItem('ts_city', c); } catch(e){}
     }
     document.querySelectorAll('[data-city]').forEach(function(el){ el.textContent = c; });
+
+    // карта Яндекс на страницах услуг — центр по выбранному городу
+    var co = cityCoords(c);
+    if (co){
+      document.querySelectorAll('iframe.ymap').forEach(function(f){
+        var src = f.getAttribute('src') || '';
+        if (src.indexOf('map-widget') === -1) return;
+        f.src = 'https://yandex.ru/map-widget/v1/?ll=' + co.lon + '%2C' + co.lat + '&z=11';
+      });
+    }
   }
 
   function openPicker(){

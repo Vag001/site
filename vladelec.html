@@ -16,7 +16,7 @@
       <img src="logo-full.png" alt="Машрут" class="logo-img">
     </div>
     <div class="spacer"></div>
-    <button class="city-btn">Москва <i>▾</i></button>
+    <button class="city-btn"><span data-city>Москва</span> <i>▾</i></button>
     <a class="phone" href="index.html">На главную</a>
     <a class="btn btn-ghost auth-out" href="vhod.html">Войти</a>
     <a class="btn btn-primary" href="#req">Заявки · 2</a>
@@ -242,7 +242,7 @@ function decline(id){
 <script src="auth.js?v=2"></script>
 <script src="location.js?v=4"></script>
 <script src="citydata.js?v=2"></script>
-<script src="cities.js?v=5"></script>
+<script src="cities.js?v=6"></script>
 <script>
 (function(){
   if (new URLSearchParams(location.search).get('empty') !== '1') return;

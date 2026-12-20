@@ -16,7 +16,7 @@
       <img src="logo-full.png" alt="Машрут" class="logo-img">
     </div>
     <div class="spacer"></div>
-    <button class="city-btn">Москва <i>▾</i></button>
+    <button class="city-btn"><span data-city>Москва</span> <i>▾</i></button>
     <a class="phone" href="tel:+74950000000">+7 495 000-00-00</a>
     <a class="btn btn-ghost auth-out" href="vhod.html">Войти</a>
     <a class="btn btn-primary" href="#form">Оставить заявку</a>
@@ -51,7 +51,7 @@
         <div class="filters">
           <div class="f-row">
             <span class="f-lbl">Город</span>
-            <button class="city-btn">Москва <i>▾</i></button>
+            <button class="city-btn"><span data-city>Москва</span> <i>▾</i></button>
             <select class="inp2" id="radius" style="max-width:190px;margin:0" onchange="filterReq()">
               <option value="10">в радиусе 10 км</option>
               <option value="30" selected>в радиусе 30 км</option>
@@ -404,7 +404,7 @@ function filterReq(){
 <script src="auth.js?v=2"></script>
 <script src="location.js?v=4"></script>
 <script src="citydata.js?v=2"></script>
-<script src="cities.js?v=5"></script>
+<script src="cities.js?v=6"></script>
 <script>try{ filterReq(); }catch(e){}</script>
 <script>
 (function(){
