@@ -122,21 +122,110 @@ def icon24(k):
             'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICON24[k] + '</svg>')
 
 MACH_ICON = {
- 'truck': '<path d="M6 42h56v-8H6z"/><path d="M62 42h18l6-10H66z"/><circle cx="20" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="74" cy="48" r="5"/>',
- 'exc': '<rect x="18" y="26" width="30" height="14" rx="3"/><path d="M48 30L68 18"/><path d="M68 18l-6 14"/><path d="M61 31h11v6H61z"/><circle cx="26" cy="44" r="4.4"/><circle cx="42" cy="44" r="4.4"/>',
- 'crane': '<rect x="6" y="38" width="30" height="12" rx="3"/><path d="M30 40L66 12"/><rect x="62" y="6" width="20" height="10" rx="3"/><circle cx="16" cy="52" r="4"/><circle cx="28" cy="52" r="4"/>',
- 'tank': '<rect x="8" y="20" width="38" height="18" rx="9"/><path d="M46 38V26h12l8 12"/><circle cx="18" cy="43" r="4"/><circle cx="36" cy="43" r="4"/><circle cx="58" cy="43" r="4"/>',
- 'bolt': '<path d="M52 8L28 38h15l-6 22 25-32H47z"/>',
- 'hammer': '<rect x="38" y="8" width="30" height="14" rx="2"/><path d="M53 22v24"/><circle cx="53" cy="49" r="3"/>',
- 'roller': '<rect x="8" y="24" width="34" height="14" rx="3"/><circle cx="56" cy="38" r="10"/><circle cx="18" cy="44" r="4.4"/>',
- 'box': '<rect x="10" y="22" width="64" height="26" rx="2"/><path d="M26 22v26M42 22v26M58 22v26"/>',
- 'lift': '<rect x="6" y="38" width="30" height="12" rx="3"/><path d="M30 40L66 12"/><rect x="62" y="6" width="20" height="10" rx="3"/><circle cx="16" cy="52" r="4"/><circle cx="28" cy="52" r="4"/>',
+ 'truck':   '<rect x="6" y="26" width="44" height="16" rx="3" fill="currentColor" stroke="none"/><path d="M50 32h14l10 10H50z" fill="currentColor" stroke="none"/><circle cx="20" cy="46" r="6"/><circle cx="44" cy="46" r="6"/><circle cx="64" cy="46" r="6"/>',
+ 'dump':    '<path d="M6 44l4-16h34l8 16z" fill="currentColor" stroke="none"/><path d="M52 44V34h10l8 10z" fill="currentColor" stroke="none"/><path d="M44 28l4-12h20l4 12" fill="none"/><circle cx="20" cy="46" r="6"/><circle cx="50" cy="46" r="6"/>',
+ 'van':     '<rect x="8" y="18" width="50" height="26" rx="4" fill="currentColor" stroke="none"/><path d="M58 30h12l10 14H58z" fill="currentColor" stroke="none"/><circle cx="22" cy="46" r="6"/><circle cx="58" cy="46" r="6"/>',
+ 'exc':     '<rect x="12" y="28" width="30" height="14" rx="3" fill="currentColor" stroke="none"/><rect x="40" y="20" width="12" height="12" rx="2" fill="currentColor" stroke="none"/><path d="M44 28L64 10" stroke-width="5"/><path d="M64 10l6 14" stroke-width="5"/><path d="M62 26h14l-2 10H64z" fill="currentColor" stroke="none"/><circle cx="24" cy="46" r="6"/><circle cx="42" cy="46" r="6"/>',
+ 'exc_load':'<rect x="10" y="30" width="26" height="12" rx="3" fill="currentColor" stroke="none"/><rect x="30" y="22" width="10" height="10" rx="2" fill="currentColor" stroke="none"/><path d="M34 30L52 14" stroke-width="5"/><path d="M52 14l10 14" stroke-width="5"/><path d="M50 26h16l-2 12H52z" fill="currentColor" stroke="none"/><circle cx="20" cy="46" r="6"/><circle cx="36" cy="46" r="6"/>',
+ 'loader':  '<rect x="16" y="28" width="28" height="14" rx="3" fill="currentColor" stroke="none"/><rect x="36" y="18" width="10" height="12" rx="2" fill="currentColor" stroke="none"/><path d="M42 32L64 18" stroke-width="5"/><path d="M64 18l6 22" stroke-width="5"/><path d="M60 38h20v12H62z" fill="currentColor" stroke="none"/><circle cx="24" cy="46" r="6"/><circle cx="42" cy="46" r="6"/>',
+ 'mini':    '<rect x="28" y="26" width="26" height="14" rx="4" fill="currentColor" stroke="none"/><rect x="36" y="16" width="14" height="12" rx="3" fill="currentColor" stroke="none"/><path d="M26 34L10 22v16" stroke-width="5"/><circle cx="32" cy="46" r="6"/><circle cx="50" cy="46" r="6"/>',
+ 'crane':   '<rect x="6" y="34" width="34" height="14" rx="3" fill="currentColor" stroke="none"/><path d="M30 40L68 12" stroke-width="5"/><rect x="62" y="6" width="24" height="10" rx="3" fill="currentColor" stroke="none"/><path d="M68 16v10" stroke-width="3"/><path d="M64 26h8v8h-8z" fill="currentColor" stroke="none"/><circle cx="16" cy="48" r="6"/><circle cx="32" cy="48" r="6"/>',
+ 'lift':    '<rect x="6" y="36" width="30" height="14" rx="3" fill="currentColor" stroke="none"/><path d="M28 40L62 10" stroke-width="5"/><rect x="58" y="6" width="26" height="10" rx="3" fill="currentColor" stroke="none"/><circle cx="16" cy="50" r="6"/><circle cx="32" cy="50" r="6"/>',
+ 'manip':   '<rect x="6" y="32" width="34" height="14" rx="3" fill="currentColor" stroke="none"/><path d="M14 32V24h14l22-10" stroke-width="5"/><path d="M50 14l8 14" stroke-width="4"/><path d="M56 28h8v8h-8z" fill="currentColor" stroke="none"/><circle cx="16" cy="48" r="6"/><circle cx="32" cy="48" r="6"/>',
+ 'trawl':   '<path d="M6 44h84" stroke-width="5"/><path d="M14 44V30h20v14" fill="currentColor" stroke="none"/><path d="M46 42V32h26v10" fill="currentColor" stroke="none"/><circle cx="26" cy="48" r="6"/><circle cx="52" cy="48" r="6"/><circle cx="76" cy="48" r="6"/>',
+ 'long':    '<path d="M4 46h88" stroke-width="5"/><rect x="8" y="28" width="76" height="12" rx="2" fill="currentColor" stroke="none"/><circle cx="20" cy="50" r="6"/><circle cx="66" cy="50" r="6"/>',
+ 'roller':  '<rect x="8" y="24" width="34" height="14" rx="3" fill="currentColor" stroke="none"/><circle cx="58" cy="38" r="12"/><circle cx="18" cy="46" r="6"/>',
+ 'paver':   '<rect x="8" y="28" width="34" height="14" rx="3" fill="currentColor" stroke="none"/><path d="M42 34h22l12 8v8H42z" fill="currentColor" stroke="none"/><circle cx="18" cy="48" r="6"/><circle cx="36" cy="48" r="6"/>',
+ 'grader':  '<path d="M4 42h84" stroke-width="5"/><rect x="12" y="24" width="34" height="12" rx="3" fill="currentColor" stroke="none"/><path d="M46 36h20l-6 14H54z" fill="currentColor" stroke="none"/><circle cx="22" cy="46" r="6"/><circle cx="50" cy="46" r="6"/><circle cx="76" cy="46" r="6"/>',
+ 'pump':    '<rect x="6" y="34" width="30" height="14" rx="3" fill="currentColor" stroke="none"/><path d="M20 34L58 8l8 12" stroke-width="5"/><path d="M66 20l-4 10" stroke-width="4"/><circle cx="14" cy="48" r="6"/><circle cx="30" cy="48" r="6"/>',
+ 'mixer':   '<rect x="4" y="38" width="64" height="10" rx="3" fill="currentColor" stroke="none"/><rect x="52" y="24" width="14" height="14" rx="2" fill="currentColor" stroke="none"/><path d="M66 28h6l6 10H66z" fill="currentColor" stroke="none"/><ellipse cx="30" cy="24" rx="18" ry="11" transform="rotate(-28 30 24)" fill="currentColor" stroke="none"/><path d="M10 34l-4 8h10" stroke-width="4" fill="none"/><circle cx="16" cy="48" r="6"/><circle cx="44" cy="48" r="6"/><circle cx="70" cy="48" r="6"/>',
+ 'pile':    '<rect x="6" y="38" width="28" height="12" rx="3" fill="currentColor" stroke="none"/><path d="M34 40V8" stroke-width="5"/><rect x="38" y="6" width="30" height="10" rx="3" fill="currentColor" stroke="none"/><path d="M46 20v28" stroke-width="5"/><circle cx="14" cy="48" r="6"/><circle cx="30" cy="48" r="6"/>',
+ 'drill':   '<rect x="8" y="34" width="38" height="14" rx="3" fill="currentColor" stroke="none"/><path d="M46 38L66 22" stroke-width="5"/><path d="M64 26l6 18" stroke-width="5"/><path d="M68 46v12" stroke-width="4"/><circle cx="18" cy="48" r="6"/><circle cx="36" cy="48" r="6"/>',
+ 'hdd':     '<rect x="8" y="30" width="34" height="14" rx="3" fill="currentColor" stroke="none"/><path d="M42 38h34" stroke-width="5"/><path d="M76 30l10 8-10 8" fill="none"/><circle cx="20" cy="48" r="6"/><circle cx="36" cy="48" r="6"/>',
+ 'mulch':   '<rect x="8" y="30" width="34" height="14" rx="3" fill="currentColor" stroke="none"/><path d="M42 34l18-10 6 14" stroke-width="5"/><circle cx="55" cy="40" r="9"/><circle cx="18" cy="48" r="6"/><circle cx="36" cy="48" r="6"/>',
+ 'tank':    '<rect x="8" y="20" width="40" height="18" rx="9" fill="currentColor" stroke="none"/><path d="M48 38V26h10l10 12" stroke-width="4"/><circle cx="18" cy="44" r="6"/><circle cx="38" cy="44" r="6"/><circle cx="60" cy="44" r="6"/>',
+ 'sweeper': '<rect x="8" y="26" width="34" height="14" rx="3" fill="currentColor" stroke="none"/><path d="M42 32h20l10 8H42z" fill="currentColor" stroke="none"/><circle cx="26" cy="46" r="8"/><circle cx="68" cy="46" r="7"/>',
+ 'water':   '<rect x="8" y="24" width="34" height="14" rx="3" fill="currentColor" stroke="none"/><path d="M42 30h20l8 8H42z" fill="currentColor" stroke="none"/><path d="M18 24v-8h12v8" fill="currentColor" stroke="none"/><circle cx="18" cy="44" r="6"/><circle cx="40" cy="44" r="6"/>',
+ 'tow':     '<rect x="6" y="32" width="30" height="14" rx="3" fill="currentColor" stroke="none"/><path d="M36 36l18-12" stroke-width="5"/><path d="M54 24v12" stroke-width="4"/><rect x="48" y="12" width="24" height="10" rx="3" fill="currentColor" stroke="none"/><circle cx="16" cy="48" r="6"/><circle cx="32" cy="48" r="6"/>',
+ 'bolt':    '<path d="M52 6L26 36h16l-6 24 28-34H47z" fill="currentColor" stroke="none"/>',
+ 'gen':     '<rect x="14" y="20" width="52" height="26" rx="4" fill="currentColor" stroke="none"/><path d="M32 28l10 8-8 2 4 8" stroke="#fff" stroke-width="3" fill="none"/><path d="M66 30h10v8h-10z" fill="currentColor" stroke="none"/><circle cx="20" cy="48" r="6"/><circle cx="44" cy="48" r="6"/>',
+ 'tower':   '<rect x="10" y="38" width="30" height="12" rx="3" fill="currentColor" stroke="none"/><path d="M36 38V10" stroke-width="5"/><circle cx="36" cy="10" r="7" fill="currentColor" stroke="none"/><path d="M52 4l10 10M56 18l12 4M18 32l-8-6" stroke-width="3"/><circle cx="18" cy="48" r="6"/>',
+ 'comp':    '<rect x="10" y="24" width="50" height="22" rx="4" fill="currentColor" stroke="none"/><circle cx="34" cy="35" r="10" fill="none" stroke="#fff" stroke-width="3"/><path d="M12 16h18v8H12z" fill="currentColor" stroke="none"/><circle cx="14" cy="48" r="5"/><circle cx="58" cy="48" r="5"/>',
+ 'weld':    '<rect x="24" y="24" width="42" height="22" rx="4" fill="currentColor" stroke="none"/><circle cx="52" cy="35" r="9" fill="none" stroke="#fff" stroke-width="3"/><path d="M14 10l12 12M2 18l10 8" stroke-width="4"/><circle cx="16" cy="48" r="5"/><circle cx="40" cy="48" r="5"/>',
+ 'motorpump':'<rect x="22" y="22" width="38" height="22" rx="4" fill="currentColor" stroke="none"/><circle cx="41" cy="33" r="9" fill="none" stroke="#fff" stroke-width="3"/><path d="M22 26h8v10h-8z" fill="currentColor" stroke="none"/><rect x="6" y="36" width="16" height="12" rx="2" fill="currentColor" stroke="none"/>',
+ 'fuel':    '<rect x="8" y="24" width="34" height="18" rx="9" fill="currentColor" stroke="none"/><path d="M42 34h16l10 8H42z" fill="currentColor" stroke="none"/><path d="M58 30V20" stroke-width="4"/><circle cx="18" cy="46" r="6"/><circle cx="38" cy="46" r="6"/><circle cx="60" cy="46" r="6"/>',
+ 'cabin':   '<rect x="12" y="14" width="60" height="28" rx="3" fill="currentColor" stroke="none"/><path d="M12 24h60" stroke="#fff" stroke-width="2.6"/><path d="M40 24v18" stroke="#fff" stroke-width="2.6"/><circle cx="32" cy="46" r="6"/><circle cx="56" cy="46" r="6"/>',
+ 'container':'<rect x="10" y="14" width="72" height="30" rx="3" fill="currentColor" stroke="none"/><path d="M26 14v30M42 14v30M58 14v30" stroke="#fff" stroke-width="2.6"/>',
+ 'toilet':  '<rect x="26" y="12" width="36" height="32" rx="4" fill="currentColor" stroke="none"/><path d="M26 24h36" stroke="#fff" stroke-width="2.6"/><circle cx="44" cy="34" r="3.5" fill="#fff" stroke="none"/><path d="M18 46h52" stroke-width="5"/>',
+ 'tank2':   '<rect x="14" y="18" width="56" height="26" rx="13" fill="currentColor" stroke="none"/><path d="M30 18v26M54 18v26" stroke="#fff" stroke-width="2.6"/><path d="M22 44h40" stroke-width="5"/>',
+ 'scaffold':'<path d="M12 12h64M12 30h64M12 48h64M20 12v36M40 12v36M60 12v36" stroke-width="5"/>',
+ 'formwork':'<rect x="10" y="20" width="68" height="26" rx="2" fill="currentColor" stroke="none"/><path d="M26 20v26M44 20v26M62 20v26" stroke="#fff" stroke-width="2.6"/>',
+ 'well':    '<ellipse cx="42" cy="46" rx="24" ry="9" fill="currentColor" stroke="none"/><path d="M18 46V14h48v32" stroke-width="5"/><path d="M18 14h48"/><path d="M42 14v16" stroke-width="4"/>',
+ 'tree':    '<path d="M46 8L26 30h40z" fill="currentColor" stroke="none"/><path d="M38 28h16l-8 10z" fill="currentColor" stroke="none"/><path d="M46 30v16M34 48h24" stroke-width="5"/>',
+ 'skip':    '<rect x="8" y="24" width="48" height="20" rx="2" fill="currentColor" stroke="none"/><path d="M56 30h14l10 10H56z" fill="currentColor" stroke="none"/><circle cx="20" cy="48" r="6"/><circle cx="44" cy="48" r="6"/><circle cx="68" cy="48" r="6"/>',
+ 'wrench':  '<path d="M60 8l-8 8a8 8 0 10-10 10l.1 2L14 54a4 4 0 005 5l26-28 2 .1a8 8 0 0010-10l-8-8-5 5-5-5z" fill="currentColor" stroke="none"/>',
 }
 
-def machine_icon(svc_id):
-    m = {'zemlyanye':'exc','dorozhnye':'roller','podem':'crane','vyvoz':'truck','syphuchie':'box',
-         'gruzoperevozki':'truck','pogruzka':'exc','perevozka':'truck','kommunal':'tank','oborudovanie':'bolt','spetraboty':'hammer'}
-    return MACH_ICON[m.get(svc_id,'exc')]
+SVC_ICON = {'zemlyanye':'exc','dorozhnye':'roller','podem':'crane','vyvoz':'dump','syphuchie':'truck',
+            'gruzoperevozki':'truck','pogruzka':'loader','perevozka':'trawl','kommunal':'tank',
+            'oborudovanie':'bolt','spetraboty':'wrench'}
+
+def machine_icon(name, svc_id=''):
+    n = (name or '').lower()
+    rules = [
+        ('экскаватор-погрузчик', 'exc_load'),
+        ('экскаватор', 'exc'),
+        ('фронтальный погрузчик', 'loader'),
+        ('мини-погрузчик', 'mini'),
+        ('горизонтальное бурение', 'hdd'),
+        ('вибропогружатель', 'pile'),
+        ('сваебой', 'pile'),
+        ('буровая установка', 'drill'),
+        ('бурение скважин', 'drill'),
+        ('мульчер', 'mulch'),
+        ('самосвал', 'dump'),
+        ('автовышка', 'lift'),
+        ('длинномер', 'long'),
+        ('трал', 'trawl'),
+        ('низкорамник', 'trawl'),
+        ('бункеровоз', 'skip'),
+        ('каток', 'roller'),
+        ('асфальтоукладчик', 'paver'),
+        ('грейдер', 'grader'),
+        ('бетононасос', 'pump'),
+        ('автокран', 'crane'),
+        ('грузовик', 'truck'),
+        ('фура', 'van'),
+        ('рефрижератор', 'van'),
+        ('автоманипулятор', 'manip'),
+        ('бетономиксер', 'mixer'),
+        ('негабарит', 'truck'),
+        ('такелаж', 'crane'),
+        ('ассенизатор', 'tank'),
+        ('подметально', 'sweeper'),
+        ('поливомоечная', 'water'),
+        ('эвакуатор', 'tow'),
+        ('дизель-генератор', 'gen'),
+        ('световая башня', 'tower'),
+        ('компрессор', 'comp'),
+        ('сварочный', 'weld'),
+        ('мотопомпа', 'motorpump'),
+        ('заправка', 'fuel'),
+        ('бытовка', 'cabin'),
+        ('контейнер', 'container'),
+        ('биотуалет', 'toilet'),
+        ('ёмкость', 'tank2'),
+        ('емкость', 'tank2'),
+        ('леса', 'scaffold'),
+        ('опалубка', 'formwork'),
+        ('колодц', 'well'),
+        ('спил', 'tree'),
+        ('ремонт', 'wrench'),
+    ]
+    for key, icon in rules:
+        if key in n:
+            return MACH_ICON[icon]
+    return MACH_ICON[SVC_ICON.get(svc_id, 'exc')]
 
 random.seed(11)
 items = []
@@ -164,7 +253,7 @@ for name, spec, price, unit, meta, svcs in DATA:
 
 SVC_BY_ID = {s[0]: s for s in SERVICES}
 for s in items:
-    s["icon"] = machine_icon(s["svc"][0])
+    s["icon"] = machine_icon(s["name"], s["svc"][0])
 
 # техника, которая не ездит по дорогам общего пользования — везём тралом,
 # доставку в обе стороны оплачивает заказчик
@@ -216,7 +305,22 @@ def kind_of(name):
     if "контейнер" in n or "бытовк" in n or "ёмкость" in n or "емкость" in n or "биотуалет" in n or "леса" in n or "опалубк" in n: return "equip"
     return "dump"
 
+ICON_TINT = {
+ 'zemlyanye':   ('#C2410C', 'linear-gradient(135deg,#fff1e6,#ffe3d1)'),
+ 'dorozhnye':   ('#0F766E', 'linear-gradient(135deg,#e6f7f5,#d2efec)'),
+ 'podem':       ('#1D4ED8', 'linear-gradient(135deg,#e8efff,#d5e2ff)'),
+ 'vyvoz':       ('#7C3AED', 'linear-gradient(135deg,#f1e9ff,#e6d9ff)'),
+ 'syphuchie':   ('#A16207', 'linear-gradient(135deg,#fff7e0,#ffedc2)'),
+ 'gruzoperevozki': ('#0369A1', 'linear-gradient(135deg,#e6f4ff,#d3eaff)'),
+ 'pogruzka':    ('#B45309', 'linear-gradient(135deg,#fff3e0,#ffe8c7)'),
+ 'perevozka':   ('#0369A1', 'linear-gradient(135deg,#e6f4ff,#d3eaff)'),
+ 'kommunal':    ('#0E7490', 'linear-gradient(135deg,#e4f6fb,#d2ecf6)'),
+ 'oborudovanie':('#4D7C0F', 'linear-gradient(135deg,#f0f9e0,#e2f2c4)'),
+ 'spetraboty':  ('#B91C1C', 'linear-gradient(135deg,#ffecec,#ffd9d9)'),
+}
+
 def card(it, svc_id):
+    _col, _bg = ICON_TINT.get(it["svc"][0], ('#C2410C', 'linear-gradient(135deg,#fff1e6,#ffe3d1)'))
     r = f'{it["rating"]:.1f}'.replace('.', ',')
     mint = ''
     if it["name"] in MIN_TERM:
@@ -230,8 +334,8 @@ def card(it, svc_id):
     if it["att"]:
         att = '\n          <div class="att">' + ''.join(f'<span>{a}</span>' for a in it["att"]) + '</div>'
     return f'''        <article class="card machine" data-name="{it["name"]}" data-city="{it["city"]}" data-mode="{CITY_MODE.get(it["name"], 'both')}" onclick="location.href='ispolnitel.html?m={quote(it["name"])}&p={quote(it["price"])}{fastq}'">
-          <div class="thumb"><span class="spec">{it["spec"]}</span>
-            <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="#b9ada1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">{it["icon"]}</svg>
+          <div class="thumb" style="background:{_bg};color:{_col}"><span class="spec">{it["spec"]}</span>
+            <svg width="90" height="56" viewBox="0 0 96 60" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">{it["icon"]}</svg>
           </div>
           <h3>{it["name"]}</h3>{fastbadge}
           <div class="meta">{it["city"]} · {it["meta"]}</div>{att}
@@ -825,7 +929,7 @@ FOOT = '''
 <script src="phone.js?v=3"></script>
 <script src="location.js?v=4"></script>
 <script src="citydata.js?v=2"></script>
-<script src="cities.js?v=7"></script>
+<script src="cities.js?v=8"></script>
 </html>
 '''
 
@@ -1086,7 +1190,7 @@ def poisk_page():
 <script src="auth.js?v=2"></script>
 <script src="location.js?v=4"></script>
 <script src="citydata.js?v=2"></script>
-<script src="cities.js?v=7"></script>
+<script src="cities.js?v=8"></script>
 <script>
 (function(){{
   var inp = document.getElementById('qInput');

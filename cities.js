@@ -54,7 +54,7 @@
     m.innerHTML =
       '<h3>Выберите город</h3>' +
       '<p>Покажем технику и исполнителей в вашем городе.</p>' +
-      '<input class="inp2 city-search" id="citySearch" type="search" placeholder="Начните вводить: Новосибирск, Омск…" autocomplete="off" style="margin-top:0">' +
+      '<input class="inp2 city-search" id="citySearch" type="text" placeholder="Начните вводить: Новосибирск, Омск…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" name="city_q" inputmode="search" style="margin-top:0">' +
       '<div class="city-list" id="cityListFlat"></div>' +
       '<div class="acts" style="margin-top:16px"><button class="btn btn-ghost" id="tsCityClose" type="button" style="flex:1">Закрыть</button></div>';
 

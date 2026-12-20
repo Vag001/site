@@ -81,7 +81,7 @@
    "rating": 4.7,
    "orders": 65,
    "status": "свободен",
-   "icon": "<rect x=\"18\" y=\"26\" width=\"30\" height=\"14\" rx=\"3\"/><path d=\"M48 30L68 18\"/><path d=\"M68 18l-6 14\"/><path d=\"M61 31h11v6H61z\"/><circle cx=\"26\" cy=\"44\" r=\"4.4\"/><circle cx=\"42\" cy=\"44\" r=\"4.4\"/>"
+   "icon": "<rect x=\"10\" y=\"30\" width=\"26\" height=\"12\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"30\" y=\"22\" width=\"10\" height=\"10\" rx=\"2\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M34 30L52 14\" stroke-width=\"5\"/><path d=\"M52 14l10 14\" stroke-width=\"5\"/><path d=\"M50 26h16l-2 12H52z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"20\" cy=\"46\" r=\"6\"/><circle cx=\"36\" cy=\"46\" r=\"6\"/>"
   },
   {
    "name": "Экскаватор полноповоротный",
@@ -102,7 +102,7 @@
    "rating": 4.7,
    "orders": 30,
    "status": "свободен",
-   "icon": "<rect x=\"18\" y=\"26\" width=\"30\" height=\"14\" rx=\"3\"/><path d=\"M48 30L68 18\"/><path d=\"M68 18l-6 14\"/><path d=\"M61 31h11v6H61z\"/><circle cx=\"26\" cy=\"44\" r=\"4.4\"/><circle cx=\"42\" cy=\"44\" r=\"4.4\"/>"
+   "icon": "<rect x=\"12\" y=\"28\" width=\"30\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"40\" y=\"20\" width=\"12\" height=\"12\" rx=\"2\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M44 28L64 10\" stroke-width=\"5\"/><path d=\"M64 10l6 14\" stroke-width=\"5\"/><path d=\"M62 26h14l-2 10H64z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"24\" cy=\"46\" r=\"6\"/><circle cx=\"42\" cy=\"46\" r=\"6\"/>"
   },
   {
    "name": "Экскаватор гусеничный",
@@ -122,7 +122,7 @@
    "rating": 4.6,
    "orders": 71,
    "status": "свободен",
-   "icon": "<rect x=\"18\" y=\"26\" width=\"30\" height=\"14\" rx=\"3\"/><path d=\"M48 30L68 18\"/><path d=\"M68 18l-6 14\"/><path d=\"M61 31h11v6H61z\"/><circle cx=\"26\" cy=\"44\" r=\"4.4\"/><circle cx=\"42\" cy=\"44\" r=\"4.4\"/>"
+   "icon": "<rect x=\"12\" y=\"28\" width=\"30\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"40\" y=\"20\" width=\"12\" height=\"12\" rx=\"2\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M44 28L64 10\" stroke-width=\"5\"/><path d=\"M64 10l6 14\" stroke-width=\"5\"/><path d=\"M62 26h14l-2 10H64z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"24\" cy=\"46\" r=\"6\"/><circle cx=\"42\" cy=\"46\" r=\"6\"/>"
   },
   {
    "name": "Фронтальный погрузчик 2,5 м³",
@@ -140,7 +140,7 @@
    "rating": 4.7,
    "orders": 29,
    "status": "свободен",
-   "icon": "<rect x=\"18\" y=\"26\" width=\"30\" height=\"14\" rx=\"3\"/><path d=\"M48 30L68 18\"/><path d=\"M68 18l-6 14\"/><path d=\"M61 31h11v6H61z\"/><circle cx=\"26\" cy=\"44\" r=\"4.4\"/><circle cx=\"42\" cy=\"44\" r=\"4.4\"/>"
+   "icon": "<rect x=\"16\" y=\"28\" width=\"28\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"36\" y=\"18\" width=\"10\" height=\"12\" rx=\"2\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M42 32L64 18\" stroke-width=\"5\"/><path d=\"M64 18l6 22\" stroke-width=\"5\"/><path d=\"M60 38h20v12H62z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"24\" cy=\"46\" r=\"6\"/><circle cx=\"42\" cy=\"46\" r=\"6\"/>"
   },
   {
    "name": "Фронтальный погрузчик 3 м³",
@@ -158,7 +158,7 @@
    "rating": 4.5,
    "orders": 44,
    "status": "свободен",
-   "icon": "<rect x=\"18\" y=\"26\" width=\"30\" height=\"14\" rx=\"3\"/><path d=\"M48 30L68 18\"/><path d=\"M68 18l-6 14\"/><path d=\"M61 31h11v6H61z\"/><circle cx=\"26\" cy=\"44\" r=\"4.4\"/><circle cx=\"42\" cy=\"44\" r=\"4.4\"/>"
+   "icon": "<rect x=\"16\" y=\"28\" width=\"28\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"36\" y=\"18\" width=\"10\" height=\"12\" rx=\"2\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M42 32L64 18\" stroke-width=\"5\"/><path d=\"M64 18l6 22\" stroke-width=\"5\"/><path d=\"M60 38h20v12H62z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"24\" cy=\"46\" r=\"6\"/><circle cx=\"42\" cy=\"46\" r=\"6\"/>"
   },
   {
    "name": "Мини-погрузчик 0,5 м³",
@@ -180,7 +180,7 @@
    "rating": 4.6,
    "orders": 74,
    "status": "свободен",
-   "icon": "<rect x=\"18\" y=\"26\" width=\"30\" height=\"14\" rx=\"3\"/><path d=\"M48 30L68 18\"/><path d=\"M68 18l-6 14\"/><path d=\"M61 31h11v6H61z\"/><circle cx=\"26\" cy=\"44\" r=\"4.4\"/><circle cx=\"42\" cy=\"44\" r=\"4.4\"/>"
+   "icon": "<rect x=\"28\" y=\"26\" width=\"26\" height=\"14\" rx=\"4\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"36\" y=\"16\" width=\"14\" height=\"12\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M26 34L10 22v16\" stroke-width=\"5\"/><circle cx=\"32\" cy=\"46\" r=\"6\"/><circle cx=\"50\" cy=\"46\" r=\"6\"/>"
   },
   {
    "name": "Горизонтальное бурение (ГНБ)",
@@ -197,7 +197,7 @@
    "rating": 4.9,
    "orders": 11,
    "status": "свободен",
-   "icon": "<rect x=\"18\" y=\"26\" width=\"30\" height=\"14\" rx=\"3\"/><path d=\"M48 30L68 18\"/><path d=\"M68 18l-6 14\"/><path d=\"M61 31h11v6H61z\"/><circle cx=\"26\" cy=\"44\" r=\"4.4\"/><circle cx=\"42\" cy=\"44\" r=\"4.4\"/>"
+   "icon": "<rect x=\"8\" y=\"30\" width=\"34\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M42 38h34\" stroke-width=\"5\"/><path d=\"M76 30l10 8-10 8\" fill=\"none\"/><circle cx=\"20\" cy=\"48\" r=\"6\"/><circle cx=\"36\" cy=\"48\" r=\"6\"/>"
   },
   {
    "name": "Вибропогружатель",
@@ -214,7 +214,7 @@
    "rating": 4.8,
    "orders": 56,
    "status": "свободен",
-   "icon": "<rect x=\"18\" y=\"26\" width=\"30\" height=\"14\" rx=\"3\"/><path d=\"M48 30L68 18\"/><path d=\"M68 18l-6 14\"/><path d=\"M61 31h11v6H61z\"/><circle cx=\"26\" cy=\"44\" r=\"4.4\"/><circle cx=\"42\" cy=\"44\" r=\"4.4\"/>"
+   "icon": "<rect x=\"6\" y=\"38\" width=\"28\" height=\"12\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M34 40V8\" stroke-width=\"5\"/><rect x=\"38\" y=\"6\" width=\"30\" height=\"10\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M46 20v28\" stroke-width=\"5\"/><circle cx=\"14\" cy=\"48\" r=\"6\"/><circle cx=\"30\" cy=\"48\" r=\"6\"/>"
   },
   {
    "name": "Сваебой",
@@ -231,7 +231,7 @@
    "rating": 5.0,
    "orders": 26,
    "status": "свободен",
-   "icon": "<rect x=\"18\" y=\"26\" width=\"30\" height=\"14\" rx=\"3\"/><path d=\"M48 30L68 18\"/><path d=\"M68 18l-6 14\"/><path d=\"M61 31h11v6H61z\"/><circle cx=\"26\" cy=\"44\" r=\"4.4\"/><circle cx=\"42\" cy=\"44\" r=\"4.4\"/>"
+   "icon": "<rect x=\"6\" y=\"38\" width=\"28\" height=\"12\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M34 40V8\" stroke-width=\"5\"/><rect x=\"38\" y=\"6\" width=\"30\" height=\"10\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M46 20v28\" stroke-width=\"5\"/><circle cx=\"14\" cy=\"48\" r=\"6\"/><circle cx=\"30\" cy=\"48\" r=\"6\"/>"
   },
   {
    "name": "Буровая установка",
@@ -248,7 +248,7 @@
    "rating": 4.8,
    "orders": 73,
    "status": "свободна",
-   "icon": "<rect x=\"18\" y=\"26\" width=\"30\" height=\"14\" rx=\"3\"/><path d=\"M48 30L68 18\"/><path d=\"M68 18l-6 14\"/><path d=\"M61 31h11v6H61z\"/><circle cx=\"26\" cy=\"44\" r=\"4.4\"/><circle cx=\"42\" cy=\"44\" r=\"4.4\"/>"
+   "icon": "<rect x=\"8\" y=\"34\" width=\"38\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M46 38L66 22\" stroke-width=\"5\"/><path d=\"M64 26l6 18\" stroke-width=\"5\"/><path d=\"M68 46v12\" stroke-width=\"4\"/><circle cx=\"18\" cy=\"48\" r=\"6\"/><circle cx=\"36\" cy=\"48\" r=\"6\"/>"
   },
   {
    "name": "Мульчер",
@@ -265,7 +265,7 @@
    "rating": 4.5,
    "orders": 10,
    "status": "свободен",
-   "icon": "<rect x=\"18\" y=\"26\" width=\"30\" height=\"14\" rx=\"3\"/><path d=\"M48 30L68 18\"/><path d=\"M68 18l-6 14\"/><path d=\"M61 31h11v6H61z\"/><circle cx=\"26\" cy=\"44\" r=\"4.4\"/><circle cx=\"42\" cy=\"44\" r=\"4.4\"/>"
+   "icon": "<rect x=\"8\" y=\"30\" width=\"34\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M42 34l18-10 6 14\" stroke-width=\"5\"/><circle cx=\"55\" cy=\"40\" r=\"9\"/><circle cx=\"18\" cy=\"48\" r=\"6\"/><circle cx=\"36\" cy=\"48\" r=\"6\"/>"
   },
   {
    "name": "Самосвал 15 м³",
@@ -283,7 +283,7 @@
    "rating": 4.6,
    "orders": 36,
    "status": "свободен",
-   "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
+   "icon": "<path d=\"M6 44l4-16h34l8 16z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M52 44V34h10l8 10z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M44 28l4-12h20l4 12\" fill=\"none\"/><circle cx=\"20\" cy=\"46\" r=\"6\"/><circle cx=\"50\" cy=\"46\" r=\"6\"/>"
   },
   {
    "name": "Самосвал 25 м³",
@@ -301,7 +301,7 @@
    "rating": 4.8,
    "orders": 65,
    "status": "свободен",
-   "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
+   "icon": "<path d=\"M6 44l4-16h34l8 16z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M52 44V34h10l8 10z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M44 28l4-12h20l4 12\" fill=\"none\"/><circle cx=\"20\" cy=\"46\" r=\"6\"/><circle cx=\"50\" cy=\"46\" r=\"6\"/>"
   },
   {
    "name": "Самосвал 30 м³",
@@ -319,7 +319,7 @@
    "rating": 4.7,
    "orders": 31,
    "status": "свободен",
-   "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
+   "icon": "<path d=\"M6 44l4-16h34l8 16z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M52 44V34h10l8 10z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M44 28l4-12h20l4 12\" fill=\"none\"/><circle cx=\"20\" cy=\"46\" r=\"6\"/><circle cx=\"50\" cy=\"46\" r=\"6\"/>"
   },
   {
    "name": "Самосвал 35 м³",
@@ -337,7 +337,7 @@
    "rating": 4.8,
    "orders": 43,
    "status": "свободен",
-   "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
+   "icon": "<path d=\"M6 44l4-16h34l8 16z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M52 44V34h10l8 10z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M44 28l4-12h20l4 12\" fill=\"none\"/><circle cx=\"20\" cy=\"46\" r=\"6\"/><circle cx=\"50\" cy=\"46\" r=\"6\"/>"
   },
   {
    "name": "Автовышка 22 м",
@@ -354,7 +354,7 @@
    "rating": 4.7,
    "orders": 16,
    "status": "свободен",
-   "icon": "<rect x=\"6\" y=\"38\" width=\"30\" height=\"12\" rx=\"3\"/><path d=\"M30 40L66 12\"/><rect x=\"62\" y=\"6\" width=\"20\" height=\"10\" rx=\"3\"/><circle cx=\"16\" cy=\"52\" r=\"4\"/><circle cx=\"28\" cy=\"52\" r=\"4\"/>"
+   "icon": "<rect x=\"6\" y=\"36\" width=\"30\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M28 40L62 10\" stroke-width=\"5\"/><rect x=\"58\" y=\"6\" width=\"26\" height=\"10\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16\" cy=\"50\" r=\"6\"/><circle cx=\"32\" cy=\"50\" r=\"6\"/>"
   },
   {
    "name": "Автовышка 28 м",
@@ -371,7 +371,7 @@
    "rating": 4.7,
    "orders": 41,
    "status": "свободен",
-   "icon": "<rect x=\"6\" y=\"38\" width=\"30\" height=\"12\" rx=\"3\"/><path d=\"M30 40L66 12\"/><rect x=\"62\" y=\"6\" width=\"20\" height=\"10\" rx=\"3\"/><circle cx=\"16\" cy=\"52\" r=\"4\"/><circle cx=\"28\" cy=\"52\" r=\"4\"/>"
+   "icon": "<rect x=\"6\" y=\"36\" width=\"30\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M28 40L62 10\" stroke-width=\"5\"/><rect x=\"58\" y=\"6\" width=\"26\" height=\"10\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16\" cy=\"50\" r=\"6\"/><circle cx=\"32\" cy=\"50\" r=\"6\"/>"
   },
   {
    "name": "Длинномер 13 м",
@@ -388,7 +388,7 @@
    "rating": 4.7,
    "orders": 16,
    "status": "свободен",
-   "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
+   "icon": "<path d=\"M4 46h88\" stroke-width=\"5\"/><rect x=\"8\" y=\"28\" width=\"76\" height=\"12\" rx=\"2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"20\" cy=\"50\" r=\"6\"/><circle cx=\"66\" cy=\"50\" r=\"6\"/>"
   },
   {
    "name": "Трал 60 т",
@@ -406,7 +406,7 @@
    "rating": 4.9,
    "orders": 46,
    "status": "свободен",
-   "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
+   "icon": "<path d=\"M6 44h84\" stroke-width=\"5\"/><path d=\"M14 44V30h20v14\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M46 42V32h26v10\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"26\" cy=\"48\" r=\"6\"/><circle cx=\"52\" cy=\"48\" r=\"6\"/><circle cx=\"76\" cy=\"48\" r=\"6\"/>"
   },
   {
    "name": "Низкорамник 30 т",
@@ -424,7 +424,7 @@
    "rating": 4.9,
    "orders": 71,
    "status": "свободен",
-   "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
+   "icon": "<path d=\"M6 44h84\" stroke-width=\"5\"/><path d=\"M14 44V30h20v14\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M46 42V32h26v10\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"26\" cy=\"48\" r=\"6\"/><circle cx=\"52\" cy=\"48\" r=\"6\"/><circle cx=\"76\" cy=\"48\" r=\"6\"/>"
   },
   {
    "name": "Бункеровоз 20 м³",
@@ -441,7 +441,7 @@
    "rating": 4.6,
    "orders": 14,
    "status": "свободен",
-   "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
+   "icon": "<rect x=\"8\" y=\"24\" width=\"48\" height=\"20\" rx=\"2\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M56 30h14l10 10H56z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"20\" cy=\"48\" r=\"6\"/><circle cx=\"44\" cy=\"48\" r=\"6\"/><circle cx=\"68\" cy=\"48\" r=\"6\"/>"
   },
   {
    "name": "Мини-погрузчик 0,4 м³",
@@ -459,7 +459,7 @@
    "rating": 4.8,
    "orders": 19,
    "status": "свободен",
-   "icon": "<rect x=\"18\" y=\"26\" width=\"30\" height=\"14\" rx=\"3\"/><path d=\"M48 30L68 18\"/><path d=\"M68 18l-6 14\"/><path d=\"M61 31h11v6H61z\"/><circle cx=\"26\" cy=\"44\" r=\"4.4\"/><circle cx=\"42\" cy=\"44\" r=\"4.4\"/>"
+   "icon": "<rect x=\"28\" y=\"26\" width=\"26\" height=\"14\" rx=\"4\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"36\" y=\"16\" width=\"14\" height=\"12\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M26 34L10 22v16\" stroke-width=\"5\"/><circle cx=\"32\" cy=\"46\" r=\"6\"/><circle cx=\"50\" cy=\"46\" r=\"6\"/>"
   },
   {
    "name": "Экскаватор-погрузчик 1,3 м³",
@@ -477,7 +477,7 @@
    "rating": 4.7,
    "orders": 43,
    "status": "свободен",
-   "icon": "<rect x=\"18\" y=\"26\" width=\"30\" height=\"14\" rx=\"3\"/><path d=\"M48 30L68 18\"/><path d=\"M68 18l-6 14\"/><path d=\"M61 31h11v6H61z\"/><circle cx=\"26\" cy=\"44\" r=\"4.4\"/><circle cx=\"42\" cy=\"44\" r=\"4.4\"/>"
+   "icon": "<rect x=\"10\" y=\"30\" width=\"26\" height=\"12\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"30\" y=\"22\" width=\"10\" height=\"10\" rx=\"2\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M34 30L52 14\" stroke-width=\"5\"/><path d=\"M52 14l10 14\" stroke-width=\"5\"/><path d=\"M50 26h16l-2 12H52z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"20\" cy=\"46\" r=\"6\"/><circle cx=\"36\" cy=\"46\" r=\"6\"/>"
   },
   {
    "name": "Каток",
@@ -494,7 +494,7 @@
    "rating": 4.7,
    "orders": 8,
    "status": "свободен",
-   "icon": "<rect x=\"8\" y=\"24\" width=\"34\" height=\"14\" rx=\"3\"/><circle cx=\"56\" cy=\"38\" r=\"10\"/><circle cx=\"18\" cy=\"44\" r=\"4.4\"/>"
+   "icon": "<rect x=\"8\" y=\"24\" width=\"34\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"58\" cy=\"38\" r=\"12\"/><circle cx=\"18\" cy=\"46\" r=\"6\"/>"
   },
   {
    "name": "Асфальтоукладчик",
@@ -511,7 +511,7 @@
    "rating": 4.9,
    "orders": 6,
    "status": "свободен",
-   "icon": "<rect x=\"8\" y=\"24\" width=\"34\" height=\"14\" rx=\"3\"/><circle cx=\"56\" cy=\"38\" r=\"10\"/><circle cx=\"18\" cy=\"44\" r=\"4.4\"/>"
+   "icon": "<rect x=\"8\" y=\"28\" width=\"34\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M42 34h22l12 8v8H42z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"18\" cy=\"48\" r=\"6\"/><circle cx=\"36\" cy=\"48\" r=\"6\"/>"
   },
   {
    "name": "Грейдер",
@@ -528,7 +528,7 @@
    "rating": 4.6,
    "orders": 12,
    "status": "свободен",
-   "icon": "<rect x=\"8\" y=\"24\" width=\"34\" height=\"14\" rx=\"3\"/><circle cx=\"56\" cy=\"38\" r=\"10\"/><circle cx=\"18\" cy=\"44\" r=\"4.4\"/>"
+   "icon": "<path d=\"M4 42h84\" stroke-width=\"5\"/><rect x=\"12\" y=\"24\" width=\"34\" height=\"12\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M46 36h20l-6 14H54z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"22\" cy=\"46\" r=\"6\"/><circle cx=\"50\" cy=\"46\" r=\"6\"/><circle cx=\"76\" cy=\"46\" r=\"6\"/>"
   },
   {
    "name": "Бетононасос",
@@ -545,7 +545,7 @@
    "rating": 4.7,
    "orders": 56,
    "status": "свободен",
-   "icon": "<rect x=\"8\" y=\"24\" width=\"34\" height=\"14\" rx=\"3\"/><circle cx=\"56\" cy=\"38\" r=\"10\"/><circle cx=\"18\" cy=\"44\" r=\"4.4\"/>"
+   "icon": "<rect x=\"6\" y=\"34\" width=\"30\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M20 34L58 8l8 12\" stroke-width=\"5\"/><path d=\"M66 20l-4 10\" stroke-width=\"4\"/><circle cx=\"14\" cy=\"48\" r=\"6\"/><circle cx=\"30\" cy=\"48\" r=\"6\"/>"
   },
   {
    "name": "Автовышка 18 м",
@@ -562,7 +562,7 @@
    "rating": 4.7,
    "orders": 31,
    "status": "свободен",
-   "icon": "<rect x=\"6\" y=\"38\" width=\"30\" height=\"12\" rx=\"3\"/><path d=\"M30 40L66 12\"/><rect x=\"62\" y=\"6\" width=\"20\" height=\"10\" rx=\"3\"/><circle cx=\"16\" cy=\"52\" r=\"4\"/><circle cx=\"28\" cy=\"52\" r=\"4\"/>"
+   "icon": "<rect x=\"6\" y=\"36\" width=\"30\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M28 40L62 10\" stroke-width=\"5\"/><rect x=\"58\" y=\"6\" width=\"26\" height=\"10\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16\" cy=\"50\" r=\"6\"/><circle cx=\"32\" cy=\"50\" r=\"6\"/>"
   },
   {
    "name": "Автокран 25 т",
@@ -582,7 +582,7 @@
    "rating": 4.9,
    "orders": 40,
    "status": "свободен",
-   "icon": "<rect x=\"6\" y=\"38\" width=\"30\" height=\"12\" rx=\"3\"/><path d=\"M30 40L66 12\"/><rect x=\"62\" y=\"6\" width=\"20\" height=\"10\" rx=\"3\"/><circle cx=\"16\" cy=\"52\" r=\"4\"/><circle cx=\"28\" cy=\"52\" r=\"4\"/>"
+   "icon": "<rect x=\"6\" y=\"34\" width=\"34\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M30 40L68 12\" stroke-width=\"5\"/><rect x=\"62\" y=\"6\" width=\"24\" height=\"10\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M68 16v10\" stroke-width=\"3\"/><path d=\"M64 26h8v8h-8z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16\" cy=\"48\" r=\"6\"/><circle cx=\"32\" cy=\"48\" r=\"6\"/>"
   },
   {
    "name": "Самосвал 20 м³",
@@ -602,7 +602,7 @@
    "rating": 4.7,
    "orders": 45,
    "status": "свободен",
-   "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
+   "icon": "<path d=\"M6 44l4-16h34l8 16z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M52 44V34h10l8 10z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M44 28l4-12h20l4 12\" fill=\"none\"/><circle cx=\"20\" cy=\"46\" r=\"6\"/><circle cx=\"50\" cy=\"46\" r=\"6\"/>"
   },
   {
    "name": "Бункеровоз 8 м³",
@@ -619,7 +619,7 @@
    "rating": 4.7,
    "orders": 58,
    "status": "свободен",
-   "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
+   "icon": "<rect x=\"8\" y=\"24\" width=\"48\" height=\"20\" rx=\"2\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M56 30h14l10 10H56z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"20\" cy=\"48\" r=\"6\"/><circle cx=\"44\" cy=\"48\" r=\"6\"/><circle cx=\"68\" cy=\"48\" r=\"6\"/>"
   },
   {
    "name": "Грузовик 1,5 т",
@@ -636,7 +636,7 @@
    "rating": 4.9,
    "orders": 21,
    "status": "свободен",
-   "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
+   "icon": "<rect x=\"6\" y=\"26\" width=\"44\" height=\"16\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M50 32h14l10 10H50z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"20\" cy=\"46\" r=\"6\"/><circle cx=\"44\" cy=\"46\" r=\"6\"/><circle cx=\"64\" cy=\"46\" r=\"6\"/>"
   },
   {
    "name": "Грузовик 5 т",
@@ -653,7 +653,7 @@
    "rating": 4.6,
    "orders": 18,
    "status": "свободен",
-   "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
+   "icon": "<rect x=\"6\" y=\"26\" width=\"44\" height=\"16\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M50 32h14l10 10H50z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"20\" cy=\"46\" r=\"6\"/><circle cx=\"44\" cy=\"46\" r=\"6\"/><circle cx=\"64\" cy=\"46\" r=\"6\"/>"
   },
   {
    "name": "Грузовик 10 т",
@@ -670,7 +670,7 @@
    "rating": 4.5,
    "orders": 65,
    "status": "свободен",
-   "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
+   "icon": "<rect x=\"6\" y=\"26\" width=\"44\" height=\"16\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M50 32h14l10 10H50z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"20\" cy=\"46\" r=\"6\"/><circle cx=\"44\" cy=\"46\" r=\"6\"/><circle cx=\"64\" cy=\"46\" r=\"6\"/>"
   },
   {
    "name": "Фура 20 т",
@@ -687,7 +687,7 @@
    "rating": 4.9,
    "orders": 28,
    "status": "свободен",
-   "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
+   "icon": "<rect x=\"8\" y=\"18\" width=\"50\" height=\"26\" rx=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M58 30h12l10 14H58z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"22\" cy=\"46\" r=\"6\"/><circle cx=\"58\" cy=\"46\" r=\"6\"/>"
   },
   {
    "name": "Автоманипулятор 10 т",
@@ -708,7 +708,7 @@
    "rating": 4.8,
    "orders": 30,
    "status": "свободен",
-   "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
+   "icon": "<rect x=\"6\" y=\"32\" width=\"34\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M14 32V24h14l22-10\" stroke-width=\"5\"/><path d=\"M50 14l8 14\" stroke-width=\"4\"/><path d=\"M56 28h8v8h-8z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16\" cy=\"48\" r=\"6\"/><circle cx=\"32\" cy=\"48\" r=\"6\"/>"
   },
   {
    "name": "Трал 40 т",
@@ -726,7 +726,7 @@
    "rating": 4.7,
    "orders": 30,
    "status": "свободен",
-   "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
+   "icon": "<path d=\"M6 44h84\" stroke-width=\"5\"/><path d=\"M14 44V30h20v14\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M46 42V32h26v10\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"26\" cy=\"48\" r=\"6\"/><circle cx=\"52\" cy=\"48\" r=\"6\"/><circle cx=\"76\" cy=\"48\" r=\"6\"/>"
   },
   {
    "name": "Рефрижератор 20 т",
@@ -743,7 +743,7 @@
    "rating": 5.0,
    "orders": 22,
    "status": "свободен",
-   "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
+   "icon": "<rect x=\"8\" y=\"18\" width=\"50\" height=\"26\" rx=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M58 30h12l10 14H58z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"22\" cy=\"46\" r=\"6\"/><circle cx=\"58\" cy=\"46\" r=\"6\"/>"
   },
   {
    "name": "Бетономиксер 8 м³",
@@ -760,7 +760,7 @@
    "rating": 4.7,
    "orders": 55,
    "status": "свободен",
-   "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
+   "icon": "<rect x=\"4\" y=\"38\" width=\"64\" height=\"10\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"52\" y=\"24\" width=\"14\" height=\"14\" rx=\"2\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M66 28h6l6 10H66z\" fill=\"currentColor\" stroke=\"none\"/><ellipse cx=\"30\" cy=\"24\" rx=\"18\" ry=\"11\" transform=\"rotate(-28 30 24)\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M10 34l-4 8h10\" stroke-width=\"4\" fill=\"none\"/><circle cx=\"16\" cy=\"48\" r=\"6\"/><circle cx=\"44\" cy=\"48\" r=\"6\"/><circle cx=\"70\" cy=\"48\" r=\"6\"/>"
   },
   {
    "name": "Бетономиксер 6 м³",
@@ -777,7 +777,7 @@
    "rating": 4.6,
    "orders": 59,
    "status": "свободен",
-   "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
+   "icon": "<rect x=\"4\" y=\"38\" width=\"64\" height=\"10\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"52\" y=\"24\" width=\"14\" height=\"14\" rx=\"2\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M66 28h6l6 10H66z\" fill=\"currentColor\" stroke=\"none\"/><ellipse cx=\"30\" cy=\"24\" rx=\"18\" ry=\"11\" transform=\"rotate(-28 30 24)\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M10 34l-4 8h10\" stroke-width=\"4\" fill=\"none\"/><circle cx=\"16\" cy=\"48\" r=\"6\"/><circle cx=\"44\" cy=\"48\" r=\"6\"/><circle cx=\"70\" cy=\"48\" r=\"6\"/>"
   },
   {
    "name": "Негабарит",
@@ -794,7 +794,7 @@
    "rating": 5.0,
    "orders": 6,
    "status": "свободен",
-   "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
+   "icon": "<rect x=\"6\" y=\"26\" width=\"44\" height=\"16\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M50 32h14l10 10H50z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"20\" cy=\"46\" r=\"6\"/><circle cx=\"44\" cy=\"46\" r=\"6\"/><circle cx=\"64\" cy=\"46\" r=\"6\"/>"
   },
   {
    "name": "Такелаж",
@@ -811,7 +811,7 @@
    "rating": 4.6,
    "orders": 44,
    "status": "свободен",
-   "icon": "<path d=\"M6 42h56v-8H6z\"/><path d=\"M62 42h18l6-10H66z\"/><circle cx=\"20\" cy=\"48\" r=\"5\"/><circle cx=\"50\" cy=\"48\" r=\"5\"/><circle cx=\"74\" cy=\"48\" r=\"5\"/>"
+   "icon": "<rect x=\"6\" y=\"34\" width=\"34\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M30 40L68 12\" stroke-width=\"5\"/><rect x=\"62\" y=\"6\" width=\"24\" height=\"10\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M68 16v10\" stroke-width=\"3\"/><path d=\"M64 26h8v8h-8z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16\" cy=\"48\" r=\"6\"/><circle cx=\"32\" cy=\"48\" r=\"6\"/>"
   },
   {
    "name": "Ассенизатор 4 м³",
@@ -830,7 +830,7 @@
    "rating": 5.0,
    "orders": 8,
    "status": "свободен",
-   "icon": "<rect x=\"8\" y=\"20\" width=\"38\" height=\"18\" rx=\"9\"/><path d=\"M46 38V26h12l8 12\"/><circle cx=\"18\" cy=\"43\" r=\"4\"/><circle cx=\"36\" cy=\"43\" r=\"4\"/><circle cx=\"58\" cy=\"43\" r=\"4\"/>"
+   "icon": "<rect x=\"8\" y=\"20\" width=\"40\" height=\"18\" rx=\"9\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M48 38V26h10l10 12\" stroke-width=\"4\"/><circle cx=\"18\" cy=\"44\" r=\"6\"/><circle cx=\"38\" cy=\"44\" r=\"6\"/><circle cx=\"60\" cy=\"44\" r=\"6\"/>"
   },
   {
    "name": "Подметально-уборочная",
@@ -847,7 +847,7 @@
    "rating": 4.6,
    "orders": 56,
    "status": "свободна",
-   "icon": "<rect x=\"8\" y=\"20\" width=\"38\" height=\"18\" rx=\"9\"/><path d=\"M46 38V26h12l8 12\"/><circle cx=\"18\" cy=\"43\" r=\"4\"/><circle cx=\"36\" cy=\"43\" r=\"4\"/><circle cx=\"58\" cy=\"43\" r=\"4\"/>"
+   "icon": "<rect x=\"8\" y=\"26\" width=\"34\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M42 32h20l10 8H42z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"26\" cy=\"46\" r=\"8\"/><circle cx=\"68\" cy=\"46\" r=\"7\"/>"
   },
   {
    "name": "Поливомоечная",
@@ -864,7 +864,7 @@
    "rating": 5.0,
    "orders": 18,
    "status": "свободна",
-   "icon": "<rect x=\"8\" y=\"20\" width=\"38\" height=\"18\" rx=\"9\"/><path d=\"M46 38V26h12l8 12\"/><circle cx=\"18\" cy=\"43\" r=\"4\"/><circle cx=\"36\" cy=\"43\" r=\"4\"/><circle cx=\"58\" cy=\"43\" r=\"4\"/>"
+   "icon": "<rect x=\"8\" y=\"24\" width=\"34\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M42 30h20l8 8H42z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M18 24v-8h12v8\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"18\" cy=\"44\" r=\"6\"/><circle cx=\"40\" cy=\"44\" r=\"6\"/>"
   },
   {
    "name": "Эвакуатор",
@@ -881,7 +881,7 @@
    "rating": 4.5,
    "orders": 24,
    "status": "свободен",
-   "icon": "<rect x=\"8\" y=\"20\" width=\"38\" height=\"18\" rx=\"9\"/><path d=\"M46 38V26h12l8 12\"/><circle cx=\"18\" cy=\"43\" r=\"4\"/><circle cx=\"36\" cy=\"43\" r=\"4\"/><circle cx=\"58\" cy=\"43\" r=\"4\"/>"
+   "icon": "<rect x=\"6\" y=\"32\" width=\"30\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M36 36l18-12\" stroke-width=\"5\"/><path d=\"M54 24v12\" stroke-width=\"4\"/><rect x=\"48\" y=\"12\" width=\"24\" height=\"10\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16\" cy=\"48\" r=\"6\"/><circle cx=\"32\" cy=\"48\" r=\"6\"/>"
   },
   {
    "name": "Дизель-генератор",
@@ -898,7 +898,7 @@
    "rating": 4.6,
    "orders": 39,
    "status": "свободен",
-   "icon": "<path d=\"M52 8L28 38h15l-6 22 25-32H47z\"/>"
+   "icon": "<rect x=\"14\" y=\"20\" width=\"52\" height=\"26\" rx=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M32 28l10 8-8 2 4 8\" stroke=\"#fff\" stroke-width=\"3\" fill=\"none\"/><path d=\"M66 30h10v8h-10z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"20\" cy=\"48\" r=\"6\"/><circle cx=\"44\" cy=\"48\" r=\"6\"/>"
   },
   {
    "name": "Световая башня",
@@ -915,7 +915,7 @@
    "rating": 4.5,
    "orders": 48,
    "status": "свободна",
-   "icon": "<path d=\"M52 8L28 38h15l-6 22 25-32H47z\"/>"
+   "icon": "<rect x=\"10\" y=\"38\" width=\"30\" height=\"12\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M36 38V10\" stroke-width=\"5\"/><circle cx=\"36\" cy=\"10\" r=\"7\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M52 4l10 10M56 18l12 4M18 32l-8-6\" stroke-width=\"3\"/><circle cx=\"18\" cy=\"48\" r=\"6\"/>"
   },
   {
    "name": "Компрессор",
@@ -932,7 +932,7 @@
    "rating": 4.9,
    "orders": 55,
    "status": "свободен",
-   "icon": "<path d=\"M52 8L28 38h15l-6 22 25-32H47z\"/>"
+   "icon": "<rect x=\"10\" y=\"24\" width=\"50\" height=\"22\" rx=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"34\" cy=\"35\" r=\"10\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M12 16h18v8H12z\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14\" cy=\"48\" r=\"5\"/><circle cx=\"58\" cy=\"48\" r=\"5\"/>"
   },
   {
    "name": "Сварочный агрегат",
@@ -949,7 +949,7 @@
    "rating": 4.5,
    "orders": 17,
    "status": "свободен",
-   "icon": "<path d=\"M52 8L28 38h15l-6 22 25-32H47z\"/>"
+   "icon": "<rect x=\"24\" y=\"24\" width=\"42\" height=\"22\" rx=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"52\" cy=\"35\" r=\"9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M14 10l12 12M2 18l10 8\" stroke-width=\"4\"/><circle cx=\"16\" cy=\"48\" r=\"5\"/><circle cx=\"40\" cy=\"48\" r=\"5\"/>"
   },
   {
    "name": "Мотопомпа",
@@ -966,7 +966,7 @@
    "rating": 4.6,
    "orders": 37,
    "status": "свободна",
-   "icon": "<path d=\"M52 8L28 38h15l-6 22 25-32H47z\"/>"
+   "icon": "<rect x=\"22\" y=\"22\" width=\"38\" height=\"22\" rx=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"41\" cy=\"33\" r=\"9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M22 26h8v10h-8z\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"6\" y=\"36\" width=\"16\" height=\"12\" rx=\"2\" fill=\"currentColor\" stroke=\"none\"/>"
   },
   {
    "name": "Заправка топливом",
@@ -983,7 +983,7 @@
    "rating": 4.5,
    "orders": 53,
    "status": "свободен",
-   "icon": "<path d=\"M52 8L28 38h15l-6 22 25-32H47z\"/>"
+   "icon": "<rect x=\"8\" y=\"24\" width=\"34\" height=\"18\" rx=\"9\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M42 34h16l10 8H42z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M58 30V20\" stroke-width=\"4\"/><circle cx=\"18\" cy=\"46\" r=\"6\"/><circle cx=\"38\" cy=\"46\" r=\"6\"/><circle cx=\"60\" cy=\"46\" r=\"6\"/>"
   },
   {
    "name": "Бытовка",
@@ -1000,7 +1000,7 @@
    "rating": 4.7,
    "orders": 64,
    "status": "свободна",
-   "icon": "<path d=\"M52 8L28 38h15l-6 22 25-32H47z\"/>"
+   "icon": "<rect x=\"12\" y=\"14\" width=\"60\" height=\"28\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M12 24h60\" stroke=\"#fff\" stroke-width=\"2.6\"/><path d=\"M40 24v18\" stroke=\"#fff\" stroke-width=\"2.6\"/><circle cx=\"32\" cy=\"46\" r=\"6\"/><circle cx=\"56\" cy=\"46\" r=\"6\"/>"
   },
   {
    "name": "Морской контейнер 40 футов",
@@ -1017,7 +1017,7 @@
    "rating": 4.6,
    "orders": 67,
    "status": "свободен",
-   "icon": "<path d=\"M52 8L28 38h15l-6 22 25-32H47z\"/>"
+   "icon": "<rect x=\"10\" y=\"14\" width=\"72\" height=\"30\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M26 14v30M42 14v30M58 14v30\" stroke=\"#fff\" stroke-width=\"2.6\"/>"
   },
   {
    "name": "Ёмкость для воды 5 м³",
@@ -1034,7 +1034,7 @@
    "rating": 4.9,
    "orders": 23,
    "status": "свободен",
-   "icon": "<path d=\"M52 8L28 38h15l-6 22 25-32H47z\"/>"
+   "icon": "<rect x=\"14\" y=\"18\" width=\"56\" height=\"26\" rx=\"13\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M30 18v26M54 18v26\" stroke=\"#fff\" stroke-width=\"2.6\"/><path d=\"M22 44h40\" stroke-width=\"5\"/>"
   },
   {
    "name": "Ёмкость для топлива 3 м³",
@@ -1051,7 +1051,7 @@
    "rating": 4.9,
    "orders": 29,
    "status": "свободен",
-   "icon": "<path d=\"M52 8L28 38h15l-6 22 25-32H47z\"/>"
+   "icon": "<rect x=\"14\" y=\"18\" width=\"56\" height=\"26\" rx=\"13\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M30 18v26M54 18v26\" stroke=\"#fff\" stroke-width=\"2.6\"/><path d=\"M22 44h40\" stroke-width=\"5\"/>"
   },
   {
    "name": "Морской контейнер 20 футов",
@@ -1068,7 +1068,7 @@
    "rating": 4.8,
    "orders": 45,
    "status": "свободен",
-   "icon": "<path d=\"M52 8L28 38h15l-6 22 25-32H47z\"/>"
+   "icon": "<rect x=\"10\" y=\"14\" width=\"72\" height=\"30\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M26 14v30M42 14v30M58 14v30\" stroke=\"#fff\" stroke-width=\"2.6\"/>"
   },
   {
    "name": "Биотуалет",
@@ -1085,7 +1085,7 @@
    "rating": 5.0,
    "orders": 37,
    "status": "свободен",
-   "icon": "<path d=\"M52 8L28 38h15l-6 22 25-32H47z\"/>"
+   "icon": "<rect x=\"26\" y=\"12\" width=\"36\" height=\"32\" rx=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M26 24h36\" stroke=\"#fff\" stroke-width=\"2.6\"/><circle cx=\"44\" cy=\"34\" r=\"3.5\" fill=\"#fff\" stroke=\"none\"/><path d=\"M18 46h52\" stroke-width=\"5\"/>"
   },
   {
    "name": "Строительные леса",
@@ -1102,7 +1102,7 @@
    "rating": 4.9,
    "orders": 26,
    "status": "свободна",
-   "icon": "<path d=\"M52 8L28 38h15l-6 22 25-32H47z\"/>"
+   "icon": "<path d=\"M12 12h64M12 30h64M12 48h64M20 12v36M40 12v36M60 12v36\" stroke-width=\"5\"/>"
   },
   {
    "name": "Опалубка",
@@ -1119,7 +1119,7 @@
    "rating": 4.9,
    "orders": 31,
    "status": "свободна",
-   "icon": "<path d=\"M52 8L28 38h15l-6 22 25-32H47z\"/>"
+   "icon": "<rect x=\"10\" y=\"20\" width=\"68\" height=\"26\" rx=\"2\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M26 20v26M44 20v26M62 20v26\" stroke=\"#fff\" stroke-width=\"2.6\"/>"
   },
   {
    "name": "Чистка колодцев",
@@ -1136,7 +1136,7 @@
    "rating": 4.8,
    "orders": 55,
    "status": "свободен",
-   "icon": "<rect x=\"38\" y=\"8\" width=\"30\" height=\"14\" rx=\"2\"/><path d=\"M53 22v24\"/><circle cx=\"53\" cy=\"49\" r=\"3\"/>"
+   "icon": "<ellipse cx=\"42\" cy=\"46\" rx=\"24\" ry=\"9\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M18 46V14h48v32\" stroke-width=\"5\"/><path d=\"M18 14h48\"/><path d=\"M42 14v16\" stroke-width=\"4\"/>"
   },
   {
    "name": "Бурение скважин",
@@ -1153,7 +1153,7 @@
    "rating": 4.9,
    "orders": 16,
    "status": "свободен",
-   "icon": "<rect x=\"38\" y=\"8\" width=\"30\" height=\"14\" rx=\"2\"/><path d=\"M53 22v24\"/><circle cx=\"53\" cy=\"49\" r=\"3\"/>"
+   "icon": "<rect x=\"8\" y=\"34\" width=\"38\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M46 38L66 22\" stroke-width=\"5\"/><path d=\"M64 26l6 18\" stroke-width=\"5\"/><path d=\"M68 46v12\" stroke-width=\"4\"/><circle cx=\"18\" cy=\"48\" r=\"6\"/><circle cx=\"36\" cy=\"48\" r=\"6\"/>"
   },
   {
    "name": "Спил деревьев",
@@ -1170,7 +1170,7 @@
    "rating": 4.7,
    "orders": 19,
    "status": "свободен",
-   "icon": "<rect x=\"38\" y=\"8\" width=\"30\" height=\"14\" rx=\"2\"/><path d=\"M53 22v24\"/><circle cx=\"53\" cy=\"49\" r=\"3\"/>"
+   "icon": "<path d=\"M46 8L26 30h40z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M38 28h16l-8 10z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M46 30v16M34 48h24\" stroke-width=\"5\"/>"
   },
   {
    "name": "Ремонт техники на выезде",
@@ -1187,7 +1187,7 @@
    "rating": 4.6,
    "orders": 71,
    "status": "свободен",
-   "icon": "<rect x=\"38\" y=\"8\" width=\"30\" height=\"14\" rx=\"2\"/><path d=\"M53 22v24\"/><circle cx=\"53\" cy=\"49\" r=\"3\"/>"
+   "icon": "<path d=\"M60 8l-8 8a8 8 0 10-10 10l.1 2L14 54a4 4 0 005 5l26-28 2 .1a8 8 0 0010-10l-8-8-5 5-5-5z\" fill=\"currentColor\" stroke=\"none\"/>"
   }
  ]
 }
