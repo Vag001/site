@@ -7,7 +7,7 @@
     logo.dataset.linked = '1';
     logo.style.cursor = 'pointer';
     logo.setAttribute('role', 'link');
-    logo.setAttribute('aria-label', 'Машрут — на главную');
+    logo.setAttribute('aria-label', 'Такето — на главную');
 
     var isHome = location.pathname === '/' || /index\.html$/.test(location.pathname);
     if (isHome) logo.setAttribute('tabindex', '0');

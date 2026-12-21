@@ -414,13 +414,13 @@ pack_page = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Комплект техники — Машрут</title>
+<title>Комплект техники — Такето</title>
 <link rel="stylesheet" href="styles.css?v=104">
 </head>
 <body>
 <header>
   <div class="wrap bar">
-    <div class="logo"><img src="logo-full.png" alt="Машрут" class="logo-img"></div>
+    <div class="logo"><img src="logo-full.png" alt="Такето" class="logo-img"></div>
     <div class="spacer"></div>
     <a class="btn btn-ghost" href="usluga-avtopark.html">Все автопарки</a>
     <a class="btn btn-primary order-btn" href="zapros.html">Заказать</a>
@@ -444,7 +444,7 @@ try {
 
 var pk = PACKS[idx];
 
-document.title = pk.n + ' — Машрут';
+document.title = pk.n + ' — Такето';
 
 document.getElementById('packHead').innerHTML =
   '<div class="lbl">Автопарк · ' + pk.city + ' · выезд ' + pk.radius + '</div>' +
@@ -501,13 +501,13 @@ eq_page = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Оборудование — Машрут</title>
+<title>Оборудование — Такето</title>
 <link rel="stylesheet" href="styles.css?v=104">
 </head>
 <body>
 <header>
   <div class="wrap bar">
-    <div class="logo"><img src="logo-full.png" alt="Машрут" class="logo-img"></div>
+    <div class="logo"><img src="logo-full.png" alt="Такето" class="logo-img"></div>
     <div class="spacer"></div>
     <a class="btn btn-ghost" href="index.html">На главную</a>
     <a class="btn btn-primary order-btn" href="zapros.html">Оставить заявку</a>
@@ -628,13 +628,13 @@ srochno_page = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Нужно сейчас — Машрут</title>
+<title>Нужно сейчас — Такето</title>
 <link rel="stylesheet" href="styles.css?v=104">
 </head>
 <body>
 <header>
   <div class="wrap bar">
-    <div class="logo"><img src="logo-full.png" alt="Машрут" class="logo-img"></div>
+    <div class="logo"><img src="logo-full.png" alt="Такето" class="logo-img"></div>
     <div class="spacer"></div>
     <a class="btn btn-ghost" href="index.html">На главную</a>
   </div>
@@ -887,7 +887,7 @@ HEAD = '''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} — свободные машины и цены | Машрут</title>
+<title>{title} — свободные машины и цены | Такето</title>
 <meta name="description" content="{desc} Свободные машины с оператором по России, цены и даты.">
 <link rel="stylesheet" href="styles.css?v=104">
 </head>
@@ -896,7 +896,7 @@ HEAD = '''<!DOCTYPE html>
 <header>
   <div class="wrap bar">
     <div class="logo">
-      <img src="logo-full.png" alt="Машрут" class="logo-img">
+      <img src="logo-full.png" alt="Такето" class="logo-img">
     </div>
     <div class="spacer"></div>
     <button class="city-btn"><span data-city>Москва</span> <i>▾</i></button>
@@ -912,7 +912,7 @@ FOOT = '''
   <div class="wrap foot">
     <div>
       <div class="logo" style="font-size:16px;margin-bottom:10px">
-        <img src="logo-full.png" alt="Машрут" class="logo-img">
+        <img src="logo-full.png" alt="Такето" class="logo-img">
       </div>
       <div>Работаем по всей России · ежедневно 8:00–22:00</div>
       <div style="margin-top:6px"><a href="tel:+74950000000">+7 495 000-00-00</a></div>
@@ -1140,7 +1140,7 @@ def poisk_page():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Поиск — Машрут</title>
+<title>Поиск — Такето</title>
 <meta name="description" content="Поиск техники и услуг на площадке.">
 <link rel="icon" href="logo-h-armenian.png">
 <link rel="stylesheet" href="styles.css?v=104">
@@ -1148,7 +1148,7 @@ def poisk_page():
 <body>
 <header>
   <div class="wrap bar">
-    <div class="logo"><img src="logo-full.png" alt="Машрут" class="logo-img"></div>
+    <div class="logo"><img src="logo-full.png" alt="Такето" class="logo-img"></div>
     <div class="spacer"></div>
     <button class="city-btn"><span data-city>Москва</span> <i>▾</i></button>
     <a class="phone" href="tel:+74950000000">+7 495 000-00-00</a>
@@ -1175,7 +1175,7 @@ def poisk_page():
 <footer>
   <div class="wrap foot">
     <div>
-      <div class="logo" style="font-size:16px;margin-bottom:10px"><img src="logo-full.png" alt="Машрут" class="logo-img"></div>
+      <div class="logo" style="font-size:16px;margin-bottom:10px"><img src="logo-full.png" alt="Такето" class="logo-img"></div>
       <div>Работаем по всей России · ежедневно 8:00–22:00</div>
     </div>
     <div style="display:flex;gap:28px;flex-wrap:wrap">
@@ -1217,7 +1217,7 @@ def poisk_page():
     info.textContent = q ? ('Найдено: ' + shown + ' ' + where + ' · запрос «' + inp.value + '»')
                          : ('Машины ' + where);
     empty.hidden = shown !== 0;
-    document.title = q ? ('Поиск: ' + inp.value + ' — Машрут') : 'Поиск — Машрут';
+    document.title = q ? ('Поиск: ' + inp.value + ' — Такето') : 'Поиск — Такето';
   }}
 
   var start = '';
@@ -1253,7 +1253,7 @@ def city_page(fname, city):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Техника с оператором — {city} — Машрут</title>
+<title>Техника с оператором — {city} — Такето</title>
 <meta name="description" content="Заказать экскаватор, самосвал, вышку или кран. Цену называет владелец техники, вы выбираете по цене и рейтингу.">
 <link rel="icon" href="logo-h-armenian.png">
 <link rel="stylesheet" href="styles.css?v=104">
@@ -1261,7 +1261,7 @@ def city_page(fname, city):
 <body>
 <header>
   <div class="wrap bar">
-    <div class="logo"><img src="logo-full.png" alt="Машрут" class="logo-img"></div>
+    <div class="logo"><img src="logo-full.png" alt="Такето" class="logo-img"></div>
     <div class="spacer"></div>
     <button class="city-btn">{span} <i>▾</i></button>
     <a class="phone" href="tel:+74950000000">+7 495 000-00-00</a>
@@ -1330,7 +1330,7 @@ def city_page(fname, city):
 <footer>
   <div class="wrap foot">
     <div>
-      <div class="logo" style="font-size:16px;margin-bottom:10px"><img src="logo-full.png" alt="Машрут" class="logo-img"></div>
+      <div class="logo" style="font-size:16px;margin-bottom:10px"><img src="logo-full.png" alt="Такето" class="logo-img"></div>
       <div>{span} · ежедневно 8:00–22:00</div>
       <div style="margin-top:6px"><a href="tel:+74950000000">+7 495 000-00-00</a></div>
     </div>
@@ -1363,7 +1363,7 @@ def city_page(fname, city):
   if (wrap && shown === 0){{
     wrap.insertAdjacentHTML('afterend', '<div class="city-empty">В этом городе пока нет машин. Оставьте заявку — найдём технику и скажем, когда появится.</div>');
   }}
-  document.title = 'Техника с оператором — ' + c + ' — Машрут';
+  document.title = 'Техника с оператором — ' + c + ' — Такето';
 }})();
 </script>
 </body>

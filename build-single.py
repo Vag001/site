@@ -40,7 +40,7 @@ html = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Машрут — прототип</title>
+<title>Такето — прототип</title>
 <style>
 """ + css + """
 /* SPA-обёртка */
