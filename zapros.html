@@ -255,12 +255,8 @@ function reqGeo(){
   if (!navigator.geolocation){ hint.textContent = 'Браузер не поддерживает геолокацию.'; return; }
   hint.textContent = 'Определяем местоположение…';
   navigator.geolocation.getCurrentPosition(function(pos){
-    var res = window.nearestCity ? window.nearestCity(pos.coords.latitude, pos.coords.longitude) : null;
     if (window.__reqMapPlace) window.__reqMapPlace(pos.coords.latitude, pos.coords.longitude);
-    if (!res){ hint.textContent = 'Не получилось определить город. Укажите адрес вручную.'; return; }
-    hint.textContent = 'Ближайший город: ' + res.city.n + ' · ' + res.city.r + ' · ' + res.km + ' км от точки';
-    var f = document.getElementById('addr');
-    if (f && !f.value.trim()) f.value = res.city.n;
+    hint.textContent = 'Местоположение определено — адрес подставлен в поле.';
   }, function(){
     hint.textContent = 'Не получилось. Разрешите доступ к геолокации или введите адрес вручную.';
   }, {timeout: 8000});
@@ -505,12 +501,16 @@ var TYPES = ["Самосвал", "Экскаватор", "Экскаватор-�
   var map = null, placemarkA = null, placemarkB = null;
   var hasA = false, hasB = false;
 
+  var autoVals = {};
+
   function setPointLabel(el2, text){
     if (!el2) return;
     var v = (el2.value || '').trim();
-    if (!v || v.indexOf('Точка') === 0){
+    var prev = autoVals[el2.id] || '';
+    if (!v || v.indexOf('Точка') === 0 || v === prev){
       el2.value = text;
     }
+    autoVals[el2.id] = text;
   }
 
   function coordsText(c){
