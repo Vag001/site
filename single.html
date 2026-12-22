@@ -9170,6 +9170,8 @@ function pickRole(r){
 
 
 
+
+
 <script>
 (function(){
   var inp = document.getElementById('svcSearch');
@@ -17308,8 +17310,11 @@ var TYPES = ["Самосвал", "Экскаватор", "Экскаватор-�
     place(c);
   };
 
+  var started = false;
+
   function init(){
-    if (map || !window.ymaps) return;
+    if (started || map || !window.ymaps) return;
+    started = true;
     ymaps.ready(function(){
       var city = 'Москва', cc = [37.6173, 55.7558];
       try { city = localStorage.getItem('ts_city') || 'Москва'; } catch(e){}
