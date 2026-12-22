@@ -541,9 +541,27 @@ var TYPES = ["Самосвал", "Экскаватор", "Экскаватор-�
 
   function addPin(coords, isB){
     var pm = new ymaps.Placemark(coords, {}, {
-      preset: isB ? 'islands#blackIcon' : 'islands#orangeIcon'
+      preset: isB ? 'islands#blackIcon' : 'islands#orangeIcon',
+      draggable: true
     });
     map.geoObjects.add(pm);
+
+    pm.events.add('dragend', function(){
+      var c = pm.geometry.getCoordinates();
+      if (isB){
+        window.__reqPointB = 'map';
+        reverse(c, function(addr){
+          setPointLabel(document.getElementById('addr'), addr || coordsText(c));
+        });
+      } else {
+        window.__reqPoint = 'map';
+        var cargo = window.__reqCargo && !window.__atPlace;
+        reverse(c, function(addr){
+          setPointLabel(document.getElementById(cargo ? 'addrFrom' : 'addr'), addr || coordsText(c));
+        });
+      }
+    });
+
     return pm;
   }
 
