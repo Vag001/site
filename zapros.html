@@ -568,7 +568,7 @@ var TYPES = ["Самосвал", "Экскаватор", "Экскаватор-�
 
   window.__reqMapPlace = function(lat, lon){
     if (!map) return;
-    var c = [lon, lat];
+    var c = [lat, lon];
     map.setCenter(c, Math.max(map.getZoom(), 14), {duration: 300});
     place(c);
   };
@@ -579,11 +579,11 @@ var TYPES = ["Самосвал", "Экскаватор", "Экскаватор-�
     if (started || map || !window.ymaps) return;
     started = true;
     ymaps.ready(function(){
-      var city = 'Москва', cc = [37.6173, 55.7558];
+      var city = 'Москва', cc = [55.7558, 37.6173];
       try { city = localStorage.getItem('ts_city') || 'Москва'; } catch(e){}
       if (window.CITIES){
         for (var i = 0; i < window.CITIES.length; i++){
-          if (window.CITIES[i].n === city){ cc = [window.CITIES[i].lon, window.CITIES[i].lat]; break; }
+          if (window.CITIES[i].n === city){ cc = [window.CITIES[i].lat, window.CITIES[i].lon]; break; }
         }
       }
       map = new ymaps.Map('reqMap', { center: cc, zoom: 11, controls: ['zoomControl'] });
