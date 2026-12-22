@@ -1216,3 +1216,8 @@ footer .logo-img{height:50px;margin-top:0}
 .of-car{font-size:13px;color:var(--muted);margin-top:8px}
 .of-car a{color:#B35400;text-decoration:none;font-weight:650}
 .of-car a:hover{text-decoration:underline}
+
+/* настоящая карта в заявке */
+.ymap-real{background:#eef1ea}
+.ymap-real.map-full{position:fixed;left:12px;right:12px;top:12px;bottom:12px;height:auto!important;
+  z-index:80;border-radius:16px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}

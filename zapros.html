@@ -6,7 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Оставить заявку — Такето</title>
 <meta name="description" content="Оставьте заявку на технику, если свободной не нашлось. Укажите дату и адрес — подберём машину и позвоним.">
-<link rel="stylesheet" href="styles.css?v=104">
+<link rel="stylesheet" href="styles.css?v=105">
+<script src="https://api-maps.yandex.ru/2.1/?apikey=709e77b6-b33f-42b6-b922-dfbcd2a8f2e0&lang=ru_RU"></script>
 </head>
 <body>
 
@@ -119,24 +120,7 @@
         <div id="reqGeoHint" style="font-size:12px;color:var(--muted);margin-top:6px"></div>
         <div style="font-size:12px;color:var(--muted);margin-top:8px">Если адреса нет или он неточный — поставьте точку на карте.</div>
 
-        <div class="basemap" id="reqMap" style="height:200px;margin-top:10px;cursor:crosshair">
-          <div class="bm-inner" id="reqInner">
-          <div class="bm-grid"></div>
-          <div class="bm-pin" id="reqPin" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
-          </div>
-          <div class="bm-pin" id="reqPinB" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;background:#141414">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
-          </div>
-          <div class="bm-label" id="reqLabel">нажмите, чтобы поставить точку</div>
-          </div>
-          <div class="map-zoom">
-            <button type="button" onclick="zoomMap(event, 0.5)">+</button>
-            <button type="button" onclick="zoomMap(event, -0.5)">−</button>
-          </div>
-          <button type="button" class="map-close" id="mapClose" onclick="closeMap(event)">✕</button>
-        </div>
-
+        <div id="reqMap" class="ymap-real" style="height:220px;border-radius:16px;margin-top:10px;border:1px solid var(--line)"></div>
         <div class="map-tools">
           <button type="button" class="map-open" id="mapFullBtn" onclick="toggleMap()">⤢ Открыть карту</button>
         </div>
@@ -272,6 +256,7 @@ function reqGeo(){
   hint.textContent = 'Определяем местоположение…';
   navigator.geolocation.getCurrentPosition(function(pos){
     var res = window.nearestCity ? window.nearestCity(pos.coords.latitude, pos.coords.longitude) : null;
+    if (window.__reqMapPlace) window.__reqMapPlace(pos.coords.latitude, pos.coords.longitude);
     if (!res){ hint.textContent = 'Не получилось определить город. Укажите адрес вручную.'; return; }
     hint.textContent = 'Ближайший город: ' + res.city.n + ' · ' + res.city.r + ' · ' + res.km + ' км от точки';
     var f = document.getElementById('addr');
@@ -394,44 +379,28 @@ function setAtPlace(){
   var on = !!(chk && chk.checked);
   var fromWrap = document.getElementById('fromWrap');
   var lbl = document.getElementById('addrLabel');
-  var pinB = document.getElementById('reqPinB');
 
   window.__atPlace = on;
-
   if (fromWrap) fromWrap.hidden = on;
   var dimsWrap2 = document.getElementById('cargoDims');
   if (dimsWrap2) dimsWrap2.hidden = on;
   if (lbl) lbl.textContent = on ? 'Адрес объекта' : (window.__reqCargo ? 'Куда привезти' : 'Адрес объекта');
 
   if (on){
-    if (pinB) pinB.style.display = 'none';
     window.__reqPointB = '';
+    if (window.__reqMapRemoveB) window.__reqMapRemoveB();
   }
-}
-
-function zoomMap(ev, delta){
-  if (ev && ev.stopPropagation) ev.stopPropagation();
-  var inner = document.getElementById('reqInner');
-  if (!inner) return;
-  var z = Number(inner.dataset.zoom || 1);
-  z = Math.max(1, Math.min(2.5, z + delta));
-  inner.dataset.zoom = z;
-  inner.style.transform = 'scale(' + z + ')';
-}
-
-function closeMap(ev){
-  if (ev && ev.stopPropagation) ev.stopPropagation();
-  var m = document.getElementById('reqMap');
-  var b = document.getElementById('mapFullBtn');
-  m.classList.remove('map-full');
-  if (b) b.textContent = '⤢ Открыть карту';
 }
 
 function toggleMap(){
   var m = document.getElementById('reqMap');
   var b = document.getElementById('mapFullBtn');
+  if (!m) return;
   var on = m.classList.toggle('map-full');
   if (b) b.textContent = on ? '✕ Закрыть карту' : '⤢ Открыть карту';
+  if (window.__reqMap && window.__reqMap.container){
+    setTimeout(function(){ window.__reqMap.container.fitToViewport(); }, 60);
+  }
 }
 
 function isCargoType(t){
@@ -466,12 +435,6 @@ function checkDeal(){
   var lbl = document.getElementById('addrLabel');
   if (lbl) lbl.textContent = cargo ? 'Куда привезти' : 'Адрес объекта';
 
-  var lab = document.getElementById('reqLabel');
-  if (lab){
-    lab.textContent = cargo ? 'нажмите — точка А (откуда)' : 'нажмите, чтобы поставить точку';
-  }
-  var pinB = document.getElementById('reqPinB');
-  if (pinB && !cargo) pinB.style.display = 'none';
   window.__reqCargo = cargo;
   if (!cargo){ var chk = document.getElementById('atPlace'); if (chk) chk.checked = false; window.__atPlace = false; }
 }
@@ -520,81 +483,98 @@ var TYPES = ["Самосвал", "Экскаватор", "Экскаватор-�
 
 <script>
 (function(){
-  var map = document.getElementById('reqMap');
-  var pin = document.getElementById('reqPin');
-  var lab = document.getElementById('reqLabel');
-  var placed = false;
-
-  var pinB = document.getElementById('reqPinB');
+  var el = document.getElementById('reqMap');
+  if (!el) return;
+  var map = null, placemarkA = null, placemarkB = null;
   var hasA = false, hasB = false;
 
-  function setPointLabel(el, text){
-    if (!el) return;
-    var v = (el.value || '').trim();
-    if (!v || v.indexOf('Точка') === 0 || v.indexOf('Точка ') === 0){
-      el.value = text;
+  function setPointLabel(el2, text){
+    if (!el2) return;
+    var v = (el2.value || '').trim();
+    if (!v || v.indexOf('Точка') === 0){
+      el2.value = text;
     }
   }
 
-  map.addEventListener('click', function(e){
-    var r = map.getBoundingClientRect();
-    var inner = document.getElementById('reqInner');
-    var z = inner ? Number(inner.dataset.zoom || 1) : 1;
-    var mx = (e.clientX - r.left) / r.width * 100;
-    var my = (e.clientY - r.top) / r.height * 100;
-    var x = 50 + (mx - 50) / z;
-    var y = 50 + (my - 50) / z;
+  function reverse(coords, cb){
+    if (!window.ymaps){ cb(null); return; }
+    ymaps.geocode(coords, {results: 1}).then(function(res){
+      var obj = res.geoObjects.get(0);
+      cb(obj ? obj.getAddressLine() : null);
+    }, function(){ cb(null); });
+  }
+
+  function addPin(coords, isB){
+    var pm = new ymaps.Placemark(coords, {}, {
+      preset: isB ? 'islands#blackIcon' : 'islands#orangeIcon'
+    });
+    map.geoObjects.add(pm);
+    return pm;
+  }
+
+  function removePm(pm){
+    if (pm && map) map.geoObjects.remove(pm);
+  }
+
+  function place(coords){
+    if (!map) return;
 
     if (window.__reqCargo && !window.__atPlace && hasA && !hasB){
-      pinB.style.left = x + '%';
-      pinB.style.top = y + '%';
-      pinB.style.display = 'flex';
+      placemarkB = addPin(coords, true);
       hasB = true;
-      lab.textContent = 'точки А и Б указаны';
-      window.__reqPointB = Math.round(x) + '% / ' + Math.round(y) + '%';
-      setPointLabel(document.getElementById('addr'), 'Точка Б на карте');
+      window.__reqPointB = 'map';
+      reverse(coords, function(addr){
+        setPointLabel(document.getElementById('addr'), addr || 'Точка Б на карте');
+      });
       return;
     }
 
     if (window.__reqCargo && !window.__atPlace && hasA && hasB){
-      // начинаем заново — новая точка А
-      pinB.style.display = 'none';
-      hasB = false;
-      window.__reqPointB = '';
-      }
+      removePm(placemarkB); placemarkB = null;
+      hasB = false; window.__reqPointB = '';
+    }
 
-    pin.style.left = x + '%';
-    pin.style.top = y + '%';
-    pin.style.display = 'flex';
+    removePm(placemarkA);
+    placemarkA = addPin(coords, false);
     hasA = true;
+    window.__reqPoint = 'map';
 
-    if (window.__reqCargo && !window.__atPlace){
-      lab.textContent = 'точка А указана — теперь нажмите, чтобы поставить Б';
-    } else {
-      lab.textContent = 'точка указана';
-    }
+    var cargo = window.__reqCargo && !window.__atPlace;
+    reverse(coords, function(addr){
+      setPointLabel(document.getElementById(cargo ? 'addrFrom' : 'addr'), addr || (cargo ? 'Точка А на карте' : 'Точка на карте'));
+    });
+  }
 
-    placed = true;
-    window.__reqPoint = Math.round(x) + '% / ' + Math.round(y) + '%';
-    if (window.__reqCargo && !window.__atPlace){
-      setPointLabel(document.getElementById('addrFrom'), 'Точка А на карте');
-    } else {
-      setPointLabel(document.getElementById('addr'), 'Точка на карте');
-    }
-  });
+  window.__reqMapRemoveB = function(){
+    removePm(placemarkB); placemarkB = null; hasB = false; window.__reqPointB = '';
+  };
+
+  window.__reqMapPlace = function(lat, lon){
+    if (!map) return;
+    var c = [lon, lat];
+    map.setCenter(c, Math.max(map.getZoom(), 14), {duration: 300});
+    place(c);
+  };
+
+  function init(){
+    if (map || !window.ymaps) return;
+    ymaps.ready(function(){
+      var city = 'Москва', cc = [37.6173, 55.7558];
+      try { city = localStorage.getItem('ts_city') || 'Москва'; } catch(e){}
+      if (window.CITIES){
+        for (var i = 0; i < window.CITIES.length; i++){
+          if (window.CITIES[i].n === city){ cc = [window.CITIES[i].lon, window.CITIES[i].lat]; break; }
+        }
+      }
+      map = new ymaps.Map('reqMap', { center: cc, zoom: 11, controls: ['zoomControl'] });
+      window.__reqMap = map;
+      map.events.add('click', function(e){ place(e.get('coords')); });
+    });
+  }
+
+  init();
+  window.addEventListener('load', init);
 })();
-
-
-document.addEventListener('keydown', function(e){
-  if (e.key !== 'Enter') return;
-  var tag = (e.target.tagName || '').toLowerCase();
-  if (tag === 'textarea') return;
-  if (tag !== 'input' && tag !== 'select') return;
-  var box = document.getElementById('sugg');
-  if (box && box.style.display !== 'none') { box.style.display = 'none'; return; }
-  e.preventDefault();
-  send();
-});
 </script>
 
 <script src="phone.js?v=3"></script>
