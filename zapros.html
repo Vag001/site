@@ -513,6 +513,10 @@ var TYPES = ["Самосвал", "Экскаватор", "Экскаватор-�
     }
   }
 
+  function coordsText(c){
+    return c[0].toFixed(6) + ', ' + c[1].toFixed(6);
+  }
+
   function reverse(coords, cb){
     if (!window.ymaps){ cb(null); return; }
     ymaps.geocode(coords, {results: 1}).then(function(res){
@@ -541,7 +545,7 @@ var TYPES = ["Самосвал", "Экскаватор", "Экскаватор-�
       hasB = true;
       window.__reqPointB = 'map';
       reverse(coords, function(addr){
-        setPointLabel(document.getElementById('addr'), addr || 'Точка Б на карте');
+        setPointLabel(document.getElementById('addr'), addr || coordsText(coords));
       });
       return;
     }
@@ -558,7 +562,7 @@ var TYPES = ["Самосвал", "Экскаватор", "Экскаватор-�
 
     var cargo = window.__reqCargo && !window.__atPlace;
     reverse(coords, function(addr){
-      setPointLabel(document.getElementById(cargo ? 'addrFrom' : 'addr'), addr || (cargo ? 'Точка А на карте' : 'Точка на карте'));
+      setPointLabel(document.getElementById(cargo ? 'addrFrom' : 'addr'), addr || coordsText(coords));
     });
   }
 
