@@ -9168,6 +9168,8 @@ function pickRole(r){
 
 
 
+
+
 <script>
 (function(){
   var inp = document.getElementById('svcSearch');
@@ -16835,7 +16837,7 @@ document.addEventListener('keydown', function(e){
             <div id="sizeHint" style="font-size:12px;color:var(--muted);margin-top:6px">Не знаете точно — выберите примерно, владелец уточнит.</div>
           </div>
 
-          <label class="consent" style="margin:12px 0 0">
+          <label class="consent" style="margin:12px 0 0" id="liftWrap">
             <input type="checkbox" id="needLift" onchange="setDims()"><span>Нужен гидроборт</span>
           </label>
 
@@ -17116,7 +17118,8 @@ function setAtPlace(){
   window.__atPlace = on;
   if (fromWrap) fromWrap.hidden = on;
   var dimsWrap2 = document.getElementById('cargoDims');
-  if (dimsWrap2) dimsWrap2.hidden = on;
+  var whatEl = document.getElementById('what');
+  if (dimsWrap2) dimsWrap2.hidden = on || !isTruckCargo(whatEl ? whatEl.value : '');
   if (lbl) lbl.textContent = on ? 'Адрес объекта' : (window.__reqCargo ? 'Куда привезти' : 'Адрес объекта');
 
   if (on){
@@ -17143,6 +17146,13 @@ function isCargoType(t){
   return false;
 }
 
+function isTruckCargo(t){
+  t = (t || '').toLowerCase();
+  var k = ['грузовик','фура','рефрижератор','длинномер'];
+  for (var i = 0; i < k.length; i++){ if (t.indexOf(k[i]) > -1) return true; }
+  return false;
+}
+
 function checkDeal(){
   var inp = document.getElementById('what');
   var box = document.getElementById('dealBox');
@@ -17154,8 +17164,17 @@ function checkDeal(){
   if (cb) cb.hidden = !cargo;
 
   var isDump = (inp.value || '').toLowerCase().indexOf('самосвал') > -1 || (inp.value || '').toLowerCase().indexOf('манипулятор') > -1 || (inp.value || '').toLowerCase().indexOf('эвакуатор') > -1;
+  var truck = isTruckCargo(inp.value);
   var dimsWrap = document.getElementById('cargoDims');
-  if (dimsWrap) dimsWrap.hidden = false;
+  if (dimsWrap) dimsWrap.hidden = !truck || !!window.__atPlace;
+  var liftWrap = document.getElementById('liftWrap');
+  if (liftWrap) liftWrap.hidden = !truck;
+  if (!truck){
+    window.__size = '';
+    document.querySelectorAll('#sizeChips .chip').forEach(function(b){ b.classList.remove('on'); });
+    var nl = document.getElementById('needLift');
+    if (nl) nl.checked = false;
+  }
 
   var atWrap = document.getElementById('atPlaceWrap');
   if (atWrap) atWrap.hidden = !isDump;
