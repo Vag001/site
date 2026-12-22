@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Оставить заявку — Такето</title>
 <meta name="description" content="Оставьте заявку на технику, если свободной не нашлось. Укажите дату и адрес — подберём машину и позвоним.">
-<link rel="stylesheet" href="styles.css?v=105">
+<link rel="stylesheet" href="styles.css?v=106">
 <script src="https://api-maps.yandex.ru/2.1/?apikey=709e77b6-b33f-42b6-b922-dfbcd2a8f2e0&lang=ru_RU"></script>
 </head>
 <body>
@@ -517,7 +517,7 @@ var TYPES = ["Самосвал", "Экскаватор", "Экскаватор-�
     return c[0].toFixed(6) + ', ' + c[1].toFixed(6);
   }
 
-  var GEOKEY = 'be12471b-e3c5-49a9-92cb-65998e26f35c';
+  var GEOKEY = window.__GEOKEY = 'be12471b-e3c5-49a9-92cb-65998e26f35c';
 
   function reverse(coords, cb){
     // coords = [широта, долгота]; геокодер ждёт «долгота,широта»
@@ -598,6 +598,39 @@ var TYPES = ["Самосвал", "Экскаватор", "Экскаватор-�
     });
   }
 
+  window.__reqSetPoint = function(which, coords){
+    if (!map || !coords) return;
+    map.setCenter(coords, Math.max(map.getZoom(), 15), {duration: 300});
+    if (which === 'addrFrom'){
+      removePm(placemarkA);
+      placemarkA = addPin(coords, false);
+      hasA = true;
+      window.__reqPoint = 'map';
+      var cargo = window.__reqCargo && !window.__atPlace;
+      reverse(coords, function(addr){
+        setPointLabel(document.getElementById(cargo ? 'addrFrom' : 'addr'), addr || coordsText(coords));
+      });
+      return;
+    }
+    if (which === 'addr' && window.__reqCargo && !window.__atPlace){
+      removePm(placemarkB);
+      placemarkB = addPin(coords, true);
+      hasB = true;
+      window.__reqPointB = 'map';
+      reverse(coords, function(addr){
+        setPointLabel(document.getElementById('addr'), addr || coordsText(coords));
+      });
+      return;
+    }
+    removePm(placemarkA);
+    placemarkA = addPin(coords, false);
+    hasA = true;
+    window.__reqPoint = 'map';
+    reverse(coords, function(addr){
+      setPointLabel(document.getElementById('addr'), addr || coordsText(coords));
+    });
+  };
+
   window.__reqMapRemoveB = function(){
     removePm(placemarkB); placemarkB = null; hasB = false; window.__reqPointB = '';
   };
@@ -649,5 +682,88 @@ var TYPES = ["Самосвал", "Экскаватор", "Экскаватор-�
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/115285260" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
+<script>
+(function(){
+  var KEY = window.__GEOKEY || 'be12471b-e3c5-49a9-92cb-65998e26f35c';
+
+  function esc(x){
+    return String(x).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; });
+  }
+
+  function attach(id, which){
+    var inp = document.getElementById(id);
+    if (!inp) return;
+
+    var wrap = document.createElement('div');
+    wrap.className = 'addr-sugg';
+    wrap.style.display = 'none';
+    inp.parentNode.insertBefore(wrap, inp.nextSibling);
+
+    var items = [], timer = null;
+
+    function hide(){ wrap.style.display = 'none'; wrap.innerHTML = ''; }
+
+    function show(list){
+      items = list;
+      if (!list.length){ hide(); return; }
+      wrap.innerHTML = list.map(function(t, i){
+        return '<button type="button" data-i="' + i + '">' + esc(t) + '</button>';
+      }).join('');
+      wrap.style.display = 'block';
+    }
+
+    inp.addEventListener('input', function(){
+      clearTimeout(timer);
+      var q = inp.value.trim();
+      if (q.length < 3){ hide(); return; }
+      timer = setTimeout(function(){
+        fetch('https://suggest-maps.yandex.ru/suggest-geo?apikey=' + KEY
+            + '&text=' + encodeURIComponent(q) + '&lang=ru_RU&results=6&v=9&json=1')
+          .then(function(r){ return r.text(); })
+          .then(function(t){
+            var m = t.match(/^suggest\.apply\((.*)\)\s*$/s);
+            var data = m ? JSON.parse(m[1]) : null;
+            var res = (data && data.results) || [];
+            var names = [];
+            res.forEach(function(r){
+              var n = r && r.log_id && r.log_id.where && r.log_id.where.name;
+              if (n && names.indexOf(n) === -1) names.push(n);
+            });
+            show(names);
+          })
+          .catch(function(){ hide(); });
+      }, 250);
+    });
+
+    wrap.addEventListener('mousedown', function(e){ e.preventDefault(); });
+
+    wrap.addEventListener('click', function(e){
+      var b = e.target.closest('button[data-i]');
+      if (!b) return;
+      var name = items[Number(b.getAttribute('data-i'))];
+      inp.value = name;
+      hide();
+
+      fetch('https://geocode-maps.yandex.ru/1.x/?apikey=' + KEY
+          + '&geocode=' + encodeURIComponent(name) + '&format=json&results=1&lang=ru_RU')
+        .then(function(r){ return r.json(); })
+        .then(function(j){
+          try {
+            var pos = j.response.GeoObjectCollection.featureMember[0].GeoObject.Point.pos.split(' ');
+            var coords = [Number(pos[1]), Number(pos[0])];
+            if (window.__reqSetPoint) window.__reqSetPoint(which, coords);
+          } catch(err){}
+        })
+        .catch(function(){});
+    });
+
+    inp.addEventListener('blur', function(){ setTimeout(hide, 150); });
+  }
+
+  attach('addrFrom', 'addrFrom');
+  attach('addr', 'addr');
+})();
+</script>
+
 </body>
 </html>

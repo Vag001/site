@@ -1221,3 +1221,12 @@ footer .logo-img{height:50px;margin-top:0}
 .ymap-real{background:#eef1ea}
 .ymap-real.map-full{position:fixed;left:12px;right:12px;top:12px;bottom:12px;height:auto!important;
   z-index:80;border-radius:16px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+
+/* подсказки адресов */
+.addr-sugg{margin-top:6px;background:#fff;border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 16px 34px -22px rgba(0,0,0,.35);overflow:hidden}
+.addr-sugg button{display:block;width:100%;text-align:left;border:none;background:#fff;
+  padding:10px 12px;font-size:13.5px;cursor:pointer;font-family:inherit;color:var(--ink);
+  border-bottom:1px solid #f3f0ec}
+.addr-sugg button:last-child{border-bottom:none}
+.addr-sugg button:hover{background:#faf8f5}
