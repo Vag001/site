@@ -517,12 +517,26 @@ var TYPES = ["Самосвал", "Экскаватор", "Экскаватор-�
     return c[0].toFixed(6) + ', ' + c[1].toFixed(6);
   }
 
+  var GEOKEY = 'be12471b-e3c5-49a9-92cb-65998e26f35c';
+
   function reverse(coords, cb){
-    if (!window.ymaps){ cb(null); return; }
-    ymaps.geocode(coords, {results: 1}).then(function(res){
-      var obj = res.geoObjects.get(0);
-      cb(obj ? obj.getAddressLine() : null);
-    }, function(){ cb(null); });
+    // coords = [широта, долгота]; геокодер ждёт «долгота,широта»
+    var url = 'https://geocode-maps.yandex.ru/1.x/?apikey=' + GEOKEY
+            + '&geocode=' + coords[1] + ',' + coords[0]
+            + '&format=json&results=1&lang=ru_RU';
+    fetch(url).then(function(r){ return r.json(); }).then(function(j){
+      try {
+        var fm = j.response.GeoObjectCollection.featureMember;
+        if (fm && fm.length){
+          var go = fm[0].GeoObject;
+          var txt = (go.metaDataProperty && go.metaDataProperty.GeocoderMetaData
+                    && go.metaDataProperty.GeocoderMetaData.text) || go.name;
+          cb(txt || null);
+          return;
+        }
+      } catch(e){}
+      cb(null);
+    }).catch(function(){ cb(null); });
   }
 
   function addPin(coords, isB){
