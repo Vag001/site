@@ -1512,3 +1512,19 @@ open('index.html','w',encoding='utf-8').write(html)
 json.dump({"services":[{"id":s[0],"title":s[1],"desc":s[2]} for s in SERVICES],
            "machines":items}, open('services.json','w',encoding='utf-8'), ensure_ascii=False, indent=1)
 print("готово:", len(SERVICES), "услуг,", len(items), "машин")
+
+# --- закрыть сайт от поисковиков, пока не готов к запуску ---
+import glob as _glob
+NOINDEX = True
+_robots_tag = '<meta name="robots" content="noindex,nofollow">'
+for _f in _glob.glob('*.html'):
+    if _f.startswith('single'):
+        continue
+    _d = open(_f, encoding='utf-8').read()
+    _d = re.sub(r'\n?<meta name="robots"[^>]*>', '', _d)
+    if NOINDEX and '<head>' in _d:
+        _d = _d.replace('<head>', '<head>\n' + _robots_tag, 1)
+    open(_f, 'w', encoding='utf-8').write(_d)
+open('robots.txt', 'w', encoding='utf-8').write(
+    'User-agent: *\nDisallow: /\n' if NOINDEX else 'User-agent: *\nAllow: /\n')
+print("noindex:", NOINDEX)
