@@ -1513,6 +1513,31 @@ json.dump({"services":[{"id":s[0],"title":s[1],"desc":s[2]} for s in SERVICES],
            "machines":items}, open('services.json','w',encoding='utf-8'), ensure_ascii=False, indent=1)
 print("готово:", len(SERVICES), "услуг,", len(items), "машин")
 
+# --- Яндекс.Метрика ---
+import glob as _glob
+METRIKA_ID = '115285260'
+_metrika = f"""<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+   (function(m,e,t,r,i,k,a){{m[i]=m[i]||function(){{(m[i].a=m[i].a||[]).push(arguments)}};
+   m[i].l=1*new Date();
+   for (var j = 0; j < document.scripts.length; j++) {{if (document.scripts[j].src === r) {{ return; }}}}
+   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)}})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+   ym({METRIKA_ID}, "init", {{ ssr: true, webvisor: true, clickmap: true, ecommerce: "dataLayer", accurateTrackBounce: true, trackLinks: true }});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/{METRIKA_ID}" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->"""
+
+for _f in _glob.glob('*.html'):
+    if _f.startswith('single'):
+        continue
+    _d = open(_f, encoding='utf-8').read()
+    if 'mc.yandex.ru/metrika' in _d:
+        continue
+    _d = _d.replace('</body>', _metrika + '\n</body>', 1)
+    open(_f, 'w', encoding='utf-8').write(_d)
+print("метрика:", METRIKA_ID)
+
 # --- закрыть сайт от поисковиков, пока не готов к запуску ---
 import glob as _glob
 NOINDEX = True
